@@ -65,6 +65,10 @@ step "④ 生成 raw/*.md + parse → datasets.json"
 python3 scripts/gen_raw_md.py --scrape-dir "$SCRATCH"
 python3 parse.py 2>&1 | tail -8
 
+step "④b OpenRouter 日快照 + 历史合并（失败不阻塞 arena 主流程）"
+python3 scripts/fetch_openrouter.py || echo "   ⚠️ OR 快照失败（每日 launchd job 会补）"
+python3 scripts/build_history.py || echo "   ⚠️ build_history 失败"
+
 step "⑤ 数据跳变 diff（对照 git HEAD）"
 PRICE_CHANGES=$(python3 scripts/diff_report.py || true)
 echo "$PRICE_CHANGES"
@@ -79,13 +83,13 @@ node --max-old-space-size=4096 test/run.js 2>&1 | tail -1
 
 step "⑦ commit 数据更新"
 if [[ $COMMIT -eq 1 ]]; then
-  git add raw/ data/datasets.json
+  git add raw/ data/datasets.json data/history/
   if ! git diff --cached --quiet; then
     SUMMARY=$(echo "$PRICE_CHANGES" | head -1)
     git commit -m "data: 榜单刷新（captured=$(python3 -c "import json;print(json.load(open('data/datasets.json'))['captured'])")）
 
 $SUMMARY
-撤销: git reset HEAD~1 -- raw/ data/" --quiet
+撤销: git reset HEAD~1 -- raw/ data/ data/history/" --quiet
     echo "   ✓ $(git log -1 --format='%h %s' | head -1)"
   else
     echo "   - 数据无变化, 跳过 commit"

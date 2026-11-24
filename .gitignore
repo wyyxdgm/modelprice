@@ -4,3 +4,4 @@ test/run.js
 __pycache__/
 scripts/.scrape/
 .env
+scripts/.cache/
