@@ -4,7 +4,7 @@ Public, static, single-page tool answering one question with arena.ai (LMArena) 
 
 > **Given the minimum Arena Score I can accept, which model is the cheapest that clears it — and how much does the next tier cost per point?**
 
-Three tabs: **① Best value ranking** (default — direct ranking + verdict card under your quality bar & daily-task profile: who is cheapest per task, by how many points, for how many $; switch peak/off-peak and capability boards incl. per-image Text-to-Image), **② Tiers & charts** (winner card, step chart, scatter, weekly curve, tier & model tables), and **③ AI bill check-up** (tick the subscriptions/relay top-ups you actually pay — auto-totals in $ and ¥ — pick a main scenario, then compare your real monthly spend against an 80/20 blend: 80% of calls on the cheapest model above your bar, 20% on the next tier up, with a break-even point and a cache-blind-spot warning for third-party relays).
+Four tabs: **① Best value ranking** (default — direct ranking + verdict card under your quality bar & daily-task profile: who is cheapest per task, by how many points, for how many $; switch peak/off-peak and capability boards incl. per-image Text-to-Image), **② Tiers & charts** (winner card, step chart, scatter, weekly curve, tier & model tables), **③ AI bill check-up** (tick the subscriptions/relay top-ups you actually pay — auto-totals in $ and ¥ — pick a main scenario, then compare your real monthly spend against an 80/20 blend: 80% of calls on the cheapest model above your bar, 20% on the next tier up, with a break-even point and a cache-blind-spot warning for third-party relays), and **④ Price trends** (provider × model price movement over the last month + value trajectory + three direct-answer cards).
 
 Interactive: https://modelprice.damolabs.app · Method: `/method.html` · Machine-readable export for AI agents: `/data/v1/all.json` + `/llms.txt`
 
@@ -43,9 +43,15 @@ docs/deploy/            nginx vhost (CSP: script-src 'self', JS/CSS are external
 
 ```bash
 # One-shot (2026-11-22): scrape arena.ai via the real browser (Cloudflare-safe) → raw/*.md →
-# parse → diff report → build → 75-case regression → auto-commit → deploy → smoke.
+# parse → diff report → build → 84-case regression → auto-commit → deploy → smoke.
 # Exit 0 = clean, 2 = green but price changes detected (PRICE_EVENTS need review), 1 = failed.
 scripts/refresh-data.sh            # add --no-deploy / --no-commit to skip stages
+
+# Price-history pipeline (tab ③, launched 2026-11-24):
+python3 scripts/fetch_openrouter.py     # daily (launchd 08:47): OR snapshot → data/history/or/
+python3 scripts/backfill_history.py     # one-shot: tokencanopy 105MB change log → backfill_platforms.json
+python3 scripts/build_history.py        # merge both sources → dist/data/v1/history.json
+# launchd jobs: app.damolabs.modelprice-or-daily (daily 08:47, OR only) + app.damolabs.modelprice-refresh (weekly full)
 ```
 
 Requirements: Mac host with the gstack browse daemon Chrome running (headless/other hosts can't pass Cloudflare; arena rate-limits rapid fetches — the script spaces requests 10 s apart). Manual fallback:

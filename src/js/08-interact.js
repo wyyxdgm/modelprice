@@ -119,6 +119,13 @@ function stateUrl(){
     p.set('cn',S.calc.tasks); p.set('cp',S.calc.profile);
     if(S.calc.barSet) p.set('ct',S.calc.bar);
   }
+  /* 页签④价格走势状态（11-history）：hm=指标 hn=区间 hg=粒度 ht=门槛 hp=提供商 hv=隐藏波动 */
+  if(typeof S.hist!=='undefined'){
+    p.set('hm',S.hist.metric); p.set('hn',String(S.hist.range)); p.set('hg',S.hist.grain);
+    if(S.hist.T!=null) p.set('ht',String(S.hist.T));
+    if(S.hist.plat!=='all') p.set('hp',S.hist.plat);
+    p.set('hv',S.hist.hideVar?'1':'0');
+  }
   return location.origin+location.pathname+'?'+p;
 }
 function copyStateLink(btn,restoreKey){

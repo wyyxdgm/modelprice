@@ -192,11 +192,18 @@ for b in payload["leaderboards"]:
     print(f"  {b['id']:15s} tiers={len(b['frontier'])}  top={b['frontier'][0]['model']}")
 
 # ---------- llms.txt ----------
+# history.json 平台数（缺文件时兜底，不阻塞构建）
+try:
+    _hist = json.loads((ROOT / "data" / "history" / "backfill_platforms.json").read_text(encoding="utf-8"))
+    nh_platforms = len(_hist.get("platforms", []))
+except Exception:
+    nh_platforms = 85
 llms = f"""# {payload['meta']['name']}
 > Answers one question with arena.ai (LMArena) WebDev leaderboard data: given a minimum acceptable Arena Score T, which model has the lowest real cost per task? Includes a threshold-based Pareto frontier ("tier ladder"), marginal $/point between tiers, peak/off-peak and promo price corrections, and a cache-hit cost model.
 
 ## Data (machine-readable)
 - [All data, JSON v1]({DOMAIN}/data/v1/all.json): 7 leaderboards, {sum(b['stats']['models'] for b in payload['leaderboards'])} model rows, computed Pareto frontiers with score ranges and marginal prices, price-event rules, cache ratios. `leaderboards[].frontier` = the tier ladder; `leaderboards[].models` = raw rows.
+- [Price history, JSON]({DOMAIN}/data/v1/history.json): provider × model × time price series across {nh_platforms} platforms (tokencanopy backfill since 2026-09-02 + daily OpenRouter snapshots). Per model: `base` (price at window start), `ev` (observed step changes [[date, metric, old, new], …]), `cur` (latest platform observation), `or` (daily OpenRouter snapshots). Metrics: in / out / cache, USD per 1M tokens. Refreshed daily 08:47 UTC.
 
 ## Pages
 - [Interactive tool]({DOMAIN}/): drag the score threshold, toggle price scenarios and cache hit rate, strict CI mode.

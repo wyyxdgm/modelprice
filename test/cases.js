@@ -1081,6 +1081,157 @@ TC('计算器：五语言切字典渲染结论卡无占位符残留（与全局�
 });
 
 
+/* ==================== 页签③价格走势（11-history.js）====================
+   fake DOM 无 fetch → S.hist.data 需手动注入。用小规模合成数据断言纯函数行为。 */
+const HIST_FIX={
+  since:'2026-10-24', tcUpdated:'2026-11-19', generated:'2026-11-24',
+  orDates:['2026-11-24'], platforms:[['OpenRouter','openrouter',''],['TestCloud','testc','']],
+  models:{
+    /* in: base 1.0 → 11-01 调到 0.8 → cur 0.5 收尾（≠最后事件值 → 补 tcUpdated 点）→ or 0.5 */
+    'OpenRouter|a/test':{name:'T: Test', plat:'OpenRouter', cur:[0.5,1.0,null], base:[1.0,2.0,null],
+      ev:[['2026-11-01','in',1.0,0.8],['2026-11-05','out',2.0,1.0]],
+      or:{'2026-11-24':[0.5,1.0,null]}},
+    /* cache 全空：序列应为空数组 */
+    'OpenRouter|a/flat':{name:'T: Flat', plat:'OpenRouter', cur:[0.1,0.2,null], base:[0.1,0.2,null], ev:[], or:null},
+  }};
+function histFix(){ S.hist.data=HIST_FIX; S.hist.loaded=true; S.hist.sel=[]; histSeriesCacheClear(); }
+function histUnfix(){ S.hist.data=null; S.hist.loaded=false; histSeriesCacheClear(); }
+
+TC('hist:序列展开 = base 阶跃 + cur 收尾 + or 散点', ()=>{
+  histFix();
+  const si=histSeries('OpenRouter|a/test','in');
+  const got=si.map(p=>p.d+'='+p.v+':'+p.src).join(' ');
+  // base@since → ev@11-01 → cur@tcUpdated（0.5≠0.8 补点）→ or@11-24
+  const want='2026-10-24=1:tc 2026-11-01=0.8:tc 2026-11-19=0.5:tc 2026-11-24=0.5:or';
+  if(got!==want) throw new Error('in 序列错: '+got);
+  const so=histSeries('OpenRouter|a/test','out');
+  // out: 2.0@since → 1.0@11-05 → cur 1.0 == 最后事件值 → 不补点 → or 1.0
+  const gotO=so.map(p=>p.d+'='+p.v+':'+p.src).join(' ');
+  const wantO='2026-10-24=2:tc 2026-11-05=1:tc 2026-11-24=1:or';
+  if(gotO!==wantO) throw new Error('out 序列错: '+gotO);
+  const sc=histSeries('OpenRouter|a/test','cache');
+  if(sc.length!==0) throw new Error('cache 应为空: '+JSON.stringify(sc));
+  histUnfix();
+  return '阶跃/收尾/散点三段拼接正确；cur==末事件值不重复补点';
+});
+
+TC('hist:histPriceAt 时点取价（含边界 ≤date）', ()=>{
+  histFix();
+  const s=histSeries('OpenRouter|a/test','in');
+  const at=d=>histPriceAt(s,d);
+  if(at('2026-10-23')!==null) throw new Error('起点前应为 null');
+  if(at('2026-10-24')!==1||at('2026-10-31')!==1) throw new Error('起点价错');
+  if(at('2026-11-01')!==0.8||at('2026-11-18')!==0.8) throw new Error('事件后价错');
+  if(at('2026-11-19')!==0.5||at('2026-12-01')!==0.5) throw new Error('收尾价错');
+  histUnfix();
+  return '23日null → 24日起1.0 → 11-01起0.8 → 11-19起0.5';
+});
+
+TC('hist:周采样（周一起桶，桶内取最后一点）', ()=>{
+  const pts=[{d:'2026-11-02',v:1,src:'tc'},{d:'2026-11-04',v:2,src:'tc'},
+             {d:'2026-11-08',v:3,src:'tc'},{d:'2026-11-09',v:4,src:'tc'},{d:'2026-11-15',v:5,src:'tc'}];
+  const w=histSample(pts,'week');
+  // 11-02/04/08 同属 11-02 起始周 → 取最后 11-08；11-09/15 同属 11-09 周 → 11-15
+  const got=w.map(p=>p.d).join(',');
+  if(got!=='2026-11-08,2026-11-15') throw new Error('周采样错: '+got);
+  if(histSample(pts,'raw').length!==5) throw new Error('raw 应原样');
+  const one=histSample([{d:'2026-11-02',v:1,src:'tc'}],'week');
+  if(one.length!==1) throw new Error('单点不丢');
+  return '5 点 → 2 周（11-08 / 11-15）；raw 原样；单点保留';
+});
+
+TC('hist:名称对齐 = norm 前缀评分 + 价格校验加分 + 80 分门槛', ()=>{
+  histFix();
+  // 造一个与 arena 模型同名的 fake 记录：overall_os 顶档 Kimi K3.1 Pro (Max)
+  S.hist.data.models['OpenRouter|moonshotai/kimi-k3.1-pro']={name:'MoonshotAI: Kimi K3.1 Pro',
+    plat:'OpenRouter', cur:[2,10,null], base:[2,10,null], ev:[], or:null};
+  const al=histAlignAll();
+  const hit=al['Kimi K3.1 Pro (Max)'];
+  if(hit!=='OpenRouter|moonshotai/kimi-k3.1-pro') throw new Error('未对齐或对齐错: '+hit);
+  // 价格差 >30% 不给加分，但分数相同仍应对齐（校验只影响排序）
+  S.hist.data.models['OpenRouter|moonshotai/kimi-k3.1-pro'].cur=[9,99,null];
+  const al2=histAlignAll();
+  if(al2['Kimi K3.1 Pro (Max)']!=='OpenRouter|moonshotai/kimi-k3.1-pro') throw new Error('同分不因价差被否决');
+  delete S.hist.data.models['OpenRouter|moonshotai/kimi-k3.1-pro'];
+  histUnfix();
+  return 'Kimi K3.1 Pro ↔ moonshotai/kimi-k3.1-pro（100 分精确）；价差不否决只降序';
+});
+
+TC('hist:性价比曲线 = 每采样日达标集最便宜（暴力对照）', ()=>{
+  histFix();
+  // 注入 3 个对齐模型 + 对应 arena 记录（借用 overall_os 真实模型，价格用合成序列）
+  const names=cur.filter(m=>m.pinRaw!=null).slice(0,3).map(m=>m.n);
+  names.forEach((n,i)=>{
+    const k='OpenRouter|fake/'+i;
+    S.hist.data.models[k]={name:'F: F'+i, plat:'OpenRouter',
+      cur:[1+i, 1+i, null], base:[10*(i+1), 10*(i+1), null],
+      ev:[['2026-11-01','in',10*(i+1),1+i]], or:null};
+    S.hist.align[n]=k;
+  });
+  S.hist.range=9999; S.hist.grain='week';
+  S.rankPreset='dev'; S.rankIn=20; S.rankOut=2; S.cacheSrc='off';
+  const TH=Math.min(...cur.filter(m=>names.includes(m.n)).map(m=>m.s));   // 全部达标
+  const r=histValueCurve(TH);
+  if(r.aligned<3) throw new Error('对齐数错: '+r.aligned);
+  if(r.pts.length<2) throw new Error('采样点太少: '+r.pts.length);
+  // 每个采样日暴力对照：达标集(min score≥TH 的 3 个)里 (20k*in+2k*out)/1000 最小者
+  const chi=names.map(n=>S.hist.align[n]);
+  for(const p of r.pts){
+    const costs=names.map(n=>{
+      const pin=histPriceAt(histSeriesCache(S.hist.align[n],'in'),p.d);
+      const pout=histPriceAt(histSeriesCache(S.hist.align[n],'out'),p.d);
+      return (20*pin+2*pout)/1000; });
+    const min=Math.min(...costs);
+    if(Math.abs(p.c-min)>1e-12) throw new Error(p.d+' 曲线='+p.c+' 暴力='+min);
+  }
+  // 冠军必须是「11-01 前 base 最便宜者 = i=0(10/10) vs 11-01 后 cur 最便宜者 = i=0(1/1)」——
+  // 同比例缩价冠军不变是本组数据的性质（10/10 → 1/1 等比），换一组才会换人；这里断言成本单调下降
+  if(!(r.pts[r.pts.length-1].c<r.pts[0].c)) throw new Error('等比降价后成本应下降');
+  names.forEach(n=>delete S.hist.align[n]);
+  ['OpenRouter|fake/0','OpenRouter|fake/1','OpenRouter|fake/2'].forEach(k=>delete S.hist.data.models[k]);
+  histUnfix();
+  return r.pts.length+' 个采样日全部与暴力一致；等比降价成本单调下降';
+});
+
+TC('hist:答案卡 = 最低输入价 + 降幅最大（含变体过滤）', ()=>{
+  histFix(); S.hist.range=30;   // 前序用例可能改过 range —— 显式复位
+  // fixture 里最低是 a/flat cur in=0.1；造一个降幅 80% 的 + 一个 :batch 0.01 变体验证过滤
+  S.hist.data.models['TestCloud|b/dropper']={name:'D: Dropper', plat:'TestCloud',
+    cur:[0.3,0.6,null], base:[1.5,3.0,null], ev:[['2026-11-10','in',1.5,0.3]], or:null};
+  S.hist.data.models['TestCloud|b/newcomer']={name:'N: Newcomer', plat:'TestCloud',
+    cur:[0.9,1.8,null], base:[null,null,null], ev:[['2026-11-20','in',null,0.9]], or:null};
+  const v0=histVerdicts();   // 90 天窗口下窗口起点早于 dropper 数据首点的情形由 range=30 复现：
+  { const saved=S.hist.range; S.hist.range=90;
+    const v9=histVerdicts();
+    if(!v9.drop) throw new Error('90 天窗口把窗口外起点模型全漏了');
+    S.hist.range=saved; }
+  const v=histVerdicts();
+  if(!v.cheapIn||v.cheapIn.k!=='OpenRouter|a/flat') throw new Error('最低价卡错: '+(v.cheapIn&&v.cheapIn.k));
+  if(Math.abs(v.cheapIn.pin-0.1)>1e-12) throw new Error('最低价值错');
+  if(!v.drop||v.drop.k!=='TestCloud|b/dropper') throw new Error('降幅卡错: '+(v.drop&&v.drop.k));
+  if(Math.abs(v.drop.pct-0.8)>1e-12) throw new Error('降幅 80% 错: '+v.drop.pct);
+  // 变体过滤：:batch in=0.01 比 flat 更便宜，但 hideVar=true 必须不参评
+  S.hist.data.models['OpenRouter|a/test:batch']={name:'T: Test (batch)', plat:'OpenRouter',
+    cur:[0.01,0.02,null], base:[0.01,0.02,null], ev:[], or:null};
+  const v2=histVerdicts();
+  if(v2.cheapIn.k!=='OpenRouter|a/flat') throw new Error('batch 未被过滤: '+v2.cheapIn.k);
+  ['TestCloud|b/dropper','TestCloud|b/newcomer','OpenRouter|a/test:batch'].forEach(k=>delete S.hist.data.models[k]);
+  histUnfix();
+  return 'flat $0.1 卡① / dropper -80% 卡② / 90 天窗口不漏窗口外起点 / :batch 被 hideVar 挡掉';
+});
+
+TC('hist:applyTabUI 三页签显隐（histView 加入状态机）', ()=>{
+  reset();
+  if(typeof applyTabUI!=='function') throw new Error('applyTabUI 缺失');
+  S.tab='hist'; applyTabUI();
+  if($('#rankView').style.display!=='none') throw new Error('hist 激活时 rankView 未隐藏');
+  if($('#histView').style.display==='none') throw new Error('histView 未显示');
+  S.tab='rank'; applyTabUI();
+  if($('#histView').style.display!=='none') throw new Error('rank 激活时 histView 未隐藏');
+  reset();
+  return 'histView 纳入 applyTabUI 单一来源';
+});
+
 let fail=0;
 for(const [n,st,r,ms] of out){ if(st!=='OK')fail++; W((st==='OK'?'✓ ':'✗ ')+n+`  [${ms}ms]\n     `+String(r).slice(0,1500)); }
 W('\n'+(out.length-fail)+'/'+out.length+' passed');

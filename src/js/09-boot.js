@@ -26,11 +26,21 @@ $('#sourceBody').innerHTML=bootSub(T('boot.sourceBody'));
   if(p.get('cs')&&CACHE_SRC[p.get('cs')]) S.cacheSrc=p.get('cs');
   if(p.get('ev')!=null){ const on=new Set(p.get('ev').split(',').filter(Boolean));
     PRICE_EVENTS.forEach(e=>{ S.evState[e.id]=on.has(e.id); }); }
-  /* —— 排行榜页签状态（tab=rank|deep；rk=画像预设；ri/ro=画像 in/out k；rd=每天次数；rt=质量门槛；rp=时段快捷） —— */
-  if(p.get('tab')==='deep'||p.get('tab')==='rank'||p.get('tab')==='calc'){ S.tab=p.get('tab');
+  /* —— 排行榜页签状态（tab=rank|deep|calc|hist；rk=画像预设；ri/ro=画像 in/out k；rd=每天次数；rt=质量门槛；rp=时段快捷） —— */
+  if(p.get('tab')==='deep'||p.get('tab')==='rank'||p.get('tab')==='calc'||p.get('tab')==='hist'){ S.tab=p.get('tab');
     /* 10-rank 的初始显隐在更早加载时就按默认 rank 落了 DOM；URL 改了 S.tab 必须重 apply，
        且要在下方 rAF 首渲之前 —— 深视图容器隐藏时量不到宽度。 */
     if(typeof applyTabUI==='function') applyTabUI(); }
+  /* —— 价格走势页签状态（hm=价种；hn=时间范围天数；hg=粒度；ht=性价比门槛；hp=平台；hv=隐藏变体） —— */
+  if(typeof S.hist!=='undefined'){
+    if(p.get('hm')&&['in','out','cache'].includes(p.get('hm'))) S.hist.metric=p.get('hm');
+    if(p.get('hn')!=null) S.hist.range=+p.get('hn')||30;
+    if(p.get('hg')==='raw'||p.get('hg')==='week') S.hist.grain=p.get('hg');
+    if(p.get('ht')!=null){ S.hist.T=+p.get('ht')||0; S.hist.TSet=true; }
+    if(p.get('hp')) S.hist.plat=p.get('hp');
+    if(p.get('hv')!=null) S.hist.hideVar=p.get('hv')==='1';
+    if(S.tab==='hist'&&typeof loadHistory==='function') loadHistory();
+  }
   if(p.get('rk')&&(['light','dev','heavy','board','custom'].includes(p.get('rk')))) S.rankPreset=p.get('rk');
   if(p.get('ri')!=null) S.rankIn=Math.max(0,+p.get('ri')||0);
   if(p.get('ro')!=null) S.rankOut=Math.max(0,+p.get('ro')||0);
