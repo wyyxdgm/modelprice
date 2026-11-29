@@ -2,14 +2,14 @@
  "meta": {
   "lang": "en",
   "locale_tag": "en-US",
-  "title": "LLM Price-Performance Calculator 2026 — Cheapest AI by Arena Score",
+  "title": "LLM API Pricing Comparison 2026 — Cheapest AI by Arena Score",
   "desc": "Find the cheapest LLM that clears your quality bar. Interactive calculator: LMArena Arena scores × real API cost per task, with peak/off-peak pricing, cache-hit discounts and strict CI merging. Free, no signup.",
   "ogTitle": "Cheapest LLM at every quality level — Arena Score × real cost",
   "ogDesc": "Set your minimum acceptable Arena Score and see the cheapest model that clears it, how much the next tier costs per point, and how peak/off-peak and cache pricing change the answer."
  },
  "dows": "Sun,Mon,Tue,Wed,Thu,Fri,Sat",
  "header": {
-  "h1": "LLM Price-Performance Calculator",
+  "h1": "LLM API Pricing Comparison &amp; Price-Performance Calculator",
   "sub": "cheapest AI model by Arena Score",
   "tagline": "Drag the capability threshold from highest to lowest and watch each tier's winner update live. This is the <b style=\"color:var(--good)\">lower envelope / Pareto frontier</b> — Your intuition \"every capability tier has a best-value model\" is mathematically sound, but it needs the right definition (see below). Data: <a href=\"https://arena.ai/leaderboard/code/webdev\" target=\"_blank\" rel=\"noopener\">arena.ai/leaderboard</a>, scraped <span class=\"mono\" id=\"scraped\">%SCRAPED%</span> (leaderboard dated <span class=\"mono\" id=\"captured\">%CAPTURED%</span>)."
  },
@@ -432,7 +432,7 @@
   "inTok": "Input k",
   "outTok": "Output k",
   "perDay": "Tasks/day",
-  "tblH2": "Best value ranking",
+  "tblH2": "Best value ranking — cheapest LLM API pricing",
   "c1": "#",
   "c2": "Model",
   "c3": "Score",
