@@ -100,6 +100,53 @@ $('#sourceBody').innerHTML=bootSub(T('boot.sourceBody'));
   else if(mq.addListener) mq.addListener(apply);
 })();
 
+/* ---------- 语言自动检测 + 手动选择记忆（2026-12-01 damo 拍板） ----------
+   首次访问（localStorage 无 mp_lang）：按 navigator.languages 逐个匹配站内 locale，
+   命中且 ≠ 当前页 → location.replace 到对应 locale 页（带 query/hash，分析状态不丢）。
+   自动跳转不写 storage —— 用户没做选择，下次访问仍按浏览器语言重算。
+   用户点语言导航任一链接 → 存 localStorage['mp_lang']；此后 storage 说了算（自动检测不再介入）。
+   爬虫（无 storage 副作用、navigator.language=en-US）与同 locale 命中都静默不动，SEO 无损。 */
+function langLocales(){                    // langNav DOM → {lc: path}（en→'/'）
+  const nav=document.getElementById('langNav'); const map={};
+  if(!nav) return map;
+  nav.querySelectorAll('a[data-locale-path]').forEach(a=>{
+    const lc=(a.getAttribute('hreflang')||'').slice(0,2).toLowerCase();
+    if(lc) map[lc]=a.getAttribute('data-locale-path');
+  });
+  return map;
+}
+function langRemember(lc){                 // 手动切换 → storage（此后 storage 说了算）
+  try{ localStorage.setItem('mp_lang',lc); }catch(e){}
+}
+function langAutoDetect(){                 // 供 boot 调用 + 回归测试（test/cases.js）
+  const KEY='mp_lang', map=langLocales();
+  const nav=document.getElementById('langNav'); if(!nav||!Object.keys(map).length) return;
+  const de=document.documentElement;   // fake DOM（test harness）下可能缺 documentElement
+  const cur=((de&&de.getAttribute&&de.getAttribute('lang'))||'en').slice(0,2).toLowerCase();
+  let saved=null;
+  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  let target=null;
+  if(saved&&map[saved]) target=saved;      // storage 说了算
+  else if(!saved){                         // 无 storage 才按浏览器语言自动匹配
+    const prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||''];
+    for(const l of prefs){
+      const m=String(l||'').toLowerCase().split('-')[0];
+      if(map[m]){ target=m; break; }
+    }
+  }
+  if(target&&target!==cur){
+    location.replace((map[target]||'/')+location.search+location.hash);
+    return;
+  }
+  nav.querySelectorAll('a[data-locale-path]').forEach(a=>{
+    a.addEventListener('click',()=>{
+      const lc=(a.getAttribute('hreflang')||'').slice(0,2).toLowerCase();
+      if(lc) langRemember(lc);
+    });
+  });
+}
+langAutoDetect();
+
 /* ---------- 语言切换器 query 增强（渐进增强，无 JS 时静态链接照常工作） ----------
    切换语言时把当前 URL query（ds/mode/lo/hi… 全部状态）带到目标 locale 页，
    用户切语言不丢分析状态。首页 pathname 前缀互换：/ ↔ /zh/ 等。 */

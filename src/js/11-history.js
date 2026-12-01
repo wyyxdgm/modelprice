@@ -228,7 +228,7 @@ function renderHistChart(){
     const col=HIST_COLORS[i%HIST_COLORS.length];
     /* 30 天窗口下无事件模型可能只剩 1 个 tc 点 —— 画不出线，落一枚可识别的圆点 */
     if(x.pts.length===1&&x.pts[0].v>0){
-      svg.appendChild(mk('circle',{cx:sx(x.pts[0].d),cy:sy(clamp(x.pts[0].v,lo,hi)),r:4,fill:col}));
+      svgTipMount(svg.appendChild(mk('circle',{cx:sx(x.pts[0].d),cy:sy(clamp(x.pts[0].v,lo,hi)),r:4,fill:col})),()=>histSeriesTip(x));
     }
     let prev=null, dstr='';
     for(const p of x.pts){
@@ -238,7 +238,7 @@ function renderHistChart(){
       else dstr+=(dstr?'M':'M')+X.toFixed(1)+','+Y.toFixed(1)+' ';
       prev=p;
     }
-    if(dstr) svg.appendChild(mk('path',{d:dstr,fill:'none',stroke:col,'stroke-width':2,'stroke-opacity':0.9}));
+    if(dstr) svgTipMount(svg.appendChild(mk('path',{d:dstr,fill:'none',stroke:col,'stroke-width':2,'stroke-opacity':0.9})),()=>histSeriesTip(x));
     x.pts.filter(p=>p.src==='or'&&p.v>0).forEach(p=>{
       svg.appendChild(mk('circle',{cx:sx(p.d),cy:sy(clamp(p.v,lo,hi)),r:2.4,fill:col,'fill-opacity':0.85}));
     });
@@ -247,7 +247,6 @@ function renderHistChart(){
       const nm=(H.models[x.k].name||x.k).split(': ').slice(-1)[0];
       svg.appendChild(tx(sx(last.d)+5,sy(clamp(last.v,lo,hi))+3,nm.slice(0,22),'lbl','start',LFS)).setAttribute('fill',col);
     }
-    const tt=mk('title'); tt.textContent=histSeriesTip(x); svg.appendChild(tt);
   });
   note.innerHTML=TF('hist.chartNote',{n:series.length,metric:metricLab,
     src:T('hist.srcMix'),d0,d1});

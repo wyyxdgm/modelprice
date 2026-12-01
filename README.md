@@ -43,7 +43,7 @@ docs/deploy/            nginx vhost (CSP: script-src 'self', JS/CSS are external
 
 ```bash
 # One-shot (2026-11-22): scrape arena.ai via the real browser (Cloudflare-safe) → raw/*.md →
-# parse → diff report → build → 84-case regression → auto-commit → deploy → smoke.
+# parse → diff report → build → 93-case regression → auto-commit → deploy → smoke.
 # Exit 0 = clean, 2 = green but price changes detected (PRICE_EVENTS need review), 1 = failed.
 scripts/refresh-data.sh            # add --no-deploy / --no-commit to skip stages
 

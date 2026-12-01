@@ -1232,6 +1232,76 @@ TC('hist:applyTabUI 三页签显隐（histView 加入状态机）', ()=>{
   return 'histView 纳入 applyTabUI 单一来源';
 });
 
+/* ==================== 2026-12-01 三项体验改进（damo 拍板）：即时 tooltip + 默认含闭源榜 + 语言自动检测 ==================== */
+TC('tooltip:svg 即时提示工具就位（散点/阶梯/走势不再用原生 <title>）', ()=>{
+  if(typeof svgTipMount!=='function') throw new Error('svgTipMount 缺失');
+  if(typeof svgTipPlace!=='function') throw new Error('svgTipPlace 缺失');
+  // fake DOM 下绑定不抛错（addEventListener 为 no-op），真浏览器里 mouseenter 立即显示
+  svgTipMount(CE('circle'),()=>('测试 tooltip'));
+  const fs=require('fs'), P=require('path');
+  const src=fs.readFileSync(P.join(__dirname,'..','src','js','07-render.js'),'utf8')
+           +fs.readFileSync(P.join(__dirname,'..','src','js','11-history.js'),'utf8');
+  if(/mk\('title'\)/.test(src)) throw new Error('仍残留 SVG 原生 <title>（原生 tooltip 要 hover ~1s 才显示）');
+  return 'svgTipMount 就位 + 三处图表 0 处原生 title';
+});
+TC('默认板块 = overall_all（WebDev 含闭源模型）', ()=>{
+  const fs=require('fs'), P=require('path');
+  const src=fs.readFileSync(P.join(__dirname,'..','src','js','02-data.js'),'utf8');
+  if(!/const S=\{ds:'overall_all'/.test(src)) throw new Error('默认 ds 不是 overall_all（含闭源 WebDev 榜）');
+  const d=DATASETS['overall_all'];
+  if(!d||d.unit!=='task') throw new Error('overall_all 数据集缺失或非 WebDev');
+  if(d.models.filter(m=>m.lic&&/闭|prop|close/i.test(m.lic)).length===0
+     && d.models.length<=64) throw new Error('overall_all 未体现含闭源（模型数 '+d.models.length+'）');
+  return 'S.ds 默认 overall_all（'+d.models.length+' 模型，含闭源主力；overall_os 仅开源）';
+});
+TC('语言:浏览器语言自动跳转 + 手动切换存 storage + storage 优先', ()=>{
+  const storeL={};
+  const savedLoc=global.location, savedNav=global.navigator, savedDoc=global.document, savedLS=global.localStorage;
+  const mkA=(lc,path)=>({attrs:{hreflang:lc,'data-locale-path':path},
+    getAttribute(k){return k in this.attrs?this.attrs[k]:null}, addEventListener(){}});
+  store['langNav']={querySelectorAll:()=>[mkA('en','/'),mkA('zh','/zh/'),mkA('ja','/ja/'),mkA('ko','/ko/'),mkA('fr','/fr/')]};
+  const jumps=[];
+  const setNav=v=>Object.defineProperty(globalThis,'navigator',{value:v,configurable:true}); // Node≥21 内置只读 navigator，普通赋值静默失败
+  global.localStorage={getItem:k=>(k in storeL)?storeL[k]:null,setItem:(k,v)=>{storeL[k]=v},removeItem:k=>{delete storeL[k]}};
+  global.location={search:'?tab=rank',pathname:'/',origin:'http://x',hash:'',replace:u=>jumps.push(u)};
+  global.document={getElementById:global.document.getElementById,querySelector:global.document.querySelector,
+    querySelectorAll:global.document.querySelectorAll,createElement:global.document.createElement,
+    createElementNS:global.document.createElementNS,
+    documentElement:{getAttribute:()=>'en'}};
+  try{
+    // ① 无 storage：浏览器语言 zh-CN → 自动跳 /zh/ 且带上 query
+    setNav({languages:['zh-CN','zh','en'],clipboard:null});
+    langAutoDetect();
+    if(jumps.length!==1||jumps[0]!=='/zh/?tab=rank') throw new Error('应跳 /zh/?tab=rank，实跳 '+jumps.join(','));
+    // ② 自动跳转不写 storage（用户没做选择）
+    if(localStorage.getItem('mp_lang')!=null) throw new Error('自动检测不应写 storage');
+    // ③ 手动切换写入 → storage 说了算（浏览器语言不再介入）
+    langRemember('fr');
+    jumps.length=0;
+    setNav({languages:['zh-CN'],clipboard:null});
+    global.document.documentElement={getAttribute:()=>'en'};
+    langAutoDetect();
+    if(jumps.length!==1||jumps[0]!=='/fr/?tab=rank') throw new Error('storage 优先：应跳 /fr/，实跳 '+jumps.join(','));
+    // ④ storage 与当前页一致 → 不跳 + 浏览器语言被无视
+    jumps.length=0;
+    global.document.documentElement={getAttribute:()=>'fr'};
+    setNav({languages:['zh-CN'],clipboard:null});
+    langAutoDetect();
+    if(jumps.length!==0) throw new Error('当前页已是目标语言不应跳转，却跳了 '+jumps.join(','));
+    // ⑤ 不支持的语言（de）→ 留在当前页
+    localStorage.removeItem('mp_lang');
+    jumps.length=0;
+    global.document.documentElement={getAttribute:()=>'en'};
+    setNav({languages:['de-DE','de'],clipboard:null});
+    langAutoDetect();
+    if(jumps.length!==0) throw new Error('不支持的语言应留在原页');
+    return '自动跳带 query ✓ 不写 storage ✓ 手动→storage 优先 ✓ 同语言不跳 ✓ 不支持语言不动 ✓';
+  } finally {
+    global.location=savedLoc; setNav(savedNav); global.document=savedDoc; global.localStorage=savedLS;
+    delete store['langNav'];
+  }
+});
+
 let fail=0;
 for(const [n,st,r,ms] of out){ if(st!=='OK')fail++; W((st==='OK'?'✓ ':'✗ ')+n+`  [${ms}ms]\n     `+String(r).slice(0,1500)); }
 W('\n'+(out.length-fail)+'/'+out.length+' passed');

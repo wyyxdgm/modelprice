@@ -213,10 +213,10 @@ function renderScatter(){
       const dx = anchor==='end'? -10 : 9;
       g.appendChild(tx(sx(mm.s)+dx, sy(mm.c)+3.5, mm.n.length>(narrow?18:28)?mm.n.slice(0,(narrow?17:27))+'…':mm.n, isW?'lblw':'lbl', anchor, isW?WFS:LFS));
     }
-    const t=mk('title'); t.textContent=TF('scatter.dotTitle',{name:mm.n,s:mm.s,u:mm.u95,d:mm.d95,
+    svgTipMount(g,()=>TF('scatter.dotTitle',{name:mm.n,s:mm.s,u:mm.u95,d:mm.d95,
       c:fmt$(mm.c),v:fmtN(mm.v),
       api:mm.pin!=null?fmt$(mm.pin)+' / '+fmt$(mm.pout)+' $/M':T('scatter.dotApiNA'),
-      pareto:mm.pareto?T('scatter.dotPareto'):T('scatter.dotDominated')}); g.appendChild(t);
+      pareto:mm.pareto?T('scatter.dotPareto'):T('scatter.dotDominated')}));
     g.addEventListener('click',()=>{ S.hi=mm.s; if(S.lo>mm.s)S.lo=mm.s; stopPlay(); recompute(); });
     svg.appendChild(g);
   });
@@ -282,10 +282,8 @@ function renderSteps(){
     const isW=t.model.n===wn;
     const up = t.upper==null? sHi : t.upper;
     const seg=mk('line',{x1:xa,x2:Math.max(xa+2,xb),y1:y,y2:y,class:'seg-hit'});
-    const tt=mk('title');
-    tt.textContent=TF('steps.segTitle',{lo:Math.round(t.lower),up:Math.round(up),name:t.model.n,
-      s:t.model.s,u:t.model.u95,d:t.model.d95,c:fmt$(t.model.c),v:fmtN(t.model.v)});
-    seg.appendChild(tt);
+    svgTipMount(seg,()=>TF('steps.segTitle',{lo:Math.round(t.lower),up:Math.round(up),name:t.model.n,
+      s:t.model.s,u:t.model.u95,d:t.model.d95,c:fmt$(t.model.c),v:fmtN(t.model.v)}));
     seg.addEventListener('click',()=>{ S.lo=Math.round(t.lower); S.hi=Math.round(up); stopPlay(); recompute(); });
     svg.appendChild(seg);
     svg.appendChild(mk('circle',{cx:xa,cy:y,r:isW?6.5:4,fill:isW?'#f5c542':'#4cc9f0',stroke:isW?'#fff':'none','stroke-width':isW?2:0}));

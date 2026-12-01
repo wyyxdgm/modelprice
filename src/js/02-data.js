@@ -17,5 +17,7 @@ for(const k in DATA.datasets){
 }
 
 /* ---------- state ---------- */
-const S={ds:'overall_os', mode:'pareto', ci:'point', lo:0, hi:1, minVotes:0, exPrelim:false, exAuto:true, onlyCost:true,
+/* 默认板块 = overall_all（WebDev Overall 含闭源模型，2026-12-01 damo 拍板）；
+   旧默认 overall_os 只含开源，门槛内最便宜常被开源模型刷屏，闭源主力（GPT/Claude/Gemini）看不到 */
+const S={ds:'overall_all', mode:'pareto', ci:'point', lo:0, hi:1, minVotes:0, exPrelim:false, exAuto:true, onlyCost:true,
          maxCost:Infinity, sortKey:'s', sortDir:-1, base:null, playing:false};

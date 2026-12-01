@@ -65,9 +65,10 @@ for LC in zh ja ko fr; do
 done
 
 # ② 首页 title + 新工程结构确认（外链 assets；DATA JSON 内嵌）
+#    title 目标词随 SEO D1（1c59171，2026-11-29）切到 llm api pricing comparison；再换词此处同步改
 home=$(smoke_curl -s --max-time 20 "$B/")
-echo "$home" | grep -o '<title>[^<]*</title>' | head -1 | grep -q 'Price-Performance Calculator' \
-  || { echo "❌ 首页 title 不含搜索词品牌（LLM Price-Performance Calculator）"; fail=1; }
+echo "$home" | grep -o '<title>[^<]*</title>' | head -1 | grep -q 'LLM API Pricing Comparison 2026' \
+  || { echo "❌ 首页 title 不含 SEO 目标词（LLM API Pricing Comparison 2026）"; fail=1; }
 n=$(echo "$home" | grep -c 'src="/assets/js/' || true)
 [[ "$n" -ge 10 ]] || { echo "❌ 首页外链 js 引用数异常: $n (期望 ≥10，含 10-rank.js)"; fail=1; }
 # ⚠️ 不用 echo|grep -q：pipefail 下 grep -q 早退会让左侧写进程收 SIGPIPE（exit 141）→ 误报 MISS

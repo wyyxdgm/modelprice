@@ -25,3 +25,34 @@ const fmtN = v => v==null ? 'N/A' : v.toLocaleString(LOCALE_TAG);
 const fmtR = (v,d=1) => v==null||!isFinite(v) ? '—' : v.toFixed(d);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
+
+/* 即时 tooltip（2026-12-01）—— 替代 SVG 原生 <title>：原生要 hover ~1s 才显示，
+   这里 mouseenter 立即出、跟随鼠标、mouseleave 立即收。fake DOM（test harness）下 body 缺失时 no-op。 */
+let __svgTipEl=null;
+function svgTipMount(el, textFn){
+  const show=e=>{
+    if(!document.body) return;
+    if(!__svgTipEl){ __svgTipEl=el__svgTipMake(); document.body.appendChild(__svgTipEl); }
+    __svgTipEl.textContent=textFn();
+    __svgTipEl.style.display='block';
+    svgTipPlace(e);
+  };
+  el.addEventListener('mouseenter',show);
+  el.addEventListener('mousemove',e=>{ if(__svgTipEl&&__svgTipEl.style.display==='block') svgTipPlace(e); });
+  el.addEventListener('mouseleave',()=>{ if(__svgTipEl) __svgTipEl.style.display='none'; });
+}
+function el__svgTipMake(){
+  const d=document.createElement('div');
+  d.className='svgtip';
+  d.style.cssText='position:fixed;z-index:9999;max-width:300px;padding:7px 10px;border-radius:8px;'
+    +'background:#101826;color:#eef2f7;font-size:12px;line-height:1.55;white-space:pre-line;'
+    +'border:1px solid #2a3b4c;pointer-events:none;display:none;box-shadow:0 4px 14px rgba(0,0,0,.4)';
+  return d;
+}
+function svgTipPlace(e){
+  const pad=14, w=__svgTipEl.offsetWidth, h=__svgTipEl.offsetHeight;
+  let x=e.clientX+pad, y=e.clientY+pad;
+  if(x+w>window.innerWidth-8) x=e.clientX-w-pad;
+  if(y+h>window.innerHeight-8) y=e.clientY-h-pad;
+  __svgTipEl.style.left=x+'px'; __svgTipEl.style.top=y+'px';
+}
