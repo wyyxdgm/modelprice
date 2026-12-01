@@ -839,6 +839,19 @@ TC('三供应商对比：开源榜无厂商字段 → 整块隐藏（不显示�
   reset();
   return 'overall_os（无 lab 字段）→ 区块隐藏、0 行';
 });
+TC('三供应商对比：默认状态（overall_all + 默认门槛）三行都有模型', ()=>{
+  reset(); S.ds='overall_all'; loadDataset(true); recompute(); renderVend();
+  if($('#vendPanel').style.display==='none') throw new Error('默认状态应显示厂商对比区块');
+  const rows=$('#vendTbl tbody').children;
+  if(rows.length!==3) throw new Error('应 3 行，实际 '+rows.length);
+  const html=rows.map(r=>r.innerHTML).join('|');
+  for(const b of ['ChatGPT','Gemini','Claude']) if(!html.includes(b)) throw new Error('缺品牌 '+b);
+  const vr=vendorRows();
+  const missing=vr.filter(r=>!r.hit).map(r=>r.name);
+  if(missing.length) throw new Error('默认门槛下这些厂商无达标模型：'+missing.join(','));
+  reset();
+  return `默认门槛 ${S.rankT} → 三家均有：${vr.map(r=>r.name+'='+r.hit.m.n).join(' / ')}`;
+});
 TC('排行榜：页签状态机 + deep 重渲（fake DOM 烟雾）', ()=>{
   S.tab='deep'; $('#rankView').style.display='none'; $('#deepView').style.display='';
   if($('#deepView').style.display!=='') throw new Error('deep 显隐失败');
