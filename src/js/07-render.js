@@ -1,6 +1,7 @@
 
 function render(){
   renderRank();
+  if(typeof renderVend==='function') renderVend();   // 三供应商对比块（SEO D3）：门槛/画像一变就跟着重排
   renderWinner(); renderScatter(); renderSteps(); renderTimeline(); renderTiers(); renderTable(); renderBadges(); syncInputs(); renderAdjNote();
   if(typeof calcRender==='function') calcRender();   // 计算器结论跟随价格情景（峰谷/缓存改了卡上数字同步）
 }

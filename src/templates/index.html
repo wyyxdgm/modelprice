@@ -273,6 +273,18 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
         </div>
         <div class="hint">{{rank.tblNote}}</div>
       </div>
+
+      <!-- —— 三供应商对比区块（SEO D3 ja：ChatGPT / Gemini / Claude API 料金比較）——
+           数据现成：按当前质量门槛 + 画像，在当前榜里各厂商取最便宜的一个模型。
+           只在含闭源厂商的榜（overall_all）出现；开源榜无厂商字段 → 整块隐藏。 -->
+      <div class="panel" style="margin-top:14px" id="vendPanel">
+        <h2>{{rank.vendH2}}</h2>
+        <table class="ranktbl" id="vendTbl"><thead><tr>
+          <th>{{rank.vendC1}}</th><th>{{rank.vendC2}}</th><th class="num">{{rank.vendC3}}</th>
+          <th class="num">{{rank.vendC4}}</th><th class="num">{{rank.vendC5}}</th>
+        </tr></thead><tbody></tbody></table>
+        <div class="hint">{{rank.vendNote}}</div>
+      </div>
     </div>
 
     <!-- —— 页签②阶梯·图析（win 卡 → ①阶梯 → ②散点 → ③时间轴 → 两张表） —— -->

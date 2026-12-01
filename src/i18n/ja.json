@@ -2,14 +2,14 @@
  "meta": {
   "lang": "ja",
   "locale_tag": "ja-JP",
-  "title": "LLM API 料金比較ツール 2026 — Arenaスコア別・最安モデル",
-  "desc": "品質のハードルを設定すれば、それを満たす最安のLLMがすぐわかる。LMArenaのスコア×実際のタスク単位コストを対話式で計算。ピーク/オフピーク料金、キャッシュ割引、厳密なCIマージに対応。無料・登録不要。",
-  "ogTitle": "すべての品質帯で最安のLLM — Arenaスコア × 実コスト",
+  "title": "LLM API 料金比較ツール 2026 — ChatGPT・Gemini・Claude API 比較と最安モデル",
+  "desc": "ChatGPT・Gemini・Claude など主要プロバイダーの API 料金を比較。品質のハードルを設定すれば、それを満たす各プロバイダーの最安モデルがすぐわかります。LMArenaのスコア×実際のタスク単位コストを対話式で計算。ピーク/オフピーク料金、キャッシュ割引、厳密なCIマージに対応。無料・登録不要。",
+  "ogTitle": "ChatGPT・Gemini・Claude の API 料金比較 — 同じ品質基準での最安モデル",
   "ogDesc": "許容できる最低Arenaスコアを設定すると、ハードルを超える最安モデル、次のティアの1ポイントあたりのコスト、ピーク/オフピークとキャッシュ料金の影響がすぐ見えます。"
  },
  "dows": "日,月,火,水,木,金,土",
  "header": {
-  "h1": "LLM API 料金比較ツール",
+  "h1": "LLM API 料金比較ツール（ChatGPT・Gemini・Claude）",
   "sub": "Arenaスコア別・最安モデル",
   "tagline": "能力しきい値を最高から最低までドラッグすると、各Tierの勝者がリアルタイムで更新されます。これが<b style=\"color:var(--good)\">下包絡 / パレートフロンティア（lower envelope / Pareto frontier）</b>です ——「すべての能力Tierに最コスパ模型が存在する」という直感は数学的に正しいですが、正しい定義が必要です（下記参照）。データ：<a href=\"https://arena.ai/leaderboard/code/webdev\" target=\"_blank\" rel=\"noopener\">arena.ai/leaderboard</a>、取得日 <span class=\"mono\" id=\"scraped\">%SCRAPED%</span>（リーダーボード日付 <span class=\"mono\" id=\"captured\">%CAPTURED%</span>）。"
  },
@@ -464,7 +464,14 @@
   "adjNote": "渌定コスト {board}、現在のピーク/オフ・キャッシュ条件で修正済み。",
   "swing": "週間幅：{lo} – {hi}（オフピークで {pct}% 安）。",
   "unitHint": "画像生成ボードは1枚当たり課金：ランキングは Arena 実測の1枚当たりコスト中央値。token のピーク/オフ価格は適用外。",
-  "hint": "プロファイルコスト = 入力 token × 入力単価（{ch}% キャッシュ割引込）+ 出力 token × 出力単価。ピーク/オフ・促販で修正。キャッシュ率は左の「価格シナリオ」で調整。"
+  "hint": "プロファイルコスト = 入力 token × 入力単価（{ch}% キャッシュ割引込）+ 出力 token × 出力単価。ピーク/オフ・促販で修正。キャッシュ率は左の「価格シナリオ」で調整。",
+  "vendH2": "ChatGPT vs Gemini vs Claude — 同じ品質しきい値での API 料金比較",
+  "vendC1": "プロバイダー",
+  "vendC2": "最安の該当モデル",
+  "vendC3": "スコア",
+  "vendC4": "1回$",
+  "vendC5": "$/M 入力 / 出力",
+  "vendNote": "上のランキングと同じ品質しきい値・同じタスクプロファイル。プロバイダーごとに1行、基準を満たす最安モデルを表示します。モデル名をクリックすると各プロバイダーのドキュメントを開きます。"
  },
  "scene": {
   "codingT": "コーディング最安",

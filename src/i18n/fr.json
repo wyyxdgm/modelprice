@@ -464,7 +464,14 @@
   "adjNote": "Coût catalogue {board} ; ajusté selon le scénario heures pleines/creuses & cache. ",
   "swing": "Amplitude hebdo : {lo} – {hi} ({pct}% moins cher en heures creuses).",
   "unitHint": "Les plateaux d'images sont facturés à l'image : le classement utilise la médiane mesurée par image d'Arena ; la tarification token pleines/creuses ne s'applique pas.",
-  "hint": "Coût profil = tokens d'entrée × prix d'entrée (remise cache de {ch}% incluse) + tokens de sortie × prix de sortie, ajusté heures pleines/creuses & promos. Réglez le taux de cache dans le panneau de prix à gauche."
+  "hint": "Coût profil = tokens d'entrée × prix d'entrée (remise cache de {ch}% incluse) + tokens de sortie × prix de sortie, ajusté heures pleines/creuses & promos. Réglez le taux de cache dans le panneau de prix à gauche.",
+  "vendH2": "ChatGPT vs Gemini vs Claude — comparatif des prix API à votre seuil de qualité",
+  "vendC1": "Fournisseur",
+  "vendC2": "Modèle éligible le moins cher",
+  "vendC3": "Score",
+  "vendC4": "Par tâche",
+  "vendC5": "$/M entrée / sortie",
+  "vendNote": "Même seuil de qualité et même profil de tâche que le classement ci-dessus — une ligne par fournisseur, avec son modèle le moins cher qui franchit la barre. Cliquez sur un nom de modèle pour ouvrir la doc fournisseur."
  },
  "scene": {
   "codingT": "Le moins cher pour coder",

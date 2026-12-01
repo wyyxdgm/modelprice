@@ -809,6 +809,36 @@ TC('排行榜：文生图榜按张计价（画像区隐藏，成本直用实测�
   S.ds='overall_os'; loadDataset(true);
   return `t2i 达标 ${rows.length} 个，冠军 ${rows[0].m.n} ${fmt$(rows[0].c)}/image；画像区已隐藏`;
 });
+/* ---------- 三供应商对比区块（SEO D3：ChatGPT / Gemini / Claude 料金比較） ---------- */
+TC('三供应商对比：含闭源榜渲染三家，各家取最便宜达标模型', ()=>{
+  S.ds='overall_all'; loadDataset(true); S.rankPreset='dev'; S.rankT=1600; recompute();
+  renderVend();
+  const panel=$('#vendPanel');
+  if(panel.style.display==='none') throw new Error('overall_all 应显示厂商对比区块');
+  const rows=$('#vendTbl tbody').children;
+  if(rows.length!==3) throw new Error('应 3 行（ChatGPT/Gemini/Claude），实际 '+rows.length);
+  const names=rows.map(r=>r.innerHTML);
+  for(const b of ['ChatGPT','Gemini','Claude']) if(!names.some(h=>h.includes(b))) throw new Error('缺品牌 '+b);
+  /* 每行标的模型 = 该厂商在达标集里最便宜的一个（与暴力扫一致） */
+  const vr=vendorRows();
+  const rank=rankRows();
+  for(const r of vr){
+    if(!r.hit) continue;
+    const want=rank.find(x=>x.m.lab===VEND_COMPARE.find(v=>v.name===r.name).labs[0]);
+    if(!want) throw new Error(r.name+' 暴力解缺失');
+    if(want.m.n!==r.hit.m.n) throw new Error(`${r.name} 取的不是最便宜达标模型：${r.hit.m.n} vs ${want.m.n}`);
+  }
+  reset();
+  return `3 家各一行：${vr.map(r=>r.name+'='+(r.hit?r.hit.m.n:'—')).join(' / ')}`;
+});
+TC('三供应商对比：开源榜无厂商字段 → 整块隐藏（不显示空表）', ()=>{
+  S.ds='overall_os'; loadDataset(true); recompute();
+  renderVend();
+  if($('#vendPanel').style.display!=='none') throw new Error('开源榜应隐藏厂商对比区块');
+  if($('#vendTbl tbody').children.length!==0) throw new Error('隐藏时不应留行');
+  reset();
+  return 'overall_os（无 lab 字段）→ 区块隐藏、0 行';
+});
 TC('排行榜：页签状态机 + deep 重渲（fake DOM 烟雾）', ()=>{
   S.tab='deep'; $('#rankView').style.display='none'; $('#deepView').style.display='';
   if($('#deepView').style.display!=='') throw new Error('deep 显隐失败');

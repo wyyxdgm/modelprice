@@ -57,6 +57,58 @@ function rankDefaultT(){
   return Math.round(st.score_max-(st.score_max-st.score_min)*0.3);
 }
 
+/* ---------- 三供应商对比（SEO D3 ja：ChatGPT / Gemini / Claude API 料金比較） ----------
+   同一质量门槛 + 同一任务画像下，各厂商取**最便宜的达标模型**横排。
+   数据现成：overall_all 榜带 lab 字段（Anthropic / OpenAI / Google）；
+   开源榜与文生图榜没有厂商字段 → 整块隐藏，不显示空表。
+   品牌名是专有名词，五语言一致 → 不进 i18n 字典。 */
+const VEND_COMPARE=[
+  {name:'ChatGPT',    labs:['OpenAI']},
+  {name:'Gemini',     labs:['Google']},
+  {name:'Claude',     labs:['Anthropic']}
+];
+function vendorOf(m){
+  if(m.lab) return m.lab;
+  if(/^Claude/.test(m.n)) return 'Anthropic';
+  if(/^GPT/.test(m.n))   return 'OpenAI';
+  if(/^Gemini/.test(m.n)) return 'Google';
+  return null;
+}
+/* 每家厂商在当前门槛下的最便宜达标模型（rows 已按成本升序 → 首个命中即最便宜） */
+function vendorRows(){
+  const rows=rankRows(), out=[];
+  for(const v of VEND_COMPARE){
+    let hit=null;
+    for(const x of rows){ if(v.labs.includes(vendorOf(x.m))){ hit=x; break; } }
+    out.push({name:v.name, hit});
+  }
+  return out;
+}
+function renderVend(){
+  const panel=$('#vendPanel'), tb=$('#vendTbl tbody');
+  if(!panel||!tb) return;
+  const vr=vendorRows();
+  tb.innerHTML='';
+  if(!vr.some(r=>r.hit)){ panel.style.display='none'; return; }   // 开源榜无厂商 → 整块隐藏
+  panel.style.display='';
+  for(const r of vr){
+    const tr=el('tr');
+    if(r.hit){
+      const m=r.hit.m;
+      const nm=m.u ? `<a href="${m.u}" target="_blank" rel="noopener">${m.n}</a>` : m.n;
+      tr.innerHTML=`<td class="nm"><b>${r.name}</b></td>
+        <td class="nm">${nm}</td>
+        <td class="num">${m.s}</td>
+        <td class="num" style="color:var(--accent)">${fmt$(r.hit.c)}</td>
+        <td class="num">${m.pin!=null&&m.pout!=null?fmt$(m.pin)+' / '+fmt$(m.pout):'—'}</td>`;
+    } else {
+      tr.innerHTML=`<td class="nm"><b>${r.name}</b></td><td class="nm" style="color:var(--dim2)">—</td>
+        <td class="num">—</td><td class="num">—</td><td class="num">—</td>`;
+    }
+    tb.appendChild(tr);
+  }
+}
+
 function renderRank(){
   const st=DATASETS[S.ds].stats, isImg=rankIsImage();
   /* ---- 控制区同步 ---- */

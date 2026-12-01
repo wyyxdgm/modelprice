@@ -464,7 +464,14 @@
   "adjNote": "Board list cost {board}; adjusted by the current peak/off-peak & cache scenario. ",
   "swing": "Weekly swing: {lo} – {hi} ({pct}% cheaper off-peak).",
   "unitHint": "Image boards bill per generated image: the ranking uses Arena's measured median $/image, and token peak/off-peak pricing does not apply.",
-  "hint": "Profile cost = input tokens × input price (incl. {ch}% cache discount) + output tokens × output price, adjusted for peak/off-peak & promos. Tune cache rate & source in the pricing panel on the left."
+  "hint": "Profile cost = input tokens × input price (incl. {ch}% cache discount) + output tokens × output price, adjusted for peak/off-peak & promos. Tune cache rate & source in the pricing panel on the left.",
+  "vendH2": "ChatGPT vs Gemini vs Claude — API pricing comparison at your quality bar",
+  "vendC1": "Provider",
+  "vendC2": "Cheapest qualifying model",
+  "vendC3": "Score",
+  "vendC4": "Per task",
+  "vendC5": "$/M in / out",
+  "vendNote": "Same quality threshold and task profile as the ranking above — one row per vendor, each its cheapest model that clears the bar. Click a model name to open its provider docs."
  },
  "scene": {
   "codingT": "Cheapest for coding",
