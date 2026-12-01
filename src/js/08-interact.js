@@ -69,7 +69,7 @@ $('#maxCost').oninput=e=>{const v=+e.target.value;S.maxCost=v>=+e.target.max?Inf
 $('#exPrelim').onchange=e=>{S.exPrelim=e.target.checked;recompute();};
 $('#exAuto').onchange=e=>{S.exAuto=e.target.checked;recompute();};
 $('#onlyCost').onchange=e=>{S.onlyCost=e.target.checked;recompute();};
-dsSel.onchange=e=>{S.ds=e.target.value;stopPlay();loadDataset(true);};
+dsSel.onchange=e=>{S.ds=e.target.value;S.rankTSet=false;stopPlay();loadDataset(true);};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
   const [mn,mx]=scoreExtent(); stopPlay();
   if(b.dataset.p==='full'){S.lo=mn;S.hi=mx;}
@@ -260,7 +260,7 @@ $('#addDs').onclick=()=>{
            cost_min:wc.length?Math.min(...wc.map(r=>r.c)):null,cost_max:wc.length?Math.max(...wc.map(r=>r.c)):null},
     models:hydrate(rows.map(r=>F.map(k=>r[k])))};
   const o=el('option'); o.value=key; o.textContent=name; dsSel.appendChild(o);
-  S.ds=key; dsSel.value=key; stopPlay(); loadDataset(true);
+  S.ds=key; dsSel.value=key; S.rankTSet=false; stopPlay(); loadDataset(true);
   $('#pasteMsg').innerHTML = wc.length===0
     ? TF('interact.noCostParsed',{n:rows.length})
     : TF('interact.addedOk',{n:rows.length,wc:wc.length});

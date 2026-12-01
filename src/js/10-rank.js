@@ -114,7 +114,7 @@ function renderRank(){
   /* ---- 控制区同步 ---- */
   $('#rankDs').value=S.ds;
   const rt=$('#rankT'); rt.min=st.score_min; rt.max=st.score_max;
-  if(S.rankT==null) S.rankT=rankDefaultT();
+  if(!S.rankTSet||S.rankT==null) S.rankT=rankDefaultT();
   S.rankT=clamp(S.rankT,st.score_min,st.score_max);
   rt.value=String(S.rankT);
   $('#rankTLab').textContent=T('rank.ge')+S.rankT;

@@ -782,7 +782,9 @@ TC('排行榜：达标过滤 + 成本升序 + 冠军=暴力最小成本', ()=>{
   return `T=1400 达标 ${rows.length} 个，冠军 ${rows[0].m.n} ${fmt$(rows[0].c)}；渲染 ${shown} 行`;
 });
 TC('排行榜：门槛钳制到榜内 + 空态文案不崩', ()=>{
-  S.ds='overall_os'; loadDataset(true); S.rankT=99999; recompute();
+  S.ds='overall_os'; loadDataset(true);
+  /* 走真实拖动路径（oninput 会设 rankTSet=true；直接赋值会被「未自定义→用默认」逻辑覆盖） */
+  $('#rankT').oninput({target:{value:'99999'}}); recompute();
   /* renderRank 把门槛 clamp 进 [score_min, score_max]：99999 → score_max，达标只剩顶档 */
   const st=DATASETS.overall_os.stats;
   if(S.rankT!==st.score_max) throw new Error('门槛应被钳到 score_max，实际 '+S.rankT);
@@ -794,6 +796,33 @@ TC('排行榜：门槛钳制到榜内 + 空态文案不崩', ()=>{
   if(!html||html.length<10) throw new Error('verdict 应有内容');
   S.rankT=null; loadDataset(true);
   return `门槛钳制 OK（99999→${st.score_max}，顶档达标 ${rows.length} 个）`;
+});
+TC('排行榜：切榜后门槛重置为该榜默认（切开源再切回闭源 ≠ clamp 残留）', ()=>{
+  reset(); S.rankT=null; S.rankTSet=false;   // 模拟新访问初始态（reset 不清排行榜门槛）
+  S.ds='overall_all'; loadDataset(true); recompute(); renderRank();
+  const tAll=S.rankT;
+  if(tAll!==rankDefaultT()) throw new Error(`初始门槛应=该榜默认 ${rankDefaultT()}，实际 ${tAll}`);
+  /* 两榜分数域差 150 分，默认门槛必须真的不同，否则断言无区分力 */
+  const stOS=DATASETS.overall_os.stats;
+  const defOS=Math.round(stOS.score_max-(stOS.score_max-stOS.score_min)*0.3);
+  if(defOS===tAll) throw new Error('两榜默认门槛相同，本测试无区分力');
+  /* 排行榜内下拉（rd.onchange 真实路径）：切开源 → 切回闭源，门槛必须复原 */
+  $('#rankDs').onchange({target:{value:'overall_os'}});
+  if(S.rankT!==defOS) throw new Error(`切开源榜门槛应=${defOS}，实际 ${S.rankT}（残留 ${tAll} 未重置）`);
+  $('#rankDs').onchange({target:{value:'overall_all'}});
+  if(S.rankT!==tAll) throw new Error(`切回闭源榜门槛应复原 ${tAll}，实际 ${S.rankT}`);
+  /* 左栏下拉（dsSel.onchange）同路径 */
+  $('#ds').onchange({target:{value:'overall_os'}});
+  if(S.rankT!==defOS) throw new Error(`左栏切开源榜门槛应=${defOS}，实际 ${S.rankT}`);
+  $('#ds').onchange({target:{value:'overall_all'}});
+  if(S.rankT!==tAll) throw new Error(`左栏切回门槛应复原 ${tAll}，实际 ${S.rankT}`);
+  /* 用户在榜内手动拖过门槛（rankTSet=true）→ 切榜仍应重置（换榜门槛语义不成立） */
+  $('#rankDs').onchange({target:{value:'overall_os'}});
+  S.rankT=stOS.score_max; S.rankTSet=true; recompute();
+  $('#rankDs').onchange({target:{value:'overall_all'}});
+  if(S.rankT!==tAll) throw new Error(`手动调过门槛后切回，应重置为 ${tAll}，实际 ${S.rankT}`);
+  reset();
+  return `闭源默认 ${tAll} ↔ 开源默认 ${defOS}：两入口切榜往返均复原，手动拖过也重置`;
 });
 TC('排行榜：文生图榜按张计价（画像区隐藏，成本直用实测）', ()=>{
   S.ds='t2i'; loadDataset(true); S.rankPreset='dev'; recompute();
