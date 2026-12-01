@@ -26,8 +26,17 @@ DOMAIN = "modelprice.damolabs.app"
 
 def _font(size, bold=True):
     from PIL import ImageFont
-    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-    return ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/{name}", size)
+    # Linux(WSL 部署机) → DejaVu；Mac 本机构建 → Arial fallback（路径按首个存在者取）
+    import os
+    candidates = [
+        f"/usr/share/fonts/truetype/dejavu/{'DejaVuSans-Bold' if bold else 'DejaVuSans'}.ttf",
+        "/Library/Fonts/Arial Bold.ttf" if bold else "/Library/Fonts/Arial.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf",
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.truetype(candidates[0], size)
 
 
 def _fit(draw, text, max_w, start, bold=True):
