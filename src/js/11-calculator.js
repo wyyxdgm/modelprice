@@ -181,7 +181,6 @@ function calcApplyUI(){
   bar.value=String(c.bar==null?calcFlagshipCut(d):Math.round(c.bar));
   $('#calcRelay').value=String(c.relay||0);
   $('#calcTasks').value=String(c.tasks);
-  $('#calcCache').value=String(Math.round(S.cacheHit*100));
   $('#calcSpend').innerHTML=T('calc.spendTotal')+'<b>'+calcSpendDisp(calcSpendUSD())+'</b>';
   $('#calcBarLab').textContent=(c.bar==null?'—':T('rank.ge')+fmtN(Math.round(c.bar)))
     +(c.barSet?'':' · '+T('calc.barDefaultTag'));
@@ -313,10 +312,7 @@ function calcExport(){
     S.calc.bills[b.dataset.bill]=!S.calc.bills[b.dataset.bill]; live(); };
   $('#calcRelay').onchange=e=>{ S.calc.relay=Math.max(0,+e.target.value||0); live(); };
   $('#calcTasks').onchange=e=>{ S.calc.tasks=Math.max(1,Math.round(+e.target.value||1)); live(); };
-  $('#calcCache').oninput=e=>{ S.cacheHit=clamp((+e.target.value||0)/100,0,1);
-    if(typeof syncPriceUI==='function') syncPriceUI();
-    if(typeof recompute==='function') recompute();
-    live(); };
+  /* 缓存率 = 共享价格情景，入口只在左栏价格面板（原 calcCache 镜像输入已删） */
   $('#calcProf').onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
     if(!RANK_PRESETS[b.dataset.v]) return;
     S.calc.profile=b.dataset.v;

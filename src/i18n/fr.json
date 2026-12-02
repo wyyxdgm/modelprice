@@ -21,7 +21,7 @@
  },
  "grp": {
   "ds": {
-   "summary": "Jeu de données et définition",
+   "summary": "Jeu de données",
    "h2": "Jeu de données du classement",
    "licHint": "<b>« Open-source uniquement » et « toutes licences » sont deux classements différents ; leurs scores ne sont pas comparables.</b> Le classement open-source (<span class=\"mono\">?license=open-source</span>) plafonne à <b class=\"mono\">1687</b> (Kimi K3.1 Pro) ; le classement toutes licences culmine à <b class=\"mono\">1838</b> (Claude Fable 5.2 xHigh, 11,04 $/tâche) — Claude Opus 5.5 à 1815, Sonnet 5.5 à 1772, Gemini 4 Carbon à 1768, GPT-6 Astra à 1764 s'y trouvent. Passez le jeu de données sur l'entrée <b>Toutes licences (All-license)</b>.<br><span style=\"color:var(--dim2)\">Remarque : le classement toutes licences n'a que le top 41 scrapé (scores 1590–1838) ; la longue traîne au-delà du rang 41 manque. La frontière haut de gamme n'est pas affectée, mais les références « moins cher au global » et « score excédentaire/$ » seront biaisées.</span>"
   },
@@ -41,7 +41,6 @@
    "hint": "Le mode strict n'accepte un écart que si la borne inférieure d'IC de A &gt; la borne supérieure d'IC de B, le bruit ne devient jamais une conclusion. Les IC des modèles <span class=\"pill warn\" style=\"padding:0 5px\">Preliminary (provisoire)</span> à faible nombre de votes atteignent souvent ±20–55."
   },
   "rng": {
-   "summary": "Plage de scores et balayage",
    "h2": "Plage de scores (critère de capacité accepté)",
    "lo": "Borne basse lo",
    "hi": "Borne haute hi",
@@ -524,7 +523,6 @@
   "scDev": "Code à haute fréquence chaque jour",
   "scAgent": "Charge agent intensive",
   "advSummary": "⚙️ Ajuster les paramètres d’estimation",
-  "cacheHit": "Taux de cache %",
   "noBill": "Aucun paiement coché — estimation officiel direct seule : {n} tâches/jour en mix 80/20 ({winner} + {flag}) coûteraient environ {api}/mois. Cochez vos factures et relancez pour voir l’écart mensuel.",
   "concSave": "À {n} tâches/jour, le mix officiel direct coûte environ {api}/mois — contre {spend} actuellement, vous économisez {diff}/mois ({perDay}/jour). La stratégie : 80 % de routine sur {winner}, 20 % de dur sur {flag}.",
   "concOver": "À {n} tâches/jour, le mix officiel direct coûte environ {api}/mois — vos {spend} actuels restent moins chers ; basculer ajouterait {diff}/mois.",

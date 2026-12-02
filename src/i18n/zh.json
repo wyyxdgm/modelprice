@@ -21,7 +21,7 @@
  },
  "grp": {
   "ds": {
-   "summary": "数据集与定义",
+   "summary": "数据集",
    "h2": "榜单数据集",
    "licHint": "<b>「仅开源」和「含闭源」是两张不同的榜，分数不可直接比较。</b>仅开源榜（<span class=\"mono\">?license=open-source</span>）封顶 <b class=\"mono\">1687</b>（Kimi K3.1 Pro）；含闭源榜封顶 <b class=\"mono\">1838</b>（Claude Fable 5.2 xHigh，$11.04/任务）—— Claude Opus 5.5 1815、Sonnet 5.5 1772、Gemini 4 Carbon 1768、GPT-6 Astra 1764 都在含闭源榜上。请把数据集切到 <b>含闭源（All-license）</b>条目。<br><span style=\"color:var(--dim2)\">注意：含闭源榜只抓到了前 41 名（分数 1590–1838），41 名之后的长尾缺失。高分区的前沿不受影响，但「全场最便宜」和「超额分/$」的基线会有偏差。</span>"
   },
@@ -41,7 +41,6 @@
    "hint": "严格模式只接受「A 的 CI 下界 &gt; B 的 CI 上界」的差距，噪声永远不会变成结论。低票数 <span class=\"pill warn\" style=\"padding:0 5px\">Preliminary（预评）</span>模型的 CI 常达 ±20–55。"
   },
   "rng": {
-   "summary": "分数区间与扫掠",
    "h2": "分数区间（能力验收线）",
    "lo": "下界 lo",
    "hi": "上界 hi",
@@ -524,7 +523,6 @@
   "scDev": "每天高频写代码",
   "scAgent": "重度 Agent 跑任务",
   "advSummary": "⚙️ 调整底层估算参数",
-  "cacheHit": "缓存命中率 %",
   "noBill": "还没有勾选任何付费项 —— 先按纯官方直连估算：每天 {n} 次，混搭（80% {winner} + 20% {flag}）每月约 {api}。勾上账单再算一次，就能看出每月差多少。",
   "concSave": "按你每天 {n} 次的频率，官方直连混搭每月约 {api}，比你现在的账单 {spend} 每月省下 {diff}（每天省 {perDay}）。打法：80% 常规用 {winner}，20% 攻坚用 {flag}。",
   "concOver": "按你每天 {n} 次的频率，官方直连混搭每月约 {api} —— 你现在的账单 {spend} 已经更省，切直连每月反而要多花 {diff}。",

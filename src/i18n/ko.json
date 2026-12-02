@@ -21,7 +21,7 @@
  },
  "grp": {
   "ds": {
-   "summary": "데이터셋과 정의",
+   "summary": "데이터셋",
    "h2": "리더보드 데이터셋",
    "licHint": "<b>「오픈소스 전용」과「전체 라이선스」는 서로 다른 리더보드이며 점수를 직접 비교할 수 없습니다.</b>오픈소스 보드(<span class=\"mono\">?license=open-source</span>)는 최고 <b class=\"mono\">1687</b>(Kimi K3.1 Pro); 전체 라이선스 보드는 최고 <b class=\"mono\">1838</b>(Claude Fable 5.2 xHigh, $11.04/태스크) —— Claude Opus 5.5 1815, Sonnet 5.5 1772, Gemini 4 Carbon 1768, GPT-6 Astra 1764는 모두 전체 라이선스 보드에 있습니다. 데이터셋을 <b>전체 라이선스(All-license)</b> 항목으로 전환하세요.<br><span style=\"color:var(--dim2)\">참고: 전체 라이선스 보드는 상위 41위(점수 1590–1838)만 수집되었으며, 41위 이후의 롱테일이 누락되었습니다. 고득점 구간의 경계선은 영향받지 않지만, 「전체 최저가」와「초과 점수/$」기준선에는 왜곡이 생깁니다.</span>"
   },
@@ -41,7 +41,6 @@
    "hint": "엄격 모드는 「A의 CI 하한 &gt; B의 CI 상한」인 격차만 받아들여, 노이즈가 결론이 되는 일이 없습니다. 저득표 <span class=\"pill warn\" style=\"padding:0 5px\">Preliminary(임시)</span> 모델의 CI는 ±20–55에 이르는 경우가 흔합니다."
   },
   "rng": {
-   "summary": "점수 범위와 스윕",
    "h2": "점수 범위(능력 수용 기준선)",
    "lo": "하한 lo",
    "hi": "상한 hi",
@@ -524,7 +523,6 @@
   "scDev": "매일 고빈도 코딩",
   "scAgent": "고강도 Agent 작업",
   "advSummary": "⚙️ 추산 파라미터 조정",
-  "cacheHit": "캐시 적중률 %",
   "noBill": "아직 체크한 결제 항목이 없습니다 — 공식 직결 기준 추산: 하루 {n}회, 80/20 조합({winner} + {flag})으로 월 약 {api}. 청구서를 체크하고 다시 계산하면 월 차액을 볼 수 있습니다.",
   "concSave": "하루 {n}회 기준, 공식 직결 조합은 월 약 {api} — 현재 {spend} 대비 매월 {diff}(하루 {perDay}) 절약. 80%는 {winner}, 20% 고난도 작업은 {flag}.",
   "concOver": "하루 {n}회 기준, 공식 직결 조합은 월 약 {api} — 현재 {spend}가 이미 더 저렴하며, 전환 시 매월 {diff} 더 듭니다.",

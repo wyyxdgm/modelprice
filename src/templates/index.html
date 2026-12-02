@@ -65,48 +65,6 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
       <div class="hint" style="margin-top:6px;border-left:2px solid var(--gold);padding-left:8px">
         {{grp.ds.licHint}}
       </div>
-
-      <h2>{{grp.mode.h2}}</h2>
-      <div class="seg" id="mode">
-        <button data-v="pareto" class="on" title="{{grp.mode.b1t}}">{{grp.mode.b1}}</button>
-        <button data-v="ratio" title="{{grp.mode.b2t}}">{{grp.mode.b2}}</button>
-        <button data-v="baseline" title="{{grp.mode.b3t}}">{{grp.mode.b3}}</button>
-      </div>
-      <div class="hint" id="modeHint"></div>
-
-      <h2>{{grp.ci.h2}}</h2>
-      <div class="seg" id="ci">
-        <button data-v="point" class="on">{{grp.ci.point}}</button>
-        <button data-v="strict">{{grp.ci.strict}}</button>
-      </div>
-      <div class="hint">{{grp.ci.hint}}</div>
-      </div>
-      </details>
-
-      <details class="grp" open>
-      <summary>{{grp.rng.summary}}</summary>
-      <div class="bd">
-      <h2 style="margin-top:0">{{grp.rng.h2}}</h2>
-      <div class="rng" id="rng">
-        <div class="track"></div><div class="fill" id="fill"></div><div class="hi" id="hiFill"></div>
-        <div class="h" id="hLo"></div><div class="h max" id="hHi"></div>
-        <div class="lab" id="labLo"></div><div class="lab" id="labHi"></div>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <div style="flex:1"><label class="fld">{{grp.rng.lo}}</label><input type="number" id="inLo" step="1"></div>
-        <div style="flex:1"><label class="fld">{{grp.rng.hi}}</label><input type="number" id="inHi" step="1"></div>
-      </div>
-      <div class="chips" style="margin-top:9px">
-        <button class="btn" data-p="full">{{grp.rng.pFull}}</button>
-        <button class="btn" data-p="sweep">{{grp.rng.pSweep}}</button>
-        <button class="btn" data-p="top10">{{grp.rng.pTop10}}</button>
-        <button class="btn" data-p="mid">{{grp.rng.pMid}}</button>
-      </div>
-      <div class="playbar">
-        <button class="btn primary" id="play">{{grp.rng.play}}</button>
-        <input type="range" class="spd" id="spd" min="1" max="20" value="8" title="{{grp.rng.speed}}">
-        <span class="pill" id="playState">{{grp.rng.stop}}</span>
-      </div>
       </div>
       </details>
 
@@ -231,8 +189,6 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
 
       <div class="panel" style="margin-top:14px">
         <h2>{{rank.ctrlH2}}</h2>
-        <label class="fld">{{rank.capability}}</label>
-        <select id="rankDs"></select>
         <div class="row" style="gap:10px;margin-top:11px;flex-wrap:wrap">
           <div style="flex:1;min-width:150px"><label class="fld">{{rank.threshold}} <span class="mono" id="rankTLab">—</span></label>
             <input type="range" id="rankT" min="0" max="100" step="1" style="width:100%;accent-color:var(--accent)"></div>
@@ -287,9 +243,49 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
       </div>
     </div>
 
-    <!-- —— 页签②阶梯·图析（win 卡 → ①阶梯 → ②散点 → ③时间轴 → 两张表） —— -->
+    <!-- —— 页签②阶梯·图析（控制面板 → win 卡 → ①阶梯 → ②散点 → ③时间轴 → 两张表）
+         本页签专属的判读方式 / 显著性 / 分数区间控件收在这里（只作用于本页签，不放左栏）—— -->
     <div id="deepView">
-      <div class="win" id="winCard"></div>
+      <div class="panel">
+        <h2 style="margin-top:0">{{grp.mode.h2}}</h2>
+        <div class="seg" id="mode">
+          <button data-v="pareto" class="on" title="{{grp.mode.b1t}}">{{grp.mode.b1}}</button>
+          <button data-v="ratio" title="{{grp.mode.b2t}}">{{grp.mode.b2}}</button>
+          <button data-v="baseline" title="{{grp.mode.b3t}}">{{grp.mode.b3}}</button>
+        </div>
+        <div class="hint" id="modeHint"></div>
+
+        <h2 style="margin-top:14px">{{grp.ci.h2}}</h2>
+        <div class="seg" id="ci">
+          <button data-v="point" class="on">{{grp.ci.point}}</button>
+          <button data-v="strict">{{grp.ci.strict}}</button>
+        </div>
+        <div class="hint">{{grp.ci.hint}}</div>
+
+        <h2 style="margin-top:14px">{{grp.rng.h2}}</h2>
+        <div class="rng" id="rng">
+          <div class="track"></div><div class="fill" id="fill"></div><div class="hi" id="hiFill"></div>
+          <div class="h" id="hLo"></div><div class="h max" id="hHi"></div>
+          <div class="lab" id="labLo"></div><div class="lab" id="labHi"></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div style="flex:1"><label class="fld">{{grp.rng.lo}}</label><input type="number" id="inLo" step="1"></div>
+          <div style="flex:1"><label class="fld">{{grp.rng.hi}}</label><input type="number" id="inHi" step="1"></div>
+        </div>
+        <div class="chips" style="margin-top:9px">
+          <button class="btn" data-p="full">{{grp.rng.pFull}}</button>
+          <button class="btn" data-p="sweep">{{grp.rng.pSweep}}</button>
+          <button class="btn" data-p="top10">{{grp.rng.pTop10}}</button>
+          <button class="btn" data-p="mid">{{grp.rng.pMid}}</button>
+        </div>
+        <div class="playbar">
+          <button class="btn primary" id="play">{{grp.rng.play}}</button>
+          <input type="range" class="spd" id="spd" min="1" max="20" value="8" title="{{grp.rng.speed}}">
+          <span class="pill" id="playState">{{grp.rng.stop}}</span>
+        </div>
+      </div>
+
+      <div class="win" id="winCard" style="margin-top:14px"></div>
 
       <div class="chart" style="margin-top:16px">
       <div class="ttl"><span>{{charts.steps.ttl}}</span>
@@ -365,8 +361,6 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
             <div class="row" style="gap:10px;flex-wrap:wrap">
               <div style="flex:1;min-width:110px"><label class="fld">{{calc.tasks}}</label>
                 <input type="number" id="calcTasks" min="1" step="1" value="30"></div>
-              <div style="flex:1;min-width:130px"><label class="fld">{{calc.cacheHit}}</label>
-                <input type="number" id="calcCache" min="0" max="100" step="1" value="95"></div>
             </div>
             <div class="chips" style="margin-top:8px" id="calcTaskChips"></div>
 

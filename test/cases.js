@@ -806,23 +806,18 @@ TC('排行榜：切榜后门槛重置为该榜默认（切开源再切回闭源 
   const stOS=DATASETS.overall_os.stats;
   const defOS=Math.round(stOS.score_max-(stOS.score_max-stOS.score_min)*0.3);
   if(defOS===tAll) throw new Error('两榜默认门槛相同，本测试无区分力');
-  /* 排行榜内下拉（rd.onchange 真实路径）：切开源 → 切回闭源，门槛必须复原 */
-  $('#rankDs').onchange({target:{value:'overall_os'}});
-  if(S.rankT!==defOS) throw new Error(`切开源榜门槛应=${defOS}，实际 ${S.rankT}（残留 ${tAll} 未重置）`);
-  $('#rankDs').onchange({target:{value:'overall_all'}});
-  if(S.rankT!==tAll) throw new Error(`切回闭源榜门槛应复原 ${tAll}，实际 ${S.rankT}`);
-  /* 左栏下拉（dsSel.onchange）同路径 */
+  /* 左栏下拉（dsSel.onchange）= 数据集唯一入口（原排行榜内 rankDs 镜像下拉已删）：切开源 → 切回闭源，门槛必须复原 */
   $('#ds').onchange({target:{value:'overall_os'}});
-  if(S.rankT!==defOS) throw new Error(`左栏切开源榜门槛应=${defOS}，实际 ${S.rankT}`);
+  if(S.rankT!==defOS) throw new Error(`切开源榜门槛应=${defOS}，实际 ${S.rankT}（残留 ${tAll} 未重置）`);
   $('#ds').onchange({target:{value:'overall_all'}});
-  if(S.rankT!==tAll) throw new Error(`左栏切回门槛应复原 ${tAll}，实际 ${S.rankT}`);
+  if(S.rankT!==tAll) throw new Error(`切回闭源榜门槛应复原 ${tAll}，实际 ${S.rankT}`);
   /* 用户在榜内手动拖过门槛（rankTSet=true）→ 切榜仍应重置（换榜门槛语义不成立） */
-  $('#rankDs').onchange({target:{value:'overall_os'}});
+  $('#ds').onchange({target:{value:'overall_os'}});
   S.rankT=stOS.score_max; S.rankTSet=true; recompute();
-  $('#rankDs').onchange({target:{value:'overall_all'}});
+  $('#ds').onchange({target:{value:'overall_all'}});
   if(S.rankT!==tAll) throw new Error(`手动调过门槛后切回，应重置为 ${tAll}，实际 ${S.rankT}`);
   reset();
-  return `闭源默认 ${tAll} ↔ 开源默认 ${defOS}：两入口切榜往返均复原，手动拖过也重置`;
+  return `闭源默认 ${tAll} ↔ 开源默认 ${defOS}：切榜往返均复原，手动拖过也重置`;
 });
 TC('排行榜：文生图榜按张计价（画像区隐藏，成本直用实测）', ()=>{
   S.ds='t2i'; loadDataset(true); S.rankPreset='dev'; recompute();

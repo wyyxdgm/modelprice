@@ -112,7 +112,6 @@ function renderVend(){
 function renderRank(){
   const st=DATASETS[S.ds].stats, isImg=rankIsImage();
   /* ---- 控制区同步 ---- */
-  $('#rankDs').value=S.ds;
   const rt=$('#rankT'); rt.min=st.score_min; rt.max=st.score_max;
   if(!S.rankTSet||S.rankT==null) S.rankT=rankDefaultT();
   S.rankT=clamp(S.rankT,st.score_min,st.score_max);
@@ -194,16 +193,7 @@ function renderRank(){
 
 /* ---------- 排行榜控制事件 ---------- */
 (function(){
-  const rd=$('#rankDs');
-  Object.keys(DATASETS).forEach(k=>{
-    const d=DATASETS[k], o=document.createElement('option');
-    o.value=k;
-    const lic = d.license==='all' ? T('data.licAll') : T('data.licOS');
-    o.textContent=`${lic} ${d.label}`;
-    rd.appendChild(o);
-  });
-  rd.value=S.ds;
-  rd.onchange=e=>{ S.ds=e.target.value; dsSel.value=S.ds; S.rankTSet=false; stopPlay(); loadDataset(true); };
+  /* 数据集切换入口只剩左栏 #ds（共享控件不重复放页签内）——切榜重置门槛走 dsSel.onchange 一条路 */
   $('#rankT').oninput=e=>{ S.rankT=+e.target.value||0; S.rankTSet=true; recompute(); };
   $('#rankPk').onclick=e=>{ const b=e.target.closest('button'); if(!b)return;
     S.rankPk=b.dataset.v;
@@ -249,7 +239,4 @@ function renderRank(){
       document.querySelector('.res').scrollIntoView({behavior:'smooth',block:'start'});
   };
 })();
-/* 左栏能力下拉 → 排行榜下拉同步 */
-(function(){ const old=dsSel.onchange;
-  dsSel.onchange=e=>{ if(old)old(e); $('#rankDs').value=S.ds; };
-})();
+/* 左栏能力下拉 = 数据集唯一入口（原排行榜内 rankDs 镜像下拉已删：同一控件两处 = 交互歧义） */

@@ -21,7 +21,7 @@
  },
  "grp": {
   "ds": {
-   "summary": "Dataset &amp; definition",
+   "summary": "Dataset",
    "h2": "Leaderboard dataset",
    "licHint": "<b>Open-source-only and all-license are two different boards; their scores are not comparable.</b> Open-source board (<span class=\"mono\">?license=open-source</span>) maxes out at  <b class=\"mono\">1687</b> (Kimi K3.1 Pro); the all-license board tops out at  <b class=\"mono\">1838</b> (Claude Fable 5.2 xHigh, $11.04/task) — Claude Opus 5.5 1815, Sonnet 5.5 1772, Gemini 4 Carbon 1768, GPT-6 Astra 1764 are all there. Switch the dataset to the <b>All-license</b> entry.<br><span style=\"color:var(--dim2)\">Note: the all-license board only has the top 41 scraped (Score 1590–1838); the long tail beyond rank 41 is missing. The high-score frontier is unaffected, but \"cheapest overall\" and \"excess score/$\" baselines will skew.</span>"
   },
@@ -41,7 +41,6 @@
    "hint": "Strict mode only accepts a gap where A's CI lower bound &gt; B's CI upper bound, so noise never becomes a conclusion. Low-vote  <span class=\"pill warn\" style=\"padding:0 5px\">Preliminary</span>  model CIs often reach ±20–55."
   },
   "rng": {
-   "summary": "Score range &amp; sweep",
    "h2": "Score range (capability acceptance)",
    "lo": "Lower lo",
    "hi": "Upper hi",
@@ -524,7 +523,6 @@
   "scDev": "High-frequency daily coding",
   "scAgent": "Heavy agent workloads",
   "advSummary": "⚙️ Fine-tune estimation params",
-  "cacheHit": "Cache hit rate %",
   "noBill": "No paid items ticked yet — here is the pure official-direct estimate: {n} tasks/day on an 80/20 blend ({winner} + {flag}) costs about {api}/month. Tick your bills and run again to see the monthly gap.",
   "concSave": "At {n} tasks/day, the official-direct blend costs about {api}/month — vs your current {spend}, that saves {diff}/month ({perDay}/day). The play: 80% routine on {winner}, 20% hard jobs on {flag}.",
   "concOver": "At {n} tasks/day, the official-direct blend costs about {api}/month — your current {spend} is already cheaper; switching would add {diff}/month.",
