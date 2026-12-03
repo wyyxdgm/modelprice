@@ -2,7 +2,7 @@
  "meta": {
   "lang": "fr",
   "locale_tag": "fr-FR",
-  "title": "Calculateur prix/performance LLM 2026 — Le moins cher par score Arena",
+  "title": "Comparatif prix API LLM 2026 — Le moins cher par score Arena",
   "desc": "Trouvez le LLM le moins cher qui franchit votre barreau de qualité. Calculateur interactif : scores Arena (LMArena) × coût réel par tâche, avec tarifs pointe/creux, remises de cache et fusion CI stricte. Gratuit, sans inscription.",
   "ogTitle": "Le LLM le moins cher à chaque niveau de qualité — score Arena × coût réel",
   "ogDesc": "Définissez votre score Arena minimum et voyez le modèle le moins cher qui le franchit, le coût par point du palier suivant, et comment pointe/creux et cache changent la réponse."
