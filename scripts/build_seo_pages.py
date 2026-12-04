@@ -97,6 +97,23 @@ L10N = {
   "pd_cta_btn": "Open the interactive calculator",
   "pd_cta_line": "All numbers here are static board-price baselines. The interactive calculator reprices every model at your cache-hit rate and hour of day.",
   "pd_dataasof": "Data as of {captured} · generated {gen} (UTC)",
+  # —— /new-models 新模型雷达页（构建期读 data/radar.json：OR 日快照 diff 出的新上架模型）——
+  "rd_title": "New LLM models radar (2026) — freshly listed API models with prices",
+  "rd_desc": "We diff the public OpenRouter model catalog daily. Every newly listed LLM API shows up here within 24 hours with its $/M input/output price, cache-read price, context window and modality — usually days before it reaches arena leaderboards.",
+  "rd_h1": "New LLM models radar — freshly listed, priced, tracked",
+  "rd_intro": "Arena leaderboards update on their own cadence; API catalogs move faster. This radar diffs OpenRouter's public catalog every day: the first time a model id appears in our daily snapshot, it is listed below with the price and context it shipped with. Use it to spot new releases — and their pricing — before the boards pick them up.",
+  "rd_note": "Source: the OpenRouter public catalog (openrouter.ai/api/v1/models), snapshotted daily. “Listed” = the first date the id appeared in our snapshots; tracking started {since}, so models already present in the first snapshot are not listed. Prices are USD per 1M tokens (input/output) as returned by the catalog; ids are OpenRouter slugs — click a model to open its OpenRouter page.",
+  "rd_headline": "{n7} new listings in the last 7 days · {total} since {since}",
+  "rd_col_date": "Listed",
+  "rd_col_model": "Model",
+  "rd_col_in": "In $/M",
+  "rd_col_out": "Out $/M",
+  "rd_col_cache": "Cache read $/M",
+  "rd_col_ctx": "Context",
+  "rd_badge_img": "image out",
+  "rd_badge_var": "variant",
+  "rd_empty": "No newly listed models recorded yet — the radar starts diffing from the first daily snapshot.",
+  "rd_more": "…and {n} older listings (before {date}) — see the method page for tracking details.",
  },
  "zh": {
   "alt_title": "{model} 平替（2026）— 更便宜的替代品与同分数段对比",
@@ -161,6 +178,22 @@ L10N = {
   "pd_cta_btn": "打开交互计算器",
   "pd_cta_line": "本页全部数字是静态榜面价基线。交互计算器可按你设置的缓存命中率与时段对每个模型重算成本。",
   "pd_dataasof": "数据截至 {captured} · 生成于 {gen}（UTC）",
+  "rd_title": "新模型雷达（2026）— 最新上架的大模型 API 与定价",
+  "rd_desc": "每日 diff OpenRouter 公开模型目录：新上架的大模型 API 24 小时内收录于此，带 $/M 输入/输出价、缓存读价、上下文长度与模态——通常比竞技场榜单收录早好几天。",
+  "rd_h1": "新模型雷达 — 刚上架、有定价、持续追踪",
+  "rd_intro": "竞技场榜单按自己的节奏更新，API 目录动得更快。本雷达每日对 OpenRouter 公开目录做 diff：某个模型 id 第一次出现在我们的日快照里，就会带着首发定价与上下文长度列在下面——在新模型进榜之前发现它们。",
+  "rd_note": "数据源：OpenRouter 公开目录（openrouter.ai/api/v1/models），每日快照。「上架」= 该 id 首次出现在我们快照中的日期；追踪始于 {since}，首日快照里已有的历史模型不列。价格单位：美元/百万 token（输入/输出），取目录返回值；id 为 OpenRouter slug，点模型名可打开其 OpenRouter 页面。",
+  "rd_headline": "近 7 天新上架 {n7} 个 · {since} 以来共 {total} 个",
+  "rd_col_date": "上架",
+  "rd_col_model": "模型",
+  "rd_col_in": "输入 $/M",
+  "rd_col_out": "输出 $/M",
+  "rd_col_cache": "缓存读 $/M",
+  "rd_col_ctx": "上下文",
+  "rd_badge_img": "图像输出",
+  "rd_badge_var": "变体",
+  "rd_empty": "还没有记录到新上架模型——雷达从第一份日快照开始 diff。",
+  "rd_more": "…另有 {n} 个更早上架（{date} 之前）——追踪细节见方法页。",
  },
  "ja": {
   "alt_title": "{model} の安い代替（2026）— Arenaスコア × 実コスト比較",
@@ -225,6 +258,22 @@ L10N = {
   "pd_cta_btn": "インタラクティブ計算機を開く",
   "pd_cta_line": "本ページの数値はすべて静的なボード価格の基準値です。インタラクティブ計算機はヒット率と時間帯で各モデルを再計算します。",
   "pd_dataasof": "データ基準日 {captured} · 生成 {gen}（UTC）",
+  "rd_title": "新モデルレーダー（2026）— 登録されたばかりのLLM APIと価格",
+  "rd_desc": "OpenRouter の公開モデルカタログを毎日差分チェック。新しく登録された LLM API は 24 時間以内に $/M 入出力価格・キャッシュ読取価格・コンテキスト長・モダリティ付きでここに掲載されます—アリーナのリーダーボードより数日早く。",
+  "rd_h1": "新モデルレーダー — 新着・価格付き・追跡中",
+  "rd_intro": "アリーナのリーダーボードは独自のペースで更新されますが、API カタログはもっと速く動きます。このレーダーは OpenRouter の公開カタログを毎日 diff：モデル id が日次スナップショットに初めて現れた時点で、発表時の価格とコンテキスト長付きで以下に掲載します。",
+  "rd_note": "データソース：OpenRouter 公開カタログ（openrouter.ai/api/v1/models）、日次スナップショット。「登録」= その id がスナップショットに初めて現れた日。追跡開始は {since} — 初回スナップショットに既にあったモデルは掲載しません。価格は 100 万トークンあたりの USD（入力/出力）、カタログの返値のまま。id は OpenRouter の slug — モデル名をクリックすると OpenRouter ページが開きます。",
+  "rd_headline": "過去 7 日間の新規登録 {n7} 件 · {since} 以降合計 {total} 件",
+  "rd_col_date": "登録日",
+  "rd_col_model": "モデル",
+  "rd_col_in": "入力 $/M",
+  "rd_col_out": "出力 $/M",
+  "rd_col_cache": "キャッシュ読取 $/M",
+  "rd_col_ctx": "コンテキスト",
+  "rd_badge_img": "画像出力",
+  "rd_badge_var": "バリアント",
+  "rd_empty": "新しく登録されたモデルはまだ記録されていません—レーダーは最初の日次スナップショットから diff を始めます。",
+  "rd_more": "…さらに {n} 件の古い登録（{date} より前）— 追跡の詳細は方法ページを参照。",
  },
  "ko": {
   "alt_title": "{model} 저렴한 대안 (2026) — Arena 점수 × 실비용 비교",
@@ -289,6 +338,22 @@ L10N = {
   "pd_cta_btn": "대화형 계산기 열기",
   "pd_cta_line": "이 페이지의 모든 수치는 정적 보드 가격 기준입니다. 대화형 계산기는 히트율과 시간대로 각 모델을 다시 계산합니다.",
   "pd_dataasof": "데이터 기준 {captured} · 생성 {gen}(UTC)",
+  "rd_title": "신규 LLM 레이더 (2026) — 갓 등록된 API 모델과 가격",
+  "rd_desc": "OpenRouter 공개 모델 카탈로그를 매일 비교(diff)합니다. 새로 등록된 LLM API는 24시간 이내에 $/M 입출력 가격, 캐시 읽기 가격, 컨텍스트 길이, 모달리티와 함께 여기에 올라옵니다 — 아레나 리더보드보다 며칠 빠르게.",
+  "rd_h1": "신규 LLM 모델 레이더 — 갓 등록, 가격 포함, 추적 중",
+  "rd_intro": "아레나 리더보드는 자기 페이로 업데이트되지만 API 카탈로그는 더 빨리 움직입니다. 이 레이더는 OpenRouter 공개 카탈로그를 매일 diff합니다: 모델 id가 일일 스냅샷에 처음 나타나면 발표 당시 가격과 컨텍스트 길이와 함께 아래에 등재됩니다 — 보드에 편입되기 전에 새 릴리스와 그 가격을 먼저 발견하세요.",
+  "rd_note": "데이터 출처: OpenRouter 공개 카탈로그(openrouter.ai/api/v1/models), 일일 스냅샷. 「등록」= 해당 id가 스냅샷에 처음 나타난 날짜. 추적 시작은 {since} — 첫 스냅샷에 이미 있던 모델은 게재하지 않습니다. 가격 단위: 토큰 100만 개당 USD(입력/출력), 카탈로그 반환값 그대로. id는 OpenRouter slug — 모델명을 클릭하면 OpenRouter 페이지가 열립니다.",
+  "rd_headline": "최근 7일 신규 등록 {n7}건 · {since} 이후 총 {total}건",
+  "rd_col_date": "등록일",
+  "rd_col_model": "모델",
+  "rd_col_in": "입력 $/M",
+  "rd_col_out": "출력 $/M",
+  "rd_col_cache": "캐시 읽기 $/M",
+  "rd_col_ctx": "컨텍스트",
+  "rd_badge_img": "이미지 출력",
+  "rd_badge_var": "변형",
+  "rd_empty": "아직 기록된 신규 등록 모델이 없습니다—레이더는 첫 일일 스냅샷부터 diff를 시작합니다.",
+  "rd_more": "…더 오래된 등록 {n}건({date} 이전) — 추적 세부사항은 방법 페이지 참조.",
  },
  "fr": {
   "alt_title": "Alternatives moins chères à {model} (2026) — score Arena × coût réel",
@@ -353,6 +418,22 @@ L10N = {
   "pd_cta_btn": "Ouvrir le calculateur interactif",
   "pd_cta_line": "Tous les chiffres ici sont des bases statiques au prix du classement. Le calculateur interactif reprécise chaque modèle à votre taux de cache et à l'heure choisie.",
   "pd_dataasof": "Données au {captured} · généré le {gen} (UTC)",
+  "rd_title": "Radar des nouveaux modèles LLM (2026) — API fraîchement listées avec prix",
+  "rd_desc": "Nous comparons chaque jour le catalogue public d'OpenRouter. Tout nouveau modèle LLM API listé apparaît ici sous 24 h avec son prix $/M entrée/sortie, son prix de lecture de cache, son contexte et ses modalités — souvent plusieurs jours avant les classements d'arène.",
+  "rd_h1": "Radar des nouveaux modèles LLM — listés, tarifés, suivis",
+  "rd_intro": "Les classements d'arène suivent leur propre cadence ; les catalogues d'API bougent plus vite. Ce radar compare chaque jour le catalogue public d'OpenRouter : la première fois qu'un id de modèle apparaît dans notre instantané quotidien, il est listé ci-dessous avec le prix et le contexte de sa mise en ligne — pour repérer les nouvelles sorties et leur tarification avant que les classements ne les intègrent.",
+  "rd_note": "Source : le catalogue public d'OpenRouter (openrouter.ai/api/v1/models), instantané quotidien. « Listé » = première date à laquelle l'id est apparu dans nos instantanés ; suivi commencé le {since}, les modèles déjà présents dans le premier instantané ne sont pas listés. Prix en USD par million de tokens (entrée/sortie), tels que renvoyés par le catalogue ; les id sont des slugs OpenRouter — cliquez un modèle pour ouvrir sa page OpenRouter.",
+  "rd_headline": "{n7} nouveautés sur les 7 derniers jours · {total} depuis {since}",
+  "rd_col_date": "Listé le",
+  "rd_col_model": "Modèle",
+  "rd_col_in": "Entrée $/M",
+  "rd_col_out": "Sortie $/M",
+  "rd_col_cache": "Lecture cache $/M",
+  "rd_col_ctx": "Contexte",
+  "rd_badge_img": "sortie image",
+  "rd_badge_var": "variante",
+  "rd_empty": "Aucun nouveau modèle enregistré pour l'instant — le radar commence à comparer à partir du premier instantané quotidien.",
+  "rd_more": "…et {n} listings plus anciens (avant le {date}) — voir la page méthode pour le détail du suivi.",
  },
 }
 
@@ -837,6 +918,94 @@ def build_price_drops(lc, t, events, leaderboards, captured, gen_now):
     return html, canon
 
 
+# ==================== /new-models 新模型雷达页 ====================
+# 数据源：data/radar.json（scripts/new_model_radar.py 从 OR 日快照全量重扫生成，
+# first_seen = 模型 id 首次出现的快照日期）。构建期直出静态表 —— 严禁客户端 JS 拉数据。
+RD_WINDOW_DAYS = 45  # 页面只展示最近 N 天的上架记录；更早的归入 rd_more 折叠行（不做静默截断）
+
+
+def load_radar():
+    """读 data/radar.json；缺文件/坏 JSON → 空数据（页面渲染空态，构建不炸）。"""
+    p = ROOT / "data" / "radar.json"
+    if not p.exists():
+        return {"generated": "", "baseline": "", "models": []}
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(d.get("models"), list):
+            raise ValueError("models 不是数组")
+        return d
+    except (ValueError, json.JSONDecodeError) as e:
+        print(f"⚠️ data/radar.json 无法解析（{e}）— 雷达页按空数据渲染", file=sys.stderr)
+        return {"generated": "", "baseline": "", "models": []}
+
+
+def _days_before(date_str, days):
+    import datetime
+    d = datetime.date.fromisoformat(date_str)
+    return (d - datetime.timedelta(days=days)).isoformat()
+
+
+def build_new_models(lc, t, radar, gen_now):
+    canon = "new-models.html"
+    models = radar.get("models") or []
+    since = radar.get("baseline", "")
+    generated = radar.get("generated", "")
+
+    html = head(lc, t["rd_title"], t["rd_desc"], canon, alt_path=canon, og=True)
+    html += lang_nav(lc)
+    html += f'<h1 style="margin-top:10px">{t["rd_h1"]}</h1>'
+    if models:
+        latest = max(m["first_seen"] for m in models)
+        n7 = sum(1 for m in models if m["first_seen"] >= _days_before(latest, 7))
+        html += f'<p class="pd-headline">{t["rd_headline"].format(n7=n7, total=len(models), since=since)}</p>'
+    html += f'<p class="hint">{t["rd_intro"]}</p>'
+    html += f'<p class="hint pd-note">{t["rd_note"].format(since=since)}</p>'
+
+    if not models:
+        html += f'<div class="panel" style="margin-top:12px"><p class="hint">{t["rd_empty"]}</p></div>'
+    else:
+        cutoff = _days_before(max(m["first_seen"] for m in models), RD_WINDOW_DAYS)
+        shown = sorted((m for m in models if m["first_seen"] >= cutoff),
+                       key=lambda m: (m["first_seen"], m["author"], m["id"]), reverse=True)
+        older = len(models) - len(shown)
+        rows = []
+
+        def _pcell(v):
+            return f"${fmt_price(v)}" if v is not None else "—"
+
+        for m in shown:
+            pin, pout, pc = _pcell(m["in"]), _pcell(m["out"]), _pcell(m["cache_read"])
+            ctx = f"{m['ctx']:,}" if m["ctx"] else "—"
+            badges = ""
+            if m.get("img_out"):
+                badges += f' <span class="pd-badge">{t["rd_badge_img"]}</span>'
+            if m.get("variant"):
+                badges += f' <span class="pd-badge">{t["rd_badge_var"]}</span>'
+            url = f"https://openrouter.ai/{m['id']}"
+            rows.append(f'<tr class="nr-row" data-nr-row><td>{m["first_seen"]}</td>'
+                        f'<td class="nm"><b><a href="{url}" rel="nofollow noopener" target="_blank">{m["name"]}</a></b>{badges}<br>'
+                        f'<span class="pd-src">{m["id"]}</span></td>'
+                        f'<td>{pin}</td><td>{pout}</td><td>{pc}</td>'
+                        f'<td class="num">{ctx}</td></tr>')
+        tbl = (f'<table class="ranktbl pd" data-nr-count="{len(shown)}">'
+               f'<thead><tr><th>{t["rd_col_date"]}</th><th>{t["rd_col_model"]}</th>'
+               f'<th>{t["rd_col_in"]}</th><th>{t["rd_col_out"]}</th>'
+               f'<th>{t["rd_col_cache"]}</th><th>{t["rd_col_ctx"]}</th></tr></thead>'
+               f'<tbody>{"".join(rows)}</tbody></table>')
+        html += f'<div class="panel" style="margin-top:12px">{tbl}</div>'
+        if older > 0:
+            html += (f'<p class="hint" style="margin-top:6px">'
+                     f'{t["rd_more"].format(n=older, date=cutoff)}</p>')
+    calc_href = locale_prefix(lc)
+    html += (f'<div class="panel" style="margin-top:12px"><p class="hint">{t["pd_cta_line"]}</p>'
+             f'<p style="margin-top:8px"><a class="btn primary" href="{calc_href}">{t["pd_cta_btn"]}</a></p></div>')
+    html += (f'<p class="hint" style="margin-top:18px">{t["pd_dataasof"].format(captured=generated, gen=gen_now)} '
+             f'<a href="{locale_prefix(lc)}method.html">{t["method"]}</a> · '
+             f'<a href="{locale_prefix(lc)}">{t["back"]}</a></p></div>\n'
+             f'<script src="/analytics.js" defer></script>\n</body>\n</html>')
+    return html, canon
+
+
 def append_llms(line):
     """往 dist/llms.txt 的 Pages 段追加一行（build_seo_pages 在 build_site 之后跑）。"""
     f = OUT / "llms.txt"
@@ -875,6 +1044,7 @@ def main():
     entries = []
     gen_now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
     events = js_price_events()
+    radar = load_radar()
     for lc in LOCALES:
         t = L10N[lc]
         od = (OUT / lc / "alternatives") if lc != "en" else (OUT / "alternatives")
@@ -899,9 +1069,16 @@ def main():
         f.write_text(html, encoding="utf-8")
         entries.append((lc, canon))
         n_pages += 1
+        # /new-models 新模型雷达页（数据 = data/radar.json，new_model_radar.py 从 OR 快照 diff）
+        html, canon = build_new_models(lc, t, radar, gen_now)
+        f = (OUT / lc / canon) if lc != "en" else (OUT / canon)
+        f.write_text(html, encoding="utf-8")
+        entries.append((lc, canon))
+        n_pages += 1
     n_canon, n_urls = append_sitemap(entries)
     append_llms(f"- [Price drops & changes]({DOMAIN}/price-drops.html): every tracked LLM price move — old → new $/M prices, effective dates, sources, and an auto-computed verdict of whether each model stays on its board's Pareto frontier after the change.")
-    print(f"seo pages: wrote {n_pages} files ({n_canon} canonical paths, sitemap +{n_urls} urls, frontier={len(tiers)}, locales={len(LOCALES)}, price_events={len(events)})")
+    append_llms(f"- [New models radar]({DOMAIN}/new-models.html): every newly listed LLM API we detect in the daily OpenRouter catalog diff — first-seen date, $/M in/out and cache prices, context window, modality — usually days before arena boards pick them up.")
+    print(f"seo pages: wrote {n_pages} files ({n_canon} canonical paths, sitemap +{n_urls} urls, frontier={len(tiers)}, locales={len(LOCALES)}, price_events={len(events)}, radar_models={len(radar['models'])})")
 
 
 if __name__ == "__main__":

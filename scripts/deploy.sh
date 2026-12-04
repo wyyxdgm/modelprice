@@ -165,4 +165,26 @@ n_pdsm=$(smoke_curl -s --max-time 20 "$B/sitemap.xml" | grep -c 'price-drops' ||
 ll=$(smoke_curl -s --max-time 20 "$B/llms.txt")
 [[ "$ll" == *'/price-drops.html'* ]] || { echo "❌ llms.txt 缺 price-drops 条目"; fail=1; }
 
+# ⑪ /new-models 新模型雷达页（2026-12-04）：5 语言 200 + 雷达表直出（禁 JS 后内容仍在）
+#    + canonical/og/twitter + sitemap/llms.txt 含新页 + 数据新鲜度脚注
+r1=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/new-models.html")
+r2=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/zh/new-models.html")
+r3=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/ja/new-models.html")
+[[ "$r1" == "200" && "$r2" == "200" && "$r3" == "200" ]] || { echo "❌ new-models 状态码: en=$r1 zh=$r2 ja=$r3"; fail=1; }
+rd=$(smoke_curl -s --max-time 20 "$B/new-models.html")
+[[ "$rd" == *'<link rel="canonical" href="https://modelprice.damolabs.app/new-models.html">'* ]] || { echo "❌ new-models 缺 canonical"; fail=1; }
+[[ "$rd" == *'property="og:image"'* && "$rd" == *'name="twitter:card"'* ]] || { echo "❌ new-models 缺 og:image/twitter:card"; fail=1; }
+n_rd=$(echo "$rd" | grep -o 'data-nr-row' | wc -l | tr -d ' ')
+# ⚠️ grep -o|wc -l 数出现次数（同 ⑤ 的教训）：雷达表可能挤在一行，grep -c 会假性不足
+[[ "$n_rd" -ge 1 ]] || { echo "❌ new-models 雷达表行数异常: $n_rd (期望 ≥1 新上架行)"; fail=1; }
+[[ "$rd" == *'Data as of 20'* && "$rd" == *'generated 20'* ]] || { echo "❌ new-models 缺 Data as of/generated 脚注"; fail=1; }
+[[ "$rd" == *'src="/analytics.js"'* ]] || { echo "❌ new-models 缺 analytics.js"; fail=1; }
+rdz=$(smoke_curl -s --max-time 20 "$B/zh/new-models.html")
+[[ "$rdz" == *'新模型雷达'* ]] || { echo "❌ /zh/new-models title 非 中文"; fail=1; }
+[[ "$rdz" == *'<html lang="zh">'* ]] || { echo "❌ /zh/new-models html lang 非 zh"; fail=1; }
+n_rdsm=$(smoke_curl -s --max-time 20 "$B/sitemap.xml" | grep -c 'new-models' || true)
+[[ "$n_rdsm" -ge 5 ]] || { echo "❌ sitemap 缺 new-models 条目: $n_rdsm (期望 ≥5 语言)"; fail=1; }
+ll2=$(smoke_curl -s --max-time 20 "$B/llms.txt")
+[[ "$ll2" == *'/new-models.html'* ]] || { echo "❌ llms.txt 缺 new-models 条目"; fail=1; }
+
 [[ $fail -eq 0 ]] && echo "🎉 冒烟全过" || { echo "💥 冒烟有失败项"; exit 1; }
