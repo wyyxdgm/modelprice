@@ -59,6 +59,15 @@ L10N = {
                "agent": "Agent runs are token-hungry: large contexts in, long outputs out. The tiers below are ranked by board price per task — the interactive calculator adds cache-hit and time-of-day corrections.",
                "offpeak": "Several vendors price off-peak hours at a steep discount (DeepSeek: exactly ×0.5). The tiers below are the board-price baseline; open the calculator's weekly 168-hour curve to see the nightly drops."},
   "sc_cta": "Open the {scene} scenario in the calculator",
+  # —— 场景页 FAQ（可选：哪个语言配了 sc_faq 就渲染哪个语言；{rank_href} = 该语言首页 ?tab=rank 内链）——
+  # en coding 词族「cheapest ai model for coding」（补全位1×2，蓝海）—— H2/FAQ 补变体 + 内链 tab①（SEO 排期 D6）
+  "sc_faq_h2": "Cheapest AI model for coding — FAQ",
+  "sc_faq": [
+    ["What is the cheapest AI model for coding right now?",
+     "The table above ranks every frontier tier by real cost per task: the bottom row is the cheapest AI model for coding that clears an Arena WebDev quality bar, and each row above it is the cheapest model at a higher bar. Pick the lowest row that meets your score requirement — that is the cheapest AI coding model for your quality bar at board prices. To reprice every model at your own cache-hit rate and hour of day, <a href=\"{rank_href}\">open the interactive ranking of the cheapest AI models for coding</a>."],
+    ["Is the cheapest LLM for coding also the best value?",
+     "Not always. A model can be the cheapest LLM for coding at a low quality bar while a slightly stronger tier costs only pennies more per extra Arena point. The frontier is built threshold by threshold, so the table doubles as a value comparison: each step up shows what the next tier costs per additional point, and you stop where the marginal point is not worth it for your workload."],
+  ],
   # —— /price-drops 静态调价页（构建期从 src/js/03-pricing.js 提取事件 + all.json 前沿算法自动判结论）——
   "pd_title": "LLM price drops & changes (2026) — tracked moves with value verdicts",
   "pd_desc": "Every tracked LLM API price change behind the Arena WebDev board: old → new $/M token prices, effective dates, vendor sources, and an auto-computed verdict — does the model stay on the price-performance Pareto frontier after the change?",
@@ -508,7 +517,16 @@ def build_scene(lc, t, scene, entry, captured):
     html += f"""<h1 style="margin-top:10px">{t['sc_h1'][key]}</h1>
 <p class="hint">{t['sc_intro'][key]}</p>
 <div class="panel" style="margin-top:12px">{cost_table(lc, t, rows, t['tbl'][0])}</div>
-<div class="panel" style="margin-top:12px"><p class="hint">{t['cta_line']}</p>
+"""
+    # FAQ 区块（可选：语言配了 sc_faq 才渲染，其余语言页面保持不变）
+    faq = t.get("sc_faq")
+    if faq:
+        rank_href = locale_prefix(lc) + "?tab=rank"
+        qa = "".join(f'<h3 style="margin:14px 0 4px;font-size:14.5px">{q}</h3>'
+                     f'<p class="hint">{a.format(rank_href=rank_href)}</p>'
+                     for q, a in faq)
+        html += f'<div class="panel" style="margin-top:12px"><h2>{t["sc_faq_h2"]}</h2>{qa}</div>\n'
+    html += f"""<div class="panel" style="margin-top:12px"><p class="hint">{t['cta_line']}</p>
 <p style="margin-top:8px"><a class="btn primary" href="{calc_href}">{t['sc_cta'].format(scene=t['sc_h1'][key].split('—')[0].strip() if scene!='offpeak' else t['sc_h1'][key])}</a></p></div>
 """
     html += footer(lc, t, captured, locale_prefix(lc))
