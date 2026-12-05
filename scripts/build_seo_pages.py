@@ -150,6 +150,10 @@ L10N = {
                "agent": "Agent 运行吃 token：长上下文进、长输出出。下表按榜面单任务成本排列——交互计算器可叠加缓存命中与时段修正。",
                "offpeak": "多家厂商在错峰时段大幅降价（DeepSeek：恰好半价）。下表是榜面价基线；打开交互计算器的 168 小时周成本曲线可看夜间降价窗口。"},
   "sc_cta": "在计算器中打开「{scene}」场景",
+  # —— zh coding 词族「ai编程模型排行榜」（位1×2）—— coding 页加「排行榜」区块 + code 榜内链（SEO 排期 D7）
+  # 按场景字典：只配了 coding，agent / offpeak 页保持不变；{rank_href} = zh 首页 ?tab=rank（code 榜）
+  "sc_rank_h2": {"coding": "AI 编程模型排行榜（2026）— 按真实单任务成本排列"},
+  "sc_rank": {"coding": "本页即一份按真实成本排列的 AI 编程模型排行榜：以 Arena WebDev 代码榜实测分数为质量门槛，每个门槛给出跨过它的最便宜模型与升一档的每分边际成本，价格随厂商调价滚动更新。要按自己的缓存命中率与深夜错峰时段重算成本、或在「此刻 / 峰时 / 谷时」三种口径间切换，<a href=\"{rank_href}\">打开交互版 AI 编程模型排行榜（code 榜）</a>。"},
   "pd_title": "大模型降价与调价事件（2026）— 每次调价自动判性价比",
   "pd_desc": "Arena WebDev 榜背后的每一次大模型 API 调价：旧价 → 新价（$/M token）、生效日期、厂商来源，以及自动计算的性价比结论——调价后该模型还在不在「分数段最优价」帕累托前沿上。",
   "pd_h1": "大模型降价与调价 — 有追踪、有出处、有结论",
@@ -607,6 +611,12 @@ def build_scene(lc, t, scene, entry, captured):
                      f'<p class="hint">{a.format(rank_href=rank_href)}</p>'
                      for q, a in faq)
         html += f'<div class="panel" style="margin-top:12px"><h2>{t["sc_faq_h2"]}</h2>{qa}</div>\n'
+    # 排行榜区块（可选：语言配了 sc_rank 才渲染，按 scene 取文案；{rank_href} = 该语言首页 ?tab=rank code 榜内链）
+    rank = (t.get("sc_rank") or {}).get(scene)
+    if rank:
+        rank_href = locale_prefix(lc) + "?tab=rank"
+        html += (f'<div class="panel" style="margin-top:12px"><h2>{t["sc_rank_h2"][scene]}</h2>'
+                 f'<p class="hint">{rank.format(rank_href=rank_href)}</p></div>\n')
     html += f"""<div class="panel" style="margin-top:12px"><p class="hint">{t['cta_line']}</p>
 <p style="margin-top:8px"><a class="btn primary" href="{calc_href}">{t['sc_cta'].format(scene=t['sc_h1'][key].split('—')[0].strip() if scene!='offpeak' else t['sc_h1'][key])}</a></p></div>
 """
