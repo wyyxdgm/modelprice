@@ -485,6 +485,15 @@
   "copy": "Copy link",
   "copiedHint": "Paste it anywhere — the link carries your full analysis state"
  },
+ "banner_b4": {
+  "title": "Stop copy-pasting API keys into scripts. Route them through a self-hosted agent workbench — open source, BYOK, your server.",
+  "btn": "See the project →",
+  "close": "Dismiss"
+ },
+ "aff": {
+  "title": "Compare with your stack / get compute for less",
+  "note": "Sponsored links"
+ },
  "calc": {
   "h2": "AI bill check-up — your spend vs official direct API",
   "intro": "Tick the AI subscriptions you pay for and pick your main scenario: we estimate the official-direct API cost with an 80/20 blend — 80% of calls on the cheapest model above your bar, 20% on the next tier up — then compare it with your current monthly spend.",

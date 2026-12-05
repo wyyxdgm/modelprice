@@ -965,6 +965,44 @@ TC('分享链路：og/twitter 齐全 + 分享栏三键各发一条 mp_share_clic
   return 'og:image(1200×630)/twitter:card/shareBar 在位；x→reddit→copy 各发 mp_share_click（channel 区分）';
 });
 
+/* ==================== B4 引流条 + 联盟位（2026-12-05，B4 导流第一步） ==================== */
+TC('B4 导流：引流条/联盟位产物在位 + 常量口径 + 关闭态零 CLS 链路', ()=>{
+  const fs=require('fs'), P=require('path');
+  const ROOT=P.join(__dirname,'..');
+  const idx=fs.readFileSync(P.join(ROOT,'dist','index.html'),'utf8');
+  for(const mark of ['id="b4Banner"','id="affSlot"'])
+    if(!idx.includes(mark)) throw new Error('dist/index.html 缺 '+mark);
+  /* 零 CLS 关键链：① 引流条后紧跟内联同步脚本，首帧前应用 localStorage 关闭态（不会先渲染再收起）
+     ② CSS 有 .b4banner[hidden]{display:none}，hidden 不被 display 规则覆盖
+     ③ 联盟位默认关闭 → JS 不写 #affSlot，空容器零高度 */
+  if(!idx.includes("<script>try{if(localStorage.getItem('mp_b4_banner_closed')"))
+    throw new Error('引流条后缺首帧前关闭态内联脚本');
+  if(!fs.readFileSync(P.join(ROOT,'src','css','style.css'),'utf8').includes('.b4banner[hidden]{display:none}'))
+    throw new Error('style.css 缺 .b4banner[hidden]{display:none}');
+  if(typeof B4_URL!=='string'||!/^https:\/\//.test(B4_URL)) throw new Error('B4_URL 常量异常: '+B4_URL);
+  if(AFFILIATE_ENABLED!==false||!Array.isArray(AFFILIATE_ITEMS)) throw new Error('联盟位默认态应为 false + []');
+  if(!fs.readFileSync(P.join(ROOT,'src','js','08-interact.js'),'utf8').includes("rel='sponsored nofollow"))
+    throw new Error('联盟链接缺 rel="sponsored nofollow"');
+  const interactSrc=fs.readFileSync(P.join(ROOT,'src','js','08-interact.js'),'utf8');
+  if(!interactSrc.includes('a.href=B4_URL')) throw new Error('08-interact.js 未把引流条 href 指向 B4_URL');
+  const slot=document.getElementById('affSlot');
+  if(slot.children.length||slot.innerHTML) throw new Error('联盟位关闭态仍有渲染内容（会占高度）');
+  return '引流条 5 locale 在位 + href=B4_URL + 首帧前关闭态 + 联盟位关闭态零渲染';
+});
+TC('B4 导流：5 locale 首页引流条文案均构建期注入（无占位符残留）', ()=>{
+  const fs=require('fs'), P=require('path');
+  const pages=[['en','dist/index.html'],['zh','dist/zh/index.html'],['ja','dist/ja/index.html'],['ko','dist/ko/index.html'],['fr','dist/fr/index.html']];
+  const bad=[];
+  for(const [lc,rel] of pages){
+    const s=fs.readFileSync(P.join(__dirname,'..',rel),'utf8');
+    if(!s.includes('id="b4Banner"')) bad.push(rel+' 缺引流条');
+    if(/\{\{banner_b4\./.test(s)||/\{\{aff\./.test(s)) bad.push(rel+' 有未注入占位符');
+    if(!s.includes('class="b4close"')) bad.push(rel+' 缺关闭按钮');
+  }
+  if(bad.length) throw new Error(bad.join(' | '));
+  return pages.length+' 个 locale 首页引流条文案 + 关闭按钮全部构建期注入';
+});
+
 /* ==================== W2 AI 月度账单体检与混搭配置器（2026-11-27，src/js/11-calculator.js） ==================== */
 /* 测试统一走「榜面快照」情景（reset() = offTime），与历史结论同一口径，可复现。 */
 function calcReset(){ reset(); S.tab='calc';

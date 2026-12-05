@@ -23,12 +23,19 @@ SRC_RE = re.compile(r'<script src="(/assets/js/[^"]+)"></script>')
 
 
 def fetch(path, local):
-    """优先从本地服务器拿（与用户看到的完全一致），拿不到回退 dist/ 文件。"""
+    """优先从本地服务器拿（与用户看到的完全一致），拿不到回退 dist/ 文件。
+    8080 端口可能被别的项目占用（2026-12-05 实测被 Tidiao landing 占用）——
+    响应里必须有本站的 DATA 块才算数，否则同样回退本地 dist/，不误测别人的站。"""
     try:
         with urllib.request.urlopen(BASE + path, timeout=3) as r:
-            return r.read().decode("utf-8"), f"HTTP {BASE}{path}"
+            body = r.read().decode("utf-8")
     except Exception:
-        return local.read_text(encoding="utf-8"), f"file {local}"
+        body = ""
+    if path == "/" and not DATA_RE.search(body):
+        return local.read_text(encoding="utf-8"), f"file {local} (8080 非本站)"
+    if body:
+        return body, f"HTTP {BASE}{path}"
+    return local.read_text(encoding="utf-8"), f"file {local}"
 
 
 def main():

@@ -214,9 +214,29 @@ input[type=range]{accent-color:var(--accent)}
 .share .btn{font-size:12px;padding:3px 9px;border-radius:14px;line-height:1.4}
 .share .btn:hover{border-color:var(--accent);color:var(--text)}
 
+/* ===== B4 顶部引流条（可关闭；关闭态内联脚本首帧前应用 = 零 CLS） ===== */
+.b4banner{background:linear-gradient(180deg,#13293a,#101f2c);border-bottom:1px solid var(--line2)}
+.b4banner[hidden]{display:none}
+.b4in{max-width:1760px;margin:0 auto;padding:10px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.b4txt{flex:1;min-width:240px;margin:0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.b4act{display:flex;gap:6px;align-items:center}
+.b4link{font-size:12.5px;white-space:nowrap;text-decoration:none}
+.b4link:hover{border-color:var(--gold);color:var(--gold)}
+.b4close{background:none;border:0;color:var(--dim2);font-size:18px;line-height:1;padding:4px 8px;cursor:pointer}
+.b4close:hover{color:var(--text)}
+
+/* ===== 联盟位卡（#affSlot 空容器零高度 = 关闭态零 CLS） ===== */
+.affcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.affcard h2{margin:0 0 8px}
+.afflinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.afflinks a{font-size:12.5px;text-decoration:none}
+.affnote{font-size:11.5px;color:var(--dim2);margin-top:8px}
+
 /* ===== 手机（≤720px）：压缩留白、加大触摸目标 ===== */
 @media(max-width:720px){
   .wrap{padding:14px 12px 60px}
+  .b4in{padding:8px 12px}
+  .b4txt{font-size:12.5px}
   h1{font-size:17.5px}
   h1 .sub{display:block;font-size:12.5px;margin-top:2px}
   .intro{padding:10px 12px}

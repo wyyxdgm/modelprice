@@ -22,6 +22,19 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<!-- —— B4 顶部引流条（B4 导流第一步）：关闭态存 localStorage['mp_b4_banner_closed']，
+     紧随其后的内联同步脚本在首帧前应用已存的关闭态 —— 不会先渲染再收起，零 CLS。
+     链接 href 运行时由 08-interact.js 的 B4_URL 常量覆盖（改链接只动那一处常量）。 —— -->
+<div class="b4banner" id="b4Banner">
+  <div class="b4in">
+    <p class="b4txt">{{banner_b4.title}}</p>
+    <div class="b4act">
+      <a class="b4link btn" href="https://github.com/wyyxdgm/Tidiao" target="_blank" rel="noopener">{{banner_b4.btn}}</a>
+      <button class="b4close" type="button" title="{{banner_b4.close}}" aria-label="{{banner_b4.close}}">×</button>
+    </div>
+  </div>
+</div>
+<script>try{if(localStorage.getItem('mp_b4_banner_closed')==='1'){var b=document.getElementById('b4Banner');if(b)b.hidden=true;}}catch(e){}</script>
 <div class="wrap">
 
 <header class="top">
@@ -229,6 +242,10 @@ __HEAD_EXTRA__<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www
         </div>
         <div class="hint">{{rank.tblNote}}</div>
       </div>
+
+      <!-- —— 联盟位（B4 导流 + 变现，2026-12-05）：AFFILIATE_ENABLED=false 时 08-interact.js
+           不写入任何内容 —— 空容器零高度 = 零 CLS；tag 批下来改常量即开。 —— -->
+      <div id="affSlot" style="margin-top:14px"></div>
 
       <!-- —— 三供应商对比区块（SEO D3 ja：ChatGPT / Gemini / Claude API 料金比較）——
            数据现成：按当前质量门槛 + 画像，在当前榜里各厂商取最便宜的一个模型。

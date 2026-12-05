@@ -485,6 +485,15 @@
   "copy": "Copier le lien",
   "copiedHint": "Collez-le n'importe où — le lien contient tout l'état de votre analyse"
  },
+ "banner_b4": {
+  "title": "Arrêtez de coller vos clés API dans des scripts. Passez à un atelier d'agents IA auto-hébergé — open source, BYOK, sur votre serveur.",
+  "btn": "Voir le projet →",
+  "close": "Fermer"
+ },
+ "aff": {
+  "title": "Comparez avec votre stack / obtenez du compute moins cher",
+  "note": "Liens sponsorisés"
+ },
  "calc": {
   "h2": "Bilan mensuel IA — vos dépenses vs API officiel direct",
   "intro": "Cochez vos abonnements IA actuels et choisissez votre scénario principal : nous estimons le coût officiel direct avec un mix 80/20 — 80 % des appels sur le modèle le moins cher au-dessus de votre barre, 20 % sur le palier supérieur — puis le comparons à votre dépense mensuelle actuelle.",

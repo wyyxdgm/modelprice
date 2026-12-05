@@ -1,4 +1,42 @@
 
+/* ---------- B4 引流条 + 联盟位（B4 导流第一步，2026-12-05）----------
+   B4_URL = 自托管 AI 任务编排平台的对外入口 —— landing 上线后只改这一处（模板里的静态
+   href 只是 no-JS 兜底，运行时被这里覆盖）。
+   AFFILIATE_ENABLED / AFFILIATE_ITEMS = 联盟位开关与条目；false 时 #affSlot 不写入任何
+   内容（空容器零高度 = 零 CLS）。tag 批下来后 ENABLED 改 true + 填 ITEMS 即开，
+   链接自动带 rel="sponsored nofollow"。 */
+const B4_URL='https://github.com/wyyxdgm/Tidiao';   /* 自托管编排平台 = Tidiao（2026-12-05 已验证公开仓库） */
+const AFFILIATE_ENABLED=false;
+const AFFILIATE_ITEMS=[];   // 例：{name:'Vendor X',url:'https://…',label:'低价拿算力'}
+
+(function(){                                   /* 引流条：href 覆盖 + 关闭（关了就记住） */
+  const b=document.getElementById('b4Banner');
+  if(!b) return;
+  const a=b.querySelector('.b4link'); if(a) a.href=B4_URL;
+  const x=b.querySelector('.b4close');
+  if(x&&x.addEventListener) x.addEventListener('click',()=>{
+    b.hidden=true;
+    try{ localStorage.setItem('mp_b4_banner_closed','1'); }catch(e){}
+  });
+})();
+
+(function(){                                   /* 联盟位：仅开关打开且有条目时渲染 */
+  if(!AFFILIATE_ENABLED||!AFFILIATE_ITEMS.length) return;
+  const slot=document.getElementById('affSlot'); if(!slot) return;
+  const card=el('div','affcard');
+  const h=el('h2'); h.textContent=T('aff.title'); card.appendChild(h);
+  const row=el('div','afflinks');
+  AFFILIATE_ITEMS.forEach(it=>{
+    const a=el('a','btn'); a.href=it.url; a.target='_blank';
+    a.rel='sponsored nofollow noopener'; a.textContent=it.label||it.name;
+    row.appendChild(a);
+  });
+  card.appendChild(row);
+  const note=el('div','affnote'); note.textContent=T('aff.note');
+  card.appendChild(note);
+  slot.appendChild(card);
+})();
+
 /* ---------- range slider ---------- */
 const rng=$('#rng');
 function syncInputs(){
