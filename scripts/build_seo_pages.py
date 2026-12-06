@@ -234,6 +234,10 @@ L10N = {
                "agent": "Agentは長文入力・長文出力でトークンを消費します。以下はボード価格順——計算機でキャッシュ・時間帯補正を追加できます。",
                "offpeak": "複数ベンダーはオフピークに大幅割引（DeepSeek：ちょうど半額）。以下はボード価格の基準；計算機の168時間週次曲線で夜間の下がり幅を確認できます。"},
   "sc_cta": "計算機で「{scene}」シナリオを開く",
+  # —— ja coding 词族「ai 料金 比較 コーディング」（补全位1×2）—— coding 页加「料金比較」视角区块（价格×能力双轴；ja 竞品首屏全是只谈能力不谈价的内容文/Qiita，本区块是差异化缺口，SEO 排期 D8）
+  # 按场景字典：只配了 coding，agent / offpeak 页保持不变；{rank_href} = ja 首页 ?tab=rank（code 榜）
+  "sc_pricecmp_h2": {"coding": "AI コーディングの料金比較 — 能力×価格の両軸で選ぶ"},
+  "sc_pricecmp": {"coding": "コーディング系の AI 記事の多くはモデルの能力だけを語り、料金までは追えていません。このページは Arena WebDev の実測スコアを品質ハードルにして、各ハードルを最安でクリアするモデルを実タスクコスト順に並べる「能力×価格」両軸の料金比較表です。1ティア上の 1 ポイントあたり追加コストも出るので、どこでコストを止めるべきかの判断がつきます。掲載はボード価格（キャッシュヒット 0% 想定）。自分のヒット率と深夜オフピークの時間帯で料金を再計算するには、<a href=\"{rank_href}\">対話式の AI API 料金比較（コーディングモデルのランキング付き）</a>を開いてください。"},
   "pd_title": "LLM 価格改定・値下げトラッカー（2026）— 各改定のコスパ判定つき",
   "pd_desc": "Arena WebDev ボードの背後にある LLM API の価格改定をすべて掲載：旧→新の $/M トークン価格、発効日、ベンダー出典、そして自動判定 — 改定後もそのモデルは価格性能パレート最前線に残るか。",
   "pd_h1": "LLM の値下げ・価格改定 — 追跡し、出典を示し、判定する",
@@ -617,6 +621,12 @@ def build_scene(lc, t, scene, entry, captured):
         rank_href = locale_prefix(lc) + "?tab=rank"
         html += (f'<div class="panel" style="margin-top:12px"><h2>{t["sc_rank_h2"][scene]}</h2>'
                  f'<p class="hint">{rank.format(rank_href=rank_href)}</p></div>\n')
+    # 料金比較区块（可选：语言配了 sc_pricecmp 才渲染，按 scene 取文案；价格×能力双轴视角；{rank_href} = 该语言首页 ?tab=rank 内链）
+    pricecmp = (t.get("sc_pricecmp") or {}).get(scene)
+    if pricecmp:
+        rank_href = locale_prefix(lc) + "?tab=rank"
+        html += (f'<div class="panel" style="margin-top:12px"><h2>{t["sc_pricecmp_h2"][scene]}</h2>'
+                 f'<p class="hint">{pricecmp.format(rank_href=rank_href)}</p></div>\n')
     html += f"""<div class="panel" style="margin-top:12px"><p class="hint">{t['cta_line']}</p>
 <p style="margin-top:8px"><a class="btn primary" href="{calc_href}">{t['sc_cta'].format(scene=t['sc_h1'][key].split('—')[0].strip() if scene!='offpeak' else t['sc_h1'][key])}</a></p></div>
 """
