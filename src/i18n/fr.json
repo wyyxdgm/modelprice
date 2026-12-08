@@ -495,8 +495,8 @@
   "note": "Liens sponsorisés"
  },
  "calc": {
-  "h2": "Bilan mensuel IA — vos dépenses vs API officiel direct",
-  "intro": "Cochez vos abonnements IA actuels et choisissez votre scénario principal : nous estimons le coût officiel direct avec un mix 80/20 — 80 % des appels sur le modèle le moins cher au-dessus de votre barre, 20 % sur le palier supérieur — puis le comparons à votre dépense mensuelle actuelle.",
+  "h2": "Comparatif tarifs IA — abonnement vs API officiel direct",
+  "intro": "Cochez vos abonnements IA actuels — ChatGPT Plus, Claude Pro, Cursor Pro… — et choisissez votre scénario principal : nous estimons le coût officiel direct avec un mix 80/20 — 80 % des appels sur le modèle le moins cher au-dessus de votre barre, 20 % sur le palier supérieur — puis le comparons à votre dépense d’abonnement mensuelle actuelle.",
   "tasks": "Tâches par jour",
   "barFlagship": "Flagship (top 10)",
   "barMid": "Équilibré",
@@ -518,9 +518,9 @@
   "cnyNote": "¥ converti à {rate} ¥/$ (fixe, 2026-11).",
   "copyText": "Copier le verdict",
   "export": "Exporter l’image du bilan",
-  "imgTitle": "Bilan mensuel IA",
+  "imgTitle": "Comparatif abonnement vs API",
   "imgFooter": "Estimation · quotas non modélisés · prix du {date} · modelprice.damolabs.app",
-  "bills": "① Vos paiements actuels (choix multiple, total automatique)",
+  "bills": "① Vos abonnements actuels (choix multiple, total automatique)",
   "billGpt": "ChatGPT Plus · $20",
   "billClaude": "Claude Pro · $20",
   "billCursor": "Cursor Pro · $20",
