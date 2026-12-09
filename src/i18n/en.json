@@ -478,7 +478,8 @@
   "agentT": "Heavy agent workloads",
   "agentD": "120k in + 12k out tokens · ranked at current-hour prices",
   "offT": "Off-peak steals",
-  "offD": "Light tasks (2k + 0.5k) · DeepSeek-style half-price hours"
+  "offD": "Light tasks (2k + 0.5k) · DeepSeek-style half-price hours",
+  "ans": "{m} ≈ {c}/mo"
  },
  "share": {
   "label": "Share",

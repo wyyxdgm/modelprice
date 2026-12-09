@@ -478,7 +478,8 @@
   "agentT": "Agent 重度调用",
   "agentD": "12 万输入 + 1.2 万输出 · 按当前时段实价排行",
   "offT": "深夜低谷白嫖",
-  "offD": "轻量任务（2k + 0.5k）· DeepSeek 式错峰半价时段"
+  "offD": "轻量任务（2k + 0.5k）· DeepSeek 式错峰半价时段",
+  "ans": "{m} ≈ {c}/月"
  },
  "share": {
   "label": "分享",

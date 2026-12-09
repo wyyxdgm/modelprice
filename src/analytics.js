@@ -15,6 +15,10 @@
 //                       props.channel = x|reddit|copy|copy-verdict|export-image
 //   mp_calc_complete  — 计算器「算这笔账」提交时上报一次（W1 已接入，触发点 src/js/11-calculator.js calcTrack；
 //                       直接加载 / 切页签 / 深链还原不触发，只有用户显式提交算一次）
+//   mp_scene_click    — 首屏场景卡点击（props.scene = coding|agent|offpeak；2026-12-09 简化轮接入，
+//                       触发点 src/js/10-rank.js #sceneCards onclick；验证「零操作首屏」是否被用）
+//   mp_tab_click      — 页签切换（props.tab = rank|deep|calc|hist；同轮接入，触发点 #tabs onclick；
+//                       页签分布 = 简化前后对比的基线口径）
 (function () {
   'use strict';
 

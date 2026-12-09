@@ -478,7 +478,8 @@
   "agentT": "Agent 대량 호출",
   "agentD": "입력 12만 + 출력 1.2만 토큰 · 현재 시간대 실가격 순위",
   "offT": "심야 할인 특가",
-  "offD": "경량 작업(2k + 0.5k) · DeepSeek식 반가 시간대"
+  "offD": "경량 작업(2k + 0.5k) · DeepSeek식 반가 시간대",
+  "ans": "{m} ≈ {c}/월"
  },
  "share": {
   "label": "공유",

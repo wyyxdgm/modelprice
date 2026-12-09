@@ -923,6 +923,65 @@ TC('首屏场景卡：applyScene 三场景参数展开（与 URL ?scene= 同映�
   return 'coding→dev+谷时 / agent→heavy+此刻 / offpeak→light+谷时；冠军=暴力解';
 });
 
+TC('首屏简化：左栏默认只开数据源组 + 场景卡内联答案槽位在位 + 空槽零高度', ()=>{
+  const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
+  const s=fs.readFileSync(P.join(ROOT,'dist','index.html'),'utf8');
+  if((s.match(/class="scene-ans"/g)||[]).length!==3) throw new Error('场景卡缺 .scene-ans 槽位（3 张卡各 1）');
+  if((s.match(/id="sceneAns(Coding|Agent|Offpeak)"/g)||[]).length!==3) throw new Error('场景卡答案槽缺 id（fake DOM 断言依赖文档级选择器）');
+  /* 左栏默认开合：锚点回溯最近一个 <details class="grp">，ds 组带 open、价格组不带 */
+  const grpOf=(anchor)=>{ const i=s.indexOf(anchor); if(i<0) throw new Error('dist 缺锚点 '+anchor);
+    const j=s.lastIndexOf('<details class="grp"', i); if(j<0) throw new Error(anchor+' 前无 details.grp');
+    return s.slice(j, j+40); };
+  if(!grpOf('id="ds"').includes(' open')) throw new Error('数据源组应默认展开');
+  if(grpOf('id="hour"').includes(' open')) throw new Error('价格时段组应默认收起（2026-12-09 简化轮）');
+  if(!fs.readFileSync(P.join(ROOT,'src','css','style.css'),'utf8').includes('.scene-ans:empty{display:none}'))
+    throw new Error('style.css 缺 .scene-ans:empty 零高度规则');
+  return 'scene-ans×3 带 id；ds 组 open / 价格组收起；空槽 display:none 零 CLS';
+});
+
+TC('首屏简化：场景卡内联答案=同口径冠军月成本 + S 状态零残留', ()=>{
+  reset(); recompute();
+  const inBoard=Object.fromEntries(cur.map(m=>[m.n,true]));
+  for(const [id,k] of [['sceneAnsCoding','coding'],['sceneAnsAgent','agent'],['sceneAnsOffpeak','offpeak']]){
+    const txt=$('#'+id).innerHTML||'';
+    if(!txt) throw new Error(k+' 内联答案为空（recompute 后应填充）');
+    if(!Object.keys(inBoard).some(n=>txt.includes(n))) throw new Error(k+' 答案模型不在榜单: '+txt);
+  }
+  /* 状态零残留：sceneAnswerRows 临时改 S 必须完全还原（不碰用户当前视图） */
+  const keys=['rankT','rankTSet','rankIn','rankOut','rankPreset','hour','dow'];
+  const before={}; keys.forEach(k=>before[k]=S[k]);
+  const ans=sceneAnswerRows();
+  keys.forEach(k=>{ if(S[k]!==before[k]) throw new Error('S.'+k+' 未还原: '+before[k]+' → '+S[k]); });
+  /* 口径一致性：coding 答案月成本 = applyScene('coding') 后冠军 c×每日×30（与答案卡 KPI 同式） */
+  applyScene('coding');
+  const champ=rankRows()[0];
+  const expect=fmt$(champ.c*S.rankPerDay*30);
+  const txt=$('#sceneAnsCoding').innerHTML||'';
+  if(!txt.includes(expect)) throw new Error('coding 月成本口径不一致: '+txt+' 应含 '+expect);
+  if(!ans.coding || ans.coding.m.n!==champ.m.n) throw new Error('coding 赢家与排行榜冠军不一致');
+  reset();
+  return '三卡填充+模型在榜；S 七字段还原；月成本=c×每日×30 与答案卡同式';
+});
+
+TC('首屏简化：场景卡点击发 mp_scene_click + 页签切换发 mp_tab_click', ()=>{
+  const calls=[];
+  global.mpTrack=(n,p)=>calls.push([n,p&&p.scene,p&&p.tab]);
+  const savedLoc=global.location; global.location={search:'',origin:'http://x',pathname:'/'};
+  document.querySelector('.res').scrollIntoView=()=>{};   // fake DOM 无此方法，垫掉
+  try{
+    const bEl={dataset:{scene:'coding'},closest:function(){return this;}};
+    $('#sceneCards').onclick({target:bEl});
+    const bEl2={dataset:{tab:'calc'},closest:function(){return this;}};
+    $('#tabs').onclick({target:bEl2});
+  } finally {
+    global.location=savedLoc; delete global.mpTrack;
+  }
+  if(!calls.some(c=>c[0]==='mp_scene_click'&&c[1]==='coding')) throw new Error('场景卡未发 mp_scene_click: '+JSON.stringify(calls));
+  if(!calls.some(c=>c[0]==='mp_tab_click'&&c[2]==='calc')) throw new Error('页签未发 mp_tab_click: '+JSON.stringify(calls));
+  reset();
+  return 'mp_scene_click{scene} + mp_tab_click{tab} 各一发；guard 式调用（analytics 未载入时 no-op）';
+});
+
 /* ==================== P0 传播链路（2026-11-26）：静态 HTML 卫生 + 分享栏 ==================== */
 /* 英文页里混入 CJK 标点（顿号/全角括号）是上一轮实站核查抓到的信任瑕疵 —— 这里把「en 渲染文本
    零 CJK 标点」锁成回归断言。ja 的 、。（） 是该语言规范标点，不在检查范围。 */

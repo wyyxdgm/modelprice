@@ -30,6 +30,38 @@ function applyScene(k){
   return true;
 }
 
+/* ---------- 首屏场景卡内联答案（2026-12-09 简化轮，damo 拍板）----------
+   每张卡下挂一行「该场景默认画像下最便宜赢家 ≈ $/月」，零操作首屏直接给答案。
+   · 计算复用 rankRows()/dailyCost()，与页签①答案卡同口径（同一门槛/画像/时段/缓存状态）；
+   · 临时改 S 再还原 —— 不碰用户当前视图，无重入风险（rankRows 只读）；
+   · 门槛沿用用户当前值（没动过则用默认 T）；月成本 = 单次 × S.rankPerDay × 30（同答案卡 KPI）。
+   · 由 renderRank() 尾部同步调用 → boot 首渲 / 切榜 / 滑条联动全覆盖。 */
+function sceneAnswerRows(){
+  const save={t:S.rankT,ts:S.rankTSet,ri:S.rankIn,ro:S.rankOut,rp:S.rankPreset,h:S.hour,d:S.dow};
+  const out={};
+  for(const k in SCENARIOS){
+    const sc=SCENARIOS[k];
+    S.rankT=save.ts?save.t:rankDefaultT(); S.rankTSet=true;
+    if(RANK_PRESETS[sc.rk]){ const [i,o]=RANK_PRESETS[sc.rk]; S.rankIn=i; S.rankOut=o; }
+    if(sc.rp==='now'){ S.hour=new Date().getUTCHours(); S.dow=new Date().getUTCDay(); }
+    else if(sc.rp==='peak'){ S.hour=2; S.dow=3; }
+    else { S.hour=12; S.dow=6; }
+    const rows=rankRows();
+    out[k]=rows[0]||null;
+  }
+  Object.assign(S,{rankT:save.t,rankTSet:save.ts,rankIn:save.ri,rankOut:save.ro,rankPreset:save.rp,hour:save.h,dow:save.d});
+  return out;
+}
+function renderSceneAnswers(){
+  const ans=sceneAnswerRows();
+  const SLOTS={coding:'sceneAnsCoding', agent:'sceneAnsAgent', offpeak:'sceneAnsOffpeak'};
+  for(const k in SLOTS){
+    const slot=$('#'+SLOTS[k]); if(!slot) continue;
+    const hit=ans[k];
+    slot.innerHTML = hit ? TF('scene.ans',{m:hit.m.n,c:fmt$(hit.c*S.rankPerDay*30)}) : '';
+  }
+}
+
 function rankIsImage(){ return DATASETS[S.ds] && DATASETS[S.ds].unit==='image'; }
 /* 一次「日常标准任务」的成本。榜单实测口径 / 文生图（按张）/ 无标价 → 直接用情景修正后的 m.c。 */
 function dailyCost(m){
@@ -189,6 +221,8 @@ function renderRank(){
   if(ws && ws.spread>1.0001)
     html+=TF('rank.swing',{lo:fmt$(ws.lo),hi:fmt$(ws.hi),pct:Math.round((1-ws.lo/ws.hi)*100)});
   v.innerHTML=html; c.appendChild(v);
+  /* 首屏场景卡内联答案：与页签①同一轮状态同步（boot 首渲 / 切榜 / 滑条联动全覆盖） */
+  renderSceneAnswers();
 }
 
 /* ---------- 排行榜控制事件 ---------- */
@@ -222,6 +256,7 @@ function renderRank(){
   $('#tabs').onclick=e=>{ const b=e.target.closest('button'); if(!b)return;
     S.tab=b.dataset.tab;
     applyTabUI();
+    if(typeof mpTrack==='function') mpTrack('mp_tab_click',{tab:S.tab});
     if(S.tab==='deep') recompute();     // 隐藏容器里量不到宽度，切回来重渲图表
     if(S.tab==='calc'&&typeof calcApplyUI==='function') calcApplyUI();   // 首次进计算器页签先落输入框默认值
     /* 页签④价格走势数据首次切入才拉（40 万行 JSON 不必每次进页面都下载） */
@@ -235,6 +270,7 @@ function renderRank(){
   const scWrap=$('#sceneCards');
   if(scWrap) scWrap.onclick=e=>{
     const b=e.target.closest('[data-scene]'); if(!b) return;
+    if(typeof mpTrack==='function') mpTrack('mp_scene_click',{scene:b.dataset.scene});
     if(applyScene(b.dataset.scene))
       document.querySelector('.res').scrollIntoView({behavior:'smooth',block:'start'});
   };

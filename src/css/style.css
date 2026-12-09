@@ -38,6 +38,11 @@ h1 .sub{color:var(--dim);font-weight:400;font-size:14px}
 .scene button:hover{border-color:var(--accent)}
 .scene button b{font-size:13.5px;color:var(--good)}
 .scene button span{font-size:11.5px;color:var(--dim);line-height:1.45}
+/* 场景卡内联答案（2026-12-09 简化轮：零操作首屏给答案）：由 10-rank.js renderSceneAnswers 填充；
+   空槽 display:none（不占高度不产生多余 gap），非空时单行省略防撑卡 */
+.scene button .scene-ans{font-size:11px;color:var(--accent);font-weight:600;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scene button .scene-ans:empty{display:none}
 @media (max-width:720px){.scene{grid-template-columns:1fr}}
 
 .grid{display:grid;gap:18px;align-items:start}

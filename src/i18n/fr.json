@@ -478,7 +478,8 @@
   "agentT": "Agents intensifs",
   "agentD": "120k entrées + 12k sorties · classé aux prix de l'heure en cours",
   "offT": "Aubaines heures creuses",
-  "offD": "Tâches légères (2k + 0,5k) · heures à demi-tarif façon DeepSeek"
+  "offD": "Tâches légères (2k + 0,5k) · heures à demi-tarif façon DeepSeek",
+  "ans": "{m} ≈ {c}/mois"
  },
  "share": {
   "label": "Partager",
