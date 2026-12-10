@@ -1466,6 +1466,42 @@ TC('语言:浏览器语言自动跳转 + 手动切换存 storage + storage 优�
   }
 });
 
+/* ==================== SEO D12 内链网（2026-12-10）：首页 ↔ price-drops ↔ alternatives ==================== */
+TC('SEO D12：5 locale 首页均内链 price-drops（语义锚）+ 三档 alternatives', ()=>{
+  const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
+  const pages=[['en','dist/index.html'],['zh','dist/zh/index.html'],['ja','dist/ja/index.html'],['ko','dist/ko/index.html'],['fr','dist/fr/index.html']];
+  const anchors={en:'LLM API price comparison',zh:'LLM API 价格对比',ja:'LLM API 料金比較',ko:'LLM API 가격 비교',fr:'comparatif prix API LLM'};
+  const bad=[];
+  for(const [lc,rel] of pages){
+    const s=fs.readFileSync(P.join(ROOT,rel),'utf8');
+    const pre=lc==='en'?'/':'/'+lc+'/';
+    if(!s.includes('href="'+pre+'price-drops.html"')) bad.push(rel+' 缺 price-drops 内链');
+    if(!s.includes('>'+anchors[lc]+'</a>')) bad.push(rel+' 锚文本非语义锚（期望 '+anchors[lc]+'）');
+    for(const slug of ['kimi-k3-1-pro-max','deepseek-v4-1-flash-20261017-max','minimax-m2-5'])
+      if(!s.includes('alternatives/'+slug+'.html')) bad.push(rel+' 缺 alternatives/'+slug);
+  }
+  if(bad.length) throw new Error(bad.join(' | '));
+  return '5 locale 首页 price-drops 语义锚 + 3 alternatives 互链全在位';
+});
+TC('SEO D12：alternatives ↔ price-drops 双向互链（en+zh 抽查）', ()=>{
+  const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
+  const rels=[['en','dist/alternatives/kimi-k3-1-pro-max.html'],['zh','dist/zh/alternatives/kimi-k3-1-pro-max.html'],
+              ['en','dist/price-drops.html'],['zh','dist/zh/price-drops.html']];
+  const bad=[];
+  for(const [lc,rel] of rels){
+    const s=fs.readFileSync(P.join(ROOT,rel),'utf8');
+    const pre=lc==='en'?'/':'/'+lc+'/';
+    if(rel.includes('alternatives')){
+      if(!s.includes('href="'+pre+'price-drops.html"')) bad.push(rel+' 缺 →price-drops 回链');
+    }else{
+      for(const slug of ['kimi-k3-1-pro-max','deepseek-v4-1-flash-20261017-max','minimax-m2-5'])
+        if(!s.includes('href="'+pre+'alternatives/'+slug+'.html"')) bad.push(rel+' 缺 →alternatives/'+slug);
+    }
+  }
+  if(bad.length) throw new Error(bad.join(' | '));
+  return 'alternatives→price-drops 与 price-drops→3×alternatives 双向链在位（en+zh）';
+});
+
 let fail=0;
 for(const [n,st,r,ms] of out){ if(st!=='OK')fail++; W((st==='OK'?'✓ ':'✗ ')+n+`  [${ms}ms]\n     `+String(r).slice(0,1500)); }
 W('\n'+(out.length-fail)+'/'+out.length+' passed');
