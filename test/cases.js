@@ -1502,6 +1502,40 @@ TC('SEO D12：alternatives ↔ price-drops 双向互链（en+zh 抽查）', ()=>
   return 'alternatives→price-drops 与 price-drops→3×alternatives 双向链在位（en+zh）';
 });
 
+/* ==================== SEO D13（2026-12-11）：method 页 5 语言 FAQ 长尾变体 + llms.txt 关键词层 ==================== */
+TC('SEO D13：5 locale method 页含 FAQ 区（每百万 token 长尾问答 + price-drops 内链）', ()=>{
+  const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
+  const pages=[['en','dist/method.html'],['zh','dist/zh/method.html'],['ja','dist/ja/method.html'],['ko','dist/ko/method.html'],['fr','dist/fr/method.html']];
+  const probes={en:'per million tokens',zh:'每百万 token',ja:'100万トークンあたり',ko:'백만 토큰당',fr:'par million de tokens'};
+  const bad=[];
+  for(const [lc,rel] of pages){
+    const s=fs.readFileSync(P.join(ROOT,rel),'utf8');
+    if(!s.includes('id="faq"')) bad.push(rel+' 缺 #faq 锚点');
+    if(!s.includes(probes[lc])) bad.push(rel+' 缺长尾词（期望 '+probes[lc]+'）');
+    const pre=lc==='en'?'/':'/'+lc+'/';
+    if(!s.includes('href="'+pre+'price-drops.html"')) bad.push(rel+' 缺 price-drops 内链');
+    if(!s.includes('2026-12-01')) bad.push(rel+' Gemini 涨价缺生效日');
+  }
+  if(bad.length) throw new Error(bad.join(' | '));
+  return '5 locale method FAQ 在位：长尾词 + 生效日 + price-drops 内链';
+});
+TC('SEO D13：llms.txt 末尾含 Keywords 层且映射页真实存在', ()=>{
+  const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
+  const s=fs.readFileSync(P.join(ROOT,'dist/llms.txt'),'utf8');
+  const bad=[];
+  if(!s.includes('## Keywords & topics covered')) bad.push('缺 Keywords 层');
+  for(const rel of ['method.html#faq','price-drops.html','best-llm-for-coding.html','new-models.html','alternatives/kimi-k3-1-pro-max.html'])
+    if(!s.includes(rel)) bad.push('缺映射 '+rel);
+  // Keywords 层必须在 Pages 段之后（先列页后列关键词）
+  if(s.indexOf('## Pages') > s.indexOf('## Keywords')) bad.push('Keywords 层顺序错（应在 Pages 之后）');
+  if(bad.length) throw new Error(bad.join(' | '));
+  // 映射的实体文件必须存在（防 404 断言）
+  for(const rel of ['dist/method.html','dist/price-drops.html','dist/best-llm-for-coding.html','dist/new-models.html','dist/alternatives/kimi-k3-1-pro-max.html'])
+    if(!fs.existsSync(P.join(ROOT,rel))) bad.push('映射页不存在 '+rel);
+  if(bad.length) throw new Error(bad.join(' | '));
+  return 'llms.txt Keywords 层在位且 5 个映射页实体文件全存在';
+});
+
 let fail=0;
 for(const [n,st,r,ms] of out){ if(st!=='OK')fail++; W((st==='OK'?'✓ ':'✗ ')+n+`  [${ms}ms]\n     `+String(r).slice(0,1500)); }
 W('\n'+(out.length-fail)+'/'+out.length+' passed');

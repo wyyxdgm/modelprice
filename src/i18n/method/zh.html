@@ -47,4 +47,13 @@
 
 <h2>署名与合规</h2>
 <p>榜单数据 &copy; LMArena (arena.ai)。这是对公开数字的独立分析，与 arena.ai 无隶属关系。请勿高频抓取 arena.ai —— 自动化请用 Hugging Face 数据集。发布衍生结论时请注明来源与快照日期。</p>
+<h2 id="faq">FAQ：LLM API 每百万 token 多少钱（2026）</h2>
+<h3>Claude API 每百万 token 多少钱？</h3>
+<p>Anthropic 一方 API 牌价（美元 / 百万 token）：<b>Claude Sonnet 5.5</b> 输入 $2 / 输出 $10；<b>Claude Opus 5.5</b> 输入 $4 / 输出 $20；旗舰 <b>Claude Fable 5.2</b> 输入 $8 / 输出 $40（数据快照 2026-11-22，逐项对照 Anthropic 官方公告核对）。缓存命中还能进一步压低实际输入成本 —— 在<a href="%ROOT%">计算器</a>里设你的命中率即可。</p>
+<h3>GPT API 每百万 token 多少钱？</h3>
+<p>OpenAI 一方牌价：<b>GPT-6.1 / 6.2 Sol</b> 输入 $2 / 输出 $10；<b>GPT-6.1 Terra</b> 输入 $1 / 输出 $5；旗舰 <b>GPT-6.2 Astra</b> 输入 $8 / 输出 $40（同一 2026-11-22 快照，来源 openai.com 官方页）。注意上文的峰谷价与促销修正 —— 牌价不等于最终计费价。</p>
+<h3>Gemini API 每百万 token 多少钱？</h3>
+<p>Google 一方牌价：<b>Gemini 4 Hydrogen / Neon</b> 输入 $1.5 / 输出 $7.5；<b>Gemini 4 Carbon / Argon</b> 自 <b>2026-12-01</b> 起为输入 $4 / 输出 $20（此前 $2/$10，缓存读价 $0.10→$0.20；来源 Google Gemini 定价页）。这类已核实调价都在<a href="%ROOT%price-drops.html">调价页</a>带旧→新价与生效日跟踪。</p>
+<h3>为什么各比价站的「每百万 token」价格对不上？</h3>
+<p>因为计费口径不同：一方牌价（本站口径）、聚合渠道价（OpenRouter ≈ 牌价 + 约 5.5% 充值费，2026-11 实测）、或自部署成本。完整拆解见上文<a href="#landscape">计费口径</a>一节。</p>
 <p><a href="%ROOT%">← 返回分析工具</a> · <a href="/data/v1/all.json">JSON 导出</a> · <a href="/llms.txt">llms.txt</a></p>

@@ -47,4 +47,13 @@
 
 <h2>Attribution &amp; compliance</h2>
 <p>Leaderboard data &copy; LMArena (arena.ai). This is an independent analysis of publicly listed numbers; no affiliation with arena.ai. Don&rsquo;t scrape arena.ai at high frequency &mdash; use the Hugging Face dataset for automation. If you publish derived conclusions, attribute the source and snapshot dates.</p>
+<h2 id="faq">FAQ: what LLM APIs cost per million tokens (2026)</h2>
+<h3>How much does the Claude API cost per million tokens?</h3>
+<p>Anthropic first-party API list prices, USD per 1M tokens: <b>Claude Sonnet 5.5</b> $2 in / $10 out; <b>Claude Opus 5.5</b> $4 in / $20 out; flagship <b>Claude Fable 5.2</b> $8 in / $40 out (dataset snapshot 2026-11-22, checked item-by-item against Anthropic&rsquo;s announcements). Cache hits cut the effective input price further &mdash; set your hit rate in <a href="%ROOT%">the calculator</a>.</p>
+<h3>How much does the GPT API cost per million tokens?</h3>
+<p>OpenAI first-party list prices: <b>GPT-6.1 / 6.2 Sol</b> $2 in / $10 out; <b>GPT-6.1 Terra</b> $1 in / $5 out; flagship <b>GPT-6.2 Astra</b> $8 in / $40 out (same 2026-11-22 snapshot, sources on openai.com). Mind the peak/off-peak and promo corrections described above &mdash; the sticker price is not always the billed price.</p>
+<h3>How much does the Gemini API cost per million tokens?</h3>
+<p>Google first-party list prices: <b>Gemini 4 Hydrogen / Neon</b> $1.5 in / $7.5 out; <b>Gemini 4 Carbon / Argon</b> $4 in / $20 out since <b>2026-12-01</b> (before: $2/$10; cache read $0.10&rarr;$0.20; source: Google&rsquo;s Gemini pricing page). Every verified move like this is tracked with old&rarr;new prices and effective dates on the <a href="%ROOT%price-drops.html">price drops page</a>.</p>
+<h3>Why do &ldquo;per million tokens&rdquo; prices differ between comparison sites?</h3>
+<p>Because they quote different billing bases: first-party list price (this site), aggregator channel quotes (OpenRouter &asymp; list + a ~5.5% top-up fee, verified 2026-11), or self-hosting cost. See the <a href="#landscape">billing basis</a> section above for the full breakdown.</p>
 <p><a href="%ROOT%">← Back to the tool</a> · <a href="/data/v1/all.json">JSON export</a> · <a href="/llms.txt">llms.txt</a></p>

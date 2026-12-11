@@ -47,4 +47,13 @@
 
 <h2>귀속과 컴플라이언스</h2>
 <p>리더보드 데이터 &copy; LMArena (arena.ai). 이것은 공개 숫자에 대한 독립 분석이며 arena.ai와 제휴 관계가 없습니다. arena.ai를 고빈도로 수집하지 마세요 —— 자동화에는 Hugging Face 데이터셋을 사용하세요. 파생 결론을 게시할 때는 출처와 스냅샷 날짜를 명시하세요.</p>
+<h2 id="faq">FAQ: LLM API 백만 토큰당 가격 (2026)</h2>
+<h3>Claude API 백만 토큰당 가격은 얼마인가요?</h3>
+<p>Anthropic 자체 API 목록가(USD / 100만 토큰): <b>Claude Sonnet 5.5</b> 입력 $2 / 출력 $10, <b>Claude Opus 5.5</b> 입력 $4 / 출력 $20, 플래그십 <b>Claude Fable 5.2</b> 입력 $8 / 출력 $40 (데이터 스냅샷 2026-11-22, Anthropic 공식 발표와 대조 확인). 캐시 히트 시 실효 입력 단가는 더 내려갑니다 —— <a href="%ROOT%">계산기</a>에서 히트율을 설정하세요.</p>
+<h3>GPT API 백만 토큰당 가격은 얼마인가요?</h3>
+<p>OpenAI 자체 목록가: <b>GPT-6.1 / 6.2 Sol</b> 입력 $2 / 출력 $10, <b>GPT-6.1 Terra</b> 입력 $1 / 출력 $5, 플래그십 <b>GPT-6.2 Astra</b> 입력 $8 / 출력 $40 (같은 2026-11-22 스냅샷, 출처는 openai.com 공식 페이지). 위의 시간대별·프로모션 가격 보정도 유의하세요 —— 표시 가격이 곧 청구 가격은 아닙니다.</p>
+<h3>Gemini API 백만 토큰당 가격은 얼마인가요?</h3>
+<p>Google 자체 목록가: <b>Gemini 4 Hydrogen / Neon</b> 입력 $1.5 / 출력 $7.5, <b>Gemini 4 Carbon / Argon</b>은 <b>2026-12-01</b>부터 입력 $4 / 출력 $20 (이전 $2/$10, 캐시 읽기 $0.10→$0.20, 출처: Google Gemini 가격 페이지). 이런 확인된 인상·인하는 <a href="%ROOT%price-drops.html">가격 변동 페이지</a>에 이전가→신가와 발효일과 함께 기록됩니다.</p>
+<h3>비교 사이트마다 백만 토큰당 가격이 다른 이유는?</h3>
+<p>과금 기준이 다릅니다: 자체 목록가(본 사이트), 애그리게이터 채널가(OpenRouter ≈ 목록가 + 약 5.5% 충전 수수료, 2026-11 실측), 셀프호스팅 비용. 전체 내역은 위의 <a href="#landscape">과금 기준</a> 절을 참조하세요.</p>
 <p><a href="%ROOT%">← 도구로 돌아가기</a> · <a href="/data/v1/all.json">JSON 내보내기</a> · <a href="/llms.txt">llms.txt</a></p>
