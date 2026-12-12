@@ -78,9 +78,10 @@ echo "$PRICE_CHANGES"
 EXIT_CODE=0
 echo "$PRICE_CHANGES" | grep -q 'PRICE_CHANGE' && { echo "⚠️  检测到价格跳变 — PRICE_EVENTS 需人工/AI 核对（src/js/03-pricing.js）"; EXIT_CODE=2; }
 
-step "⑥ 构建 + 64 条回归"
+step "⑥ 构建 + 回归（三段构建与 deploy.sh 对齐, D12/D13 起 llms.txt Keywords 层由 build_seo_pages 生成）"
 python3 scripts/build_page.py >/dev/null
 python3 build_site.py "$DOMAIN" >/dev/null
+python3 scripts/build_seo_pages.py "$DOMAIN" >/dev/null
 python3 test/build.py >/dev/null 2>&1
 node --max-old-space-size=4096 test/run.js 2>&1 | tail -1
 
