@@ -135,10 +135,17 @@ n_hf=$(echo "$zhhome" | grep -o 'rel="alternate" hreflang=' | wc -l | tr -d ' ')
 [[ "$home" == *'data-scene="coding"'* ]] || { echo "❌ 首页缺首屏场景卡（data-scene）"; fail=1; }
 
 # ⑨ 程序化 SEO 子页抽检（alternatives 平替页 + 场景着陆页，构建期纯静态）
-s1=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/zh/alternatives/kimi-k3-1-pro-max.html")
+# alt slug 随榜换代（2026-12-12: 写死 kimi 页在它掉出 frontier 被清理后 404）→ 取 frontier 最便宜档（与 build_seo_pages cheap3 同口径）
+alt_slug=$(python3 -c "
+import json,re
+d=json.load(open('dist/data/v1/all.json'))
+b=[x for x in d['leaderboards'] if x['id']=='overall_os'][0]
+t=sorted([x for x in b['frontier'] if x.get('cost_per_task_p50_usd') is not None], key=lambda x:x['cost_per_task_p50_usd'])[0]
+print(re.sub(r'[^a-z0-9]+','-',t['model'].lower()).strip('-'))" 2>/dev/null || echo mimo-v2-6-flash)
+s1=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/zh/alternatives/$alt_slug.html")
 s2=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/best-llm-for-coding.html")
 s3=$(smoke_curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/zh/best-llm-for-offpeak.html")
-[[ "$s1" == "200" && "$s2" == "200" && "$s3" == "200" ]] || { echo "❌ SEO 子页状态码: alt=$s1 coding=$s2 offpeak=$s3"; fail=1; }
+[[ "$s1" == "200" && "$s2" == "200" && "$s3" == "200" ]] || { echo "❌ SEO 子页状态码: alt($alt_slug)=$s1 coding=$s2 offpeak=$s3"; fail=1; }
 n_sm=$(smoke_curl -s --max-time 20 "$B/sitemap.xml" | grep -c 'alternatives/\|best-llm-for-' || true)
 [[ "$n_sm" -ge 40 ]] || { echo "❌ sitemap 缺 SEO 子页条目: $n_sm (期望 ≥40)"; fail=1; }
 
