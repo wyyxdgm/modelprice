@@ -13,7 +13,7 @@ import { execSync } from 'child_process';
 
 const BASE = 'http://127.0.0.1:9336';
 const CHROME = '/home/damo/.cache/puppeteer/chrome/linux-121.0.6167.85/chrome-linux64/chrome';
-const PROFILE = '/home/damo/chrome-wsl/profile-gui';
+const PROFILE = '/home/damo/chrome-wsl/profile-arena'; // 2026-12-12 改: profile-gui 12-04 已删（damo 收敛 cn/arena 两份），HN/Reddit 登录态在 arena；reddit_session 到 2027-06 实测在
 const PROXY = 'http://192.168.3.243:1087';
 const SITE = 'https://modelprice.damolabs.app';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/121 Safari/537.36';

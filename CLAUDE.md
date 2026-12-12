@@ -21,6 +21,7 @@
 - `--verify-only` 只冒烟不部署；回滚命令（vhost / 证书 / DNS 三层独立可撤）见 deploy.sh 头注释
 - 部署前 `git pull --rebase`；直接 master 提交，message 附 revert 命令
 - WSL 已配 `ssh wd`（root@193.180.211.32）；本机部署机配置不进仓库（`.env.example` 只含 DEPLOY_TARGET / SMOKE_RESOLVE，无密钥）
+- 🔴 **收尾待办全自理（damo 2026-12-12 拍板）**：部署（deploy.sh）、社区帖发布（按 RPA 身份原则以 damo 本人账号+口吻发真实内容）、GSC 数据读取等收尾动作，agent 直接做、不回问；**只有真的处理不了（缺凭据 / 不可撤回 / 要拍板的大方向）才喊 damo**。
 
 ## 数据管线（Mac 侧自动跑，WSL 别抢）
 
