@@ -26,12 +26,12 @@ notify_fail() {
 
 case "$CH" in
   hn|reddit)
-    "$NODE" scripts/promo-post.mjs --channel "$CH" --mode post >> "$LOG_DIR/cron-$CH.log" 2>&1
+    bash "$REPO/scripts/promo-post-win.sh" "$CH" post >> "$LOG_DIR/cron-$CH.log" 2>&1
     code=$?
     if [ $code -ne 0 ]; then
       echo "=== retry after 300s ===" >> "$LOG_DIR/cron-$CH.log"
       sleep 300
-      "$NODE" scripts/promo-post.mjs --channel "$CH" --mode post >> "$LOG_DIR/cron-$CH.log" 2>&1
+      bash "$REPO/scripts/promo-post-win.sh" "$CH" post >> "$LOG_DIR/cron-$CH.log" 2>&1
       code=$?
     fi
     if [ $code -ne 0 ]; then notify_fail "$CH" "exit=$code"; else echo "=== success $(date) ===" >> "$LOG_DIR/cron-$CH.log"; fi

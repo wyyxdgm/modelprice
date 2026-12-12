@@ -11,16 +11,16 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 
-const BASE = 'http://127.0.0.1:9336';
-const CHROME = '/home/damo/.cache/puppeteer/chrome/linux-121.0.6167.85/chrome-linux64/chrome';
-const PROFILE = '/home/damo/chrome-wsl/profile-arena'; // 2026-12-12 改: profile-gui 12-04 已删（damo 收敛 cn/arena 两份），HN/Reddit 登录态在 arena；reddit_session 到 2027-06 实测在
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const BASE = arg('--base', 'http://127.0.0.1:9336');   // 2026-12-12 起 Windows 实例传 http://127.0.0.1:9224（win-chrome proxy）
+const CHROME = '/home/damo/.cache/puppeteer/chrome/linux-121.0.6167.85/chrome-linux64/chrome'; // 仅 WSL restart 兜底用；Windows 模式下缺失无害（try/catch 包住）
+const PROFILE = '/home/damo/chrome-wsl/profile-arena';
 const PROXY = 'http://192.168.3.243:1087';
 const SITE = 'https://modelprice.damolabs.app';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/121 Safari/537.36';
-const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const CHANNEL = arg('--channel');
 const MODE = arg('--mode', 'inspect');
-const OUT_DIR = path.join(process.cwd(), 'scripts/.cache/promo-results');
+const OUT_DIR = arg('--out') || path.join(process.cwd(), 'scripts/.cache/promo-results');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // —— 终稿文案（与 autorev docs/modelprice-w2-promo.md §七 同源，改动需两处同步）——
