@@ -235,6 +235,9 @@ function parsePasted(text){
     const modelCell=cells[linkIdx];
     const links=[...modelCell.matchAll(LINK)];
     const last=links[links.length-1];
+    /* 无有效 https 链接的行（如 arena modelUrl=null 时的 "(None)" 残留 / 用户手粘纯名行）——与 parse.py 的
+       https 锚定正则同口径跳过，不能崩（2026-12-12: Qwen4-35B-A3B 行曾致交叉校验抛 reading '1'） */
+    if(!last) continue;
     const name=last[1], url=last[2];
     /* lab = 第一个链接之前的前缀（可能带 <br>，如 "Thinking Machines<br>"）
        lic = 最后一个链接之后的那段，形如 "Moonshot · Modified MIT"

@@ -71,7 +71,10 @@ def fmt_score(r):
 
 
 def model_cell(r, leading_lab):
-    name_url = f"[{r['modelDisplayName']}]({r['modelUrl']})"
+    # modelUrl 可为 null（2026-12-12 榜 Qwen4-35B-A3B）——None 直接 f-string 会输出字面 "(None)"，
+    # JS 侧 LINK 正则(https 锚定)匹配不到 → parsePasted 崩；无 URL 时退化为纯名
+    url = (r.get("modelUrl") or "").strip()
+    name_url = f"[{r['modelDisplayName']}]({url})" if url else r['modelDisplayName']
     org = (r.get("modelOrganization") or "").strip()
     lic = (r.get("license") or "").strip()
     tail = f"{org} · {lic}" if org and lic else (org or lic)

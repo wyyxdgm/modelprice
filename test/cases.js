@@ -887,7 +887,11 @@ TC('三供应商对比：默认状态（overall_all + 默认门槛）三行都�
   for(const b of ['ChatGPT','Gemini','Claude']) if(!html.includes(b)) throw new Error('缺品牌 '+b);
   const vr=vendorRows();
   const missing=vr.filter(r=>!r.hit).map(r=>r.name);
-  if(missing.length) throw new Error('默认门槛下这些厂商无达标模型：'+missing.join(','));
+  if(missing.length){
+    const probe=cur.filter(m=>missing.some(mm=>(m.lab||'').includes(mm)||m.n.includes(mm))).slice(0,4)
+      .map(m=>`${m.n}(s=${m.s},c=${m.c},lab=${m.lab})`).join('；');
+    throw new Error(`默认门槛下这些厂商无达标模型：${missing.join(',')} | rankT=${S.rankT} | 候选: ${probe||'cur 无该厂商模型'}`);
+  }
   reset();
   return `默认门槛 ${S.rankT} → 三家均有：${vr.map(r=>r.name+'='+r.hit.m.n).join(' / ')}`;
 });
