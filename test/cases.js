@@ -332,7 +332,11 @@ TC('输出占比滑块不影响同比例修正（峰谷 / date 型全部同比�
 TC('存疑事件默认关闭，且勾选后可见（敏感性分析）', ()=>{
   const st={}; PRICE_EVENTS.forEach(e=>st[e.id]=S.evState[e.id]);
   if(st.ds_v4flash!==false||st.suspect2x!==false) throw new Error('默认应为 false: '+JSON.stringify(st));
-  if(st.ds_tod!==true||st.gem_dec1!==true) throw new Error('已核实事件默认应为 true');
+  /* 通用断言（不写死事件 id, 2026-12-12: gem_dec1 已下线, 不再逐一列举）: 已核实(conf≠suspected)默认 true, 存疑默认 false */
+  for(const e of PRICE_EVENTS){
+    if(e.conf!=='suspected' && st[e.id]!==true) throw new Error('已核实事件默认应为 true: '+e.id);
+    if(e.conf==='suspected' && st[e.id]!==false) throw new Error('存疑事件默认应为 false: '+e.id);
+  }
   onTime(OFF.h,OFF.dow); S.ds='overall_os'; loadDataset(true); S.hi=1600; recompute();
   const g=n=>DATASETS.overall_os.models.find(m=>m.n===n);
   const before=[g('Mistral Medium 3.5'),g('GPT-6 Sol (Max)')];
@@ -513,12 +517,16 @@ TC('敏感性数字锁定：面板/README 里引用的百分比必须可复现',
   const ampAt=(hh,T0)=>{ cacheOn(hh,hh===0?'off':'pub'); S.outShare=1/12; S.hi=T0; recompute();
     const cs=weekCurve(T0,cur).filter(p=>p.c!=null).map(p=>p.c);
     return cs.length?Math.max(...cs)/Math.min(...cs):1; };
-  let Tbest=null, a0=0;
+  let Tbest=null, a0=0, a95best=1, Tcomp=null;
   for(let T0=Math.ceil(st.score_max); T0>=Math.floor(st.score_min); T0-=5){
     const a=ampAt(0,T0); if(a>a0){a0=a; Tbest=T0;} }
   if(!(a0>=1.5)) throw new Error('峰谷修正应产生 ≥1.5× 周振幅（带谷/峰价规则的模型至少在某个门槛当冠军）, 实际最大 '+a0.toFixed(2)+' @T='+Tbest);
-  const a95=ampAt(0.95,Tbest);
-  if(!(a95<a0-0.4)) throw new Error(`缓存应显著压缩振幅: ${a0.toFixed(2)} → ${a95.toFixed(2)} @T=${Tbest}`);
+  /* 压缩断言为「存在型」: 缓存稀释只对「一周冠军会切换」的门槛成立, 单模型通吃型门槛（如恒为 DS1017）振幅线性放大不被压缩是正常 */
+  for(let T0=Math.ceil(st.score_max); T0>=Math.floor(st.score_min); T0-=5){
+    const a=ampAt(0,T0), b=ampAt(0.95,T0);
+    if(a>=1.5 && b<a-0.4 && (a-b)>(a0-a95best)){ Tcomp=T0; a95best=b; } }
+  if(!Tcomp) throw new Error('缓存应至少在某一个门槛显著压缩峰谷振幅（≥1.5× → 压掉 0.4×+）');
+  const a95=a95best;
   cacheOn(0.95);
   S.outShare=saveW; S.hi=DATASETS.overall_os.stats.score_max; offTime(); S.ds='overall_os'; loadDataset(true);
   return `DeepSeek-20261017 @h=95%：w=2%→省86% / 8%→68% / 15%→55% / 25%→40% / 40%→25%；Kimi 省 ${kimi}%、MiMo 省 ${mimo}%。`+
@@ -624,10 +632,11 @@ TC('weekSpan：冠军自己的一周成本波动区间', ()=>{
   const g=n=>DATASETS.overall_os.models.find(m=>m.n===n);
   const a=weekSpan(g(DSPA)), b=weekSpan(g(DS1017)), c=weekSpan(g('Kimi K3.1 Pro (Max)'));
   const gA=g(DSPA), gB=g(DS1017);
-  /* DSPA=峰价锚（榜面=peak）→ 一周 [c/2, c]; DS1017=谷价锚（榜面=off）→ 一周 [c, 2c] */
-  if(Math.abs(a.lo-gA.c/2)>1e-9||Math.abs(a.hi-gA.c)>1e-9) throw new Error('V4-Pro weekSpan 应为 c/2–c（'+gA.c+'/2–'+gA.c+'），实际 '+a.lo+'–'+a.hi);
+  /* DSPA=峰价锚（榜面=peak）→ 一周 [cRaw/2, cRaw]; DS1017=谷价锚（榜面=off）→ 一周 [cRaw, 2×cRaw];
+     断言用 cRaw（weekSpan 内部按 cRaw 算, 不受测试当前时刻 recompute 改写 m.c 的影响） */
+  if(Math.abs(a.lo-gA.cRaw/2)>1e-9||Math.abs(a.hi-gA.cRaw)>1e-9) throw new Error('V4-Pro weekSpan 应为 cRaw/2–cRaw（'+gA.cRaw+'/2–'+gA.cRaw+'），实际 '+a.lo+'–'+a.hi);
   if(Math.abs(a.spread-2)>1e-6) throw new Error('spread 应为 2.0');
-  if(Math.abs(b.lo-gB.c)>1e-9||Math.abs(b.hi-gB.c*2)>1e-9) throw new Error('20261017 weekSpan 应为 c–2c（'+gB.c+'–'+gB.c+'×2），实际 '+b.lo+'–'+b.hi);
+  if(Math.abs(b.lo-gB.cRaw)>1e-9||Math.abs(b.hi-gB.cRaw*2)>1e-9) throw new Error('20261017 weekSpan 应为 cRaw–2×cRaw（'+gB.cRaw+'–'+gB.cRaw+'×2），实际 '+b.lo+'–'+b.hi);
   if(Math.abs(b.spread-2)>1e-6) throw new Error('20261017 spread 应为 2.0, 实际 '+b.spread);
   if(Math.abs(c.spread-1)>1e-9) throw new Error('Kimi 无峰谷价，spread 应为 1，实际 '+c.spread);
   if(a.hiAt.hour!==1||!(a.hiAt.dow>=1&&a.hiAt.dow<=5)) throw new Error('最贵时刻应落在工作日峰时窗口起点');

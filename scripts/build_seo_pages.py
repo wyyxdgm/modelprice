@@ -1126,13 +1126,15 @@ def main():
     append_llms(f"- [Price drops & changes]({DOMAIN}/price-drops.html): every tracked LLM price move — old → new $/M prices, effective dates, sources, and an auto-computed verdict of whether each model stays on its board's Pareto frontier after the change.")
     append_llms(f"- [New models radar]({DOMAIN}/new-models.html): every newly listed LLM API we detect in the daily OpenRouter catalog diff — first-seen date, $/M in/out and cache prices, context window, modality — usually days before arena boards pick them up.")
     # D13 (2026-12-11)：llms.txt 关键词层 —— 读者（LLM/爬虫）按高频检索意图直达对应页（与 SEO 排期 D13 同步）
+    # e.g. 示例页随榜换代（2026-12-12: 写死 kimi 页在它掉出 frontier 被清理后成死链）
+    _eg = cheap3[0]
     append_llms("\n## Keywords & topics covered\n"
                 f"- LLM API pricing comparison 2026 (EN/中文/日本語/한국어/Français): {DOMAIN}/\n"
                 f"- Cheapest LLM API pricing / cheapest AI model for coding: {DOMAIN}/best-llm-for-coding.html\n"
                 f"- LLM cost comparison calculator & subscription vs API break-even: {DOMAIN}/\n"
                 f"- Claude / GPT / Gemini API cost per million tokens: {DOMAIN}/method.html#faq\n"
                 f"- LLM API price drops & changes with effective dates: {DOMAIN}/price-drops.html\n"
-                f"- Cheaper alternatives to flagship models (one page per model, e.g. Kimi K3.1 Pro Max): {DOMAIN}/alternatives/kimi-k3-1-pro-max.html\n"
+                f"- Cheaper alternatives to flagship models (one page per model, e.g. {_eg['model']}): {DOMAIN}/alternatives/{slugify(_eg['model'])}.html\n"
                 f"- Newly listed LLM API models with first prices: {DOMAIN}/new-models.html")
     print(f"seo pages: wrote {n_pages} files ({n_canon} canonical paths, sitemap +{n_urls} urls, frontier={len(tiers)}, locales={len(LOCALES)}, price_events={len(events)}, radar_models={len(radar['models'])})")
 

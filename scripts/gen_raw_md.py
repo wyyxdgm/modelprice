@@ -164,7 +164,8 @@ def main():
         rows = inner["rows"]
         for key in keys:
             if key == "overall_all":
-                body = render([r for r in rows if (r["rank"] or 999) <= TOP_ALL], overall_rank_of, False, True)
+                # rank=0（day-1 AutoEval 条目, 2026-12-12 起 GPT-6.3 Astra）不算 falsy —— or 会把它吞成 999 而被过滤
+                body = render([r for r in rows if (r["rank"] if r["rank"] is not None else 999) <= TOP_ALL], overall_rank_of, False, True)
             elif key == "t2i":
                 # 文生图榜: 全 license（含闭源）、8 列无 Overall Rank（image 系没有 code 榜的 overall 概念）
                 body = render(rows, {}, False, False)
