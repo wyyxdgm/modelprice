@@ -253,7 +253,10 @@ TC('交叉校验：JS parsePasted() ≡ Python parse.py（逐字段）', ()=>{
   for(const key of Object.keys(ref.datasets)){
     const f=P.join(ROOT,'raw',key+'.md');
     if(!fs.existsSync(f)){ bad.push(key+': 缺 raw/'+key+'.md'); continue; }
-    const got=parsePasted(fs.readFileSync(f,'utf8')), want=ref.datasets[key].rows;
+    let got;
+    try{ got=parsePasted(fs.readFileSync(f,'utf8')); }
+    catch(e){ throw new Error(key+' parsePasted 崩: '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ~ ')); }
+    const want=ref.datasets[key].rows;
     rowsTot+=want.length;
     if(got.length!==want.length) bad.push(`${key}: 行数 JS=${got.length} PY=${want.length}`);
     const n=Math.min(got.length,want.length);
@@ -1541,18 +1544,25 @@ TC('SEO D13：5 locale method 页含 FAQ 区（每百万 token 长尾问答 + pr
 TC('SEO D13：llms.txt 末尾含 Keywords 层且映射页真实存在', ()=>{
   const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
   const s=fs.readFileSync(P.join(ROOT,'dist/llms.txt'),'utf8');
+  /* 示例 alternatives 页随榜换代（2026-12-12: 与 build_seo_pages cheap3[0] 同口径, 不再写死 kimi） */
+  const all=JSON.parse(fs.readFileSync(P.join(ROOT,'dist/data/v1/all.json'),'utf8'));
+  const fr=all.leaderboards.find(b=>b.id==='overall_os').frontier;
+  const slugify=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/-+/g,'-');
+  const eg=fr.filter(t=>t.cost_per_task_p50_usd!=null)
+    .sort((x,y)=>x.cost_per_task_p50_usd-y.cost_per_task_p50_usd)[0];
+  const egRel='alternatives/'+slugify(eg.model)+'.html';
   const bad=[];
   if(!s.includes('## Keywords & topics covered')) bad.push('缺 Keywords 层');
-  for(const rel of ['method.html#faq','price-drops.html','best-llm-for-coding.html','new-models.html','alternatives/kimi-k3-1-pro-max.html'])
+  for(const rel of ['method.html#faq','price-drops.html','best-llm-for-coding.html','new-models.html',egRel])
     if(!s.includes(rel)) bad.push('缺映射 '+rel);
   // Keywords 层必须在 Pages 段之后（先列页后列关键词）
   if(s.indexOf('## Pages') > s.indexOf('## Keywords')) bad.push('Keywords 层顺序错（应在 Pages 之后）');
   if(bad.length) throw new Error(bad.join(' | '));
   // 映射的实体文件必须存在（防 404 断言）
-  for(const rel of ['dist/method.html','dist/price-drops.html','dist/best-llm-for-coding.html','dist/new-models.html','dist/alternatives/kimi-k3-1-pro-max.html'])
+  for(const rel of ['dist/method.html','dist/price-drops.html','dist/best-llm-for-coding.html','dist/new-models.html','dist/'+egRel])
     if(!fs.existsSync(P.join(ROOT,rel))) bad.push('映射页不存在 '+rel);
   if(bad.length) throw new Error(bad.join(' | '));
-  return 'llms.txt Keywords 层在位且 5 个映射页实体文件全存在';
+  return 'llms.txt Keywords 层在位且 5 个映射页实体文件全存在（示例页='+egRel+'）';
 });
 
 let fail=0;
