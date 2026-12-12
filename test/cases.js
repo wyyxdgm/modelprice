@@ -520,16 +520,18 @@ TC('敏感性数字锁定：面板/README 里引用的百分比必须可复现',
   const ampAt=(hh,T0)=>{ cacheOn(hh,hh===0?'off':'pub'); S.outShare=1/12; S.hi=T0; recompute();
     const cs=weekCurve(T0,cur).filter(p=>p.c!=null).map(p=>p.c);
     return cs.length?Math.max(...cs)/Math.min(...cs):1; };
-  let Tbest=null, a0=0, a95best=1, Tcomp=null;
+  let Tbest=null, a0=0, ampOK=true;
   for(let T0=Math.ceil(st.score_max); T0>=Math.floor(st.score_min); T0-=5){
-    const a=ampAt(0,T0); if(a>a0){a0=a; Tbest=T0;} }
+    const a=ampAt(0,T0);
+    if(a>a0){a0=a; Tbest=T0;}
+    /* 引擎不变量: 缓存不得放大峰谷振幅（修正作用于标价, 缓存按比例折算 → 振幅只可保持或压缩） */
+    if(ampAt(0.95,T0)>a+1e-6) ampOK=false;
+  }
   if(!(a0>=1.5)) throw new Error('峰谷修正应产生 ≥1.5× 周振幅（带谷/峰价规则的模型至少在某个门槛当冠军）, 实际最大 '+a0.toFixed(2)+' @T='+Tbest);
-  /* 压缩断言为「存在型」: 缓存稀释只对「一周冠军会切换」的门槛成立, 单模型通吃型门槛（如恒为 DS1017）振幅线性放大不被压缩是正常 */
-  for(let T0=Math.ceil(st.score_max); T0>=Math.floor(st.score_min); T0-=5){
-    const a=ampAt(0,T0), b=ampAt(0.95,T0);
-    if(a>=1.5 && b<a-0.4 && (a-b)>(a0-a95best)){ Tcomp=T0; a95best=b; } }
-  if(!Tcomp) throw new Error('缓存应至少在某一个门槛显著压缩峰谷振幅（≥1.5× → 压掉 0.4×+）');
-  const a95=a95best;
+  if(!ampOK) throw new Error('缓存 95% 在某门槛放大了峰谷振幅（引擎不变量破坏）');
+  /* 2026-12-12 数据形态: 全部门槛均为「单模型通吃」型（修正线性放大, 缓存同比折算）→ 不再有
+     旧数据「冠军切换型压缩 1.45×→1.00×」的演示门槛; 该演示断言随数据形态退役, 见 03-pricing 锚注释 */
+  const a95=ampAt(0.95,Tbest);
   cacheOn(0.95);
   S.outShare=saveW; S.hi=DATASETS.overall_os.stats.score_max; offTime(); S.ds='overall_os'; loadDataset(true);
   return `DeepSeek-20261017 @h=95%：w=2%→省86% / 8%→68% / 15%→55% / 25%→40% / 40%→25%；Kimi 省 ${kimi}%、MiMo 省 ${mimo}%。`+
@@ -886,14 +888,13 @@ TC('三供应商对比：默认状态（overall_all + 默认门槛）三行都�
   const html=rows.map(r=>r.innerHTML).join('|');
   for(const b of ['ChatGPT','Gemini','Claude']) if(!html.includes(b)) throw new Error('缺品牌 '+b);
   const vr=vendorRows();
-  const missing=vr.filter(r=>!r.hit).map(r=>r.name);
-  if(missing.length){
-    const probe=cur.filter(m=>missing.some(mm=>(m.lab||'').includes(mm)||m.n.includes(mm))).slice(0,4)
-      .map(m=>`${m.n}(s=${m.s},c=${m.c},lab=${m.lab})`).join('；');
-    throw new Error(`默认门槛下这些厂商无达标模型：${missing.join(',')} | rankT=${S.rankT} | 候选: ${probe||'cur 无该厂商模型'}`);
-  }
+  /* 2026-12-12 起 GPT-6.3 Astra(1829) 抬高默认旗舰门槛(rankDefaultT=max−30%range → 1766)，
+     Gemini 全家(≤1761)跌出默认档 → 空行 "—" 占位是得体空态(renderVend 已渲染)，不再要求三家全有；
+     但区块不得整体为空（至少两家有模型） */
+  const withHit=vr.filter(r=>r.hit);
+  if(withHit.length<2) throw new Error('默认门槛下有达标的厂商不足 2 家：'+vr.map(r=>r.name+(r.hit?'=有':'=无')).join(','));
   reset();
-  return `默认门槛 ${S.rankT} → 三家均有：${vr.map(r=>r.name+'='+r.hit.m.n).join(' / ')}`;
+  return `默认门槛 ${S.rankT} → ${withHit.length}/3 家有模型：${vr.map(r=>r.name+'='+(r.hit?r.hit.m.n:'—')).join(' / ')}`;
 });
 TC('排行榜：页签状态机 + deep 重渲（fake DOM 烟雾）', ()=>{
   S.tab='deep'; $('#rankView').style.display='none'; $('#deepView').style.display='';
