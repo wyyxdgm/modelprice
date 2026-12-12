@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # refresh-data.sh — modelprice 数据一键刷新（纯程序, 无 AI 参与）
 # 链路: browse(真浏览器过 CF) 抓 arena.ai RSC payload → gen_raw_md → parse → diff 报告
-#       → build → 64 条回归 → 自动 commit → deploy → 线上冒烟
-# 用法: scripts/refresh-data.sh [--no-deploy] [--no-commit]
+#       → build → 回归 → 自动 commit → deploy → 线上冒烟
+# 用法: scripts/refresh-data.sh [--no-deploy] [--no-commit] [--from-scrape]
+#   --from-scrape  跳过抓取段(①②③), 直接用 scripts/.scrape/ 已就位的产物跑处理段(④-⑧)。
+#                  WSL 兜底机用: 先 bash scripts/arena-scrape-win.sh(win-chrome proxy 桥抓取)再跑本命令。
 # 前置（全部已验证 2026-11-22）:
 #   · Mac 本机 + gstack browse daemon 的 Chrome 在跑（headless/其它机器过不了 Cloudflare）
 #   · arena.ai 首次访问若弹 CF 挑战, 脚本会等待自动通过; 长时间不过 = 需人工开一次页面
@@ -11,8 +13,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-DEPLOY=1; COMMIT=1
-for a in "$@"; do case "$a" in --no-deploy) DEPLOY=0;; --no-commit) COMMIT=0;; esac; done
+DEPLOY=1; COMMIT=1; FROM_SCR=0
+for a in "$@"; do case "$a" in --no-deploy) DEPLOY=0;; --no-commit) COMMIT=0;; --from-scrape) FROM_SCR=1;; esac; done
 
 BOARDS=(  # SSR 路由:抓取名（gen_raw_md.py 按 DATASETS 生成 8 个 md; overall 拆 overall_os/overall_all）
   "/leaderboard/code/webdev:overall"
@@ -28,6 +30,9 @@ DOMAIN=https://modelprice.damolabs.app
 step(){ echo "── $*"; }
 
 step "① browse 检活（Mac Chrome daemon）"
+if [[ $FROM_SCR -eq 1 ]]; then
+  echo "   - 跳过抓取段（--from-scrape: scripts/.scrape/ 已由 arena-scrape-win.sh 或人工就位）"
+else
 if ! browse eval '1+1' >/dev/null 2>&1; then
   echo "❌ browse 不可达 — 需要 Mac 本机 + gstack Chrome 在跑"; exit 1
 fi
@@ -68,6 +73,7 @@ d=json.load(open('$SCRATCH/$name.json')); inner=json.loads(d['result'])
 print(f\"   ✓ $name rows={inner['rowCount']} cost={inner['costEntryCount']}\")"
   sleep 20   # 板间隔 20s（2026-12-12 起 arena 对高频 RSC fetch 限流变严, 10s 会中途断）
 done
+fi
 
 step "④ 生成 raw/*.md + parse → datasets.json"
 python3 scripts/gen_raw_md.py --scrape-dir "$SCRATCH"
