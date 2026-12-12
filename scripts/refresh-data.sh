@@ -52,13 +52,21 @@ step "③ 抓取其余 5 个 SSR 路由 → $SCRATCH/"
 for B in "${BOARDS[@]:1}"; do
   url="${B%%:*}"; name="${B##*:}"
   JS=$(sed "s|__BOARD_URL__|$url|" scripts/arena_extract.js)
-  if ! browse eval "$JS" > "$SCRATCH/$name.json" 2>/dev/null; then echo "❌ $name eval 失败"; exit 1; fi
-  python3 -c "
+  ok=0
+  for i in 1 2 3; do
+    if browse eval "$JS" > "$SCRATCH/$name.json" 2>/dev/null \
+       && python3 -c "
 import json,sys
 d=json.load(open('$SCRATCH/$name.json')); inner=json.loads(d['result'])
-if 'error' in inner or not inner.get('rows'): sys.exit('❌ $name 抓取无效: '+str(inner.get('error','no rows')))
-print(f\"   ✓ $name rows={inner['rowCount']} cost={inner['costEntryCount']}\")" || exit 1
-  sleep 10
+sys.exit(0 if inner.get('rows') and 'error' not in inner else 1)" 2>/dev/null; then ok=1; break; fi
+    echo "   ⚠️ $name 第 $i 次失败, 退避 $((i*30))s 再试…"; sleep $((i*30))
+  done
+  [[ $ok -eq 1 ]] || { echo "❌ $name 3 次重试后仍失败"; exit 1; }
+  python3 -c "
+import json
+d=json.load(open('$SCRATCH/$name.json')); inner=json.loads(d['result'])
+print(f\"   ✓ $name rows={inner['rowCount']} cost={inner['costEntryCount']}\")"
+  sleep 20   # 板间隔 20s（2026-12-12 起 arena 对高频 RSC fetch 限流变严, 10s 会中途断）
 done
 
 step "④ 生成 raw/*.md + parse → datasets.json"
