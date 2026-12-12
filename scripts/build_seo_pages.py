@@ -43,7 +43,7 @@ L10N = {
   "cta_line": "Board prices assume 0% cache hits and mixed peak/off-peak conventions. The interactive calculator reprices every model at your cache-hit rate (default 95%) and hour of day.",
   "cta_btn": "Open the interactive calculator",
   "rel_pd_line": "Model prices move — verified changes and their value verdicts live in our <a href=\"{pd_href}\">LLM API price comparison</a> & drop tracker.",
-  "pd_alt_line": "Paying flagship prices? Cheaper alternatives: <a href=\"{a1}\">Kimi K3.1 Pro</a> · <a href=\"{a2}\">DeepSeek-V4.1-Flash</a> · <a href=\"{a3}\">MiniMax-M2.5</a>.",
+  "pd_alt_line": "Paying flagship prices? Cheaper alternatives: <a href=\"{a1}\">{n1}</a> · <a href=\"{a2}\">{n2}</a> · <a href=\"{a3}\">{n3}</a>.",
   "back": "← Back to the analyzer",
   "method": "Method & data sources",
   "tbl": ["Model", "Arena score", "$ / task", "vs. {model}", "Votes"],
@@ -136,7 +136,7 @@ L10N = {
   "cta_line": "榜面价假设 0% 缓存命中且峰谷口径混计。交互计算器可按你设置的缓存命中率（默认 95%）与时段对每个模型重算单任务成本。",
   "cta_btn": "打开交互计算器验证",
   "rel_pd_line": "模型价格会变——已核实的调价与价值判定见 <a href=\"{pd_href}\">LLM API 价格对比</a>调价页。",
-  "pd_alt_line": "还在付旗舰价？看看更便宜的平替：<a href=\"{a1}\">Kimi K3.1 Pro</a> · <a href=\"{a2}\">DeepSeek-V4.1-Flash</a> · <a href=\"{a3}\">MiniMax-M2.5</a>。",
+  "pd_alt_line": "还在付旗舰价？看看更便宜的平替：<a href=\"{a1}\">{n1}</a> · <a href=\"{a2}\">{n2}</a> · <a href=\"{a3}\">{n3}</a>。",
   "back": "← 返回分析器",
   "method": "方法与数据来源",
   "tbl": ["模型", "Arena 分数", "$ / 任务", "对比 {model}", "票数"],
@@ -222,7 +222,7 @@ L10N = {
   "cta_line": "掲載料金はキャッシュヒット0%を仮定し、ピーク/オフピークも混在しています。インタラクティブ計算機は設定したヒット率（既定95%）と時間帯で各モデルを再計算します。",
   "cta_btn": "インタラクティブ計算機を開く",
   "rel_pd_line": "モデル価格は頻繁に動きます——検証済みの変更と価値判定は <a href=\"{pd_href}\">LLM API 料金比較</a>ページで。",
-  "pd_alt_line": "フラッグシップの価格を払っていませんか？より安い代替：<a href=\"{a1}\">Kimi K3.1 Pro</a> · <a href=\"{a2}\">DeepSeek-V4.1-Flash</a> · <a href=\"{a3}\">MiniMax-M2.5</a>。",
+  "pd_alt_line": "フラッグシップの価格を払っていませんか？より安い代替：<a href=\"{a1}\">{n1}</a> · <a href=\"{a2}\">{n2}</a> · <a href=\"{a3}\">{n3}</a>。",
   "back": "← アナライザーに戻る",
   "method": "方法とデータソース",
   "tbl": ["モデル", "Arenaスコア", "$ / タスク", "{model} 比", "票数"],
@@ -308,7 +308,7 @@ L10N = {
   "cta_line": "게시 가격은 캐시 히트 0%를 가정하고 시간대 표기도 섞여 있습니다. 대화형 계산기는 설정한 히트율(기본 95%)과 시간대로 각 모델을 다시 계산합니다.",
   "cta_btn": "대화형 계산기 열기",
   "rel_pd_line": "모델 가격은 수시로 바뀝니다——검증된 조정과 가치 판정은 <a href=\"{pd_href}\">LLM API 가격 비교</a> 페이지에서.",
-  "pd_alt_line": "플래그십 가격을 내고 계신가요? 더 저렴한 대안: <a href=\"{a1}\">Kimi K3.1 Pro</a> · <a href=\"{a2}\">DeepSeek-V4.1-Flash</a> · <a href=\"{a3}\">MiniMax-M2.5</a>.",
+  "pd_alt_line": "플래그십 가격을 내고 계신가요? 더 저렴한 대안: <a href=\"{a1}\">{n1}</a> · <a href=\"{a2}\">{n2}</a> · <a href=\"{a3}\">{n3}</a>.",
   "back": "← 분석기로 돌아가기",
   "method": "방법 및 데이터 출처",
   "tbl": ["모델", "Arena 점수", "$ / 작업", "{model} 대비", "표 수"],
@@ -390,7 +390,7 @@ L10N = {
   "cta_line": "Les prix affichés supposent 0 % de hits de cache et mélangent pointe/creux. Le calculateur interactif reprécise chaque modèle à votre taux de cache (95 % par défaut) et à l'heure choisie.",
   "cta_btn": "Ouvrir le calculateur interactif",
   "rel_pd_line": "Les prix bougent — les changements vérifiés et leur verdict de valeur sont dans notre <a href=\"{pd_href}\">comparatif prix API LLM</a> (suivi des baisses).",
-  "pd_alt_line": "Vous payez le prix flagship ? Alternatives moins chères : <a href=\"{a1}\">Kimi K3.1 Pro</a> · <a href=\"{a2}\">DeepSeek-V4.1-Flash</a> · <a href=\"{a3}\">MiniMax-M2.5</a>.",
+  "pd_alt_line": "Vous payez le prix flagship ? Alternatives moins chères : <a href=\"{a1}\">{n1}</a> · <a href=\"{a2}\">{n2}</a> · <a href=\"{a3}\">{n3}</a>.",
   "back": "← Retour à l'analyseur",
   "method": "Méthode et sources",
   "tbl": ["Modèle", "Score Arena", "$ / tâche", "vs {model}", "Votes"],
@@ -857,7 +857,7 @@ def pd_moves(events):
     return moves
 
 
-def build_price_drops(lc, t, events, leaderboards, captured, gen_now):
+def build_price_drops(lc, t, events, leaderboards, captured, gen_now, cheap3):
     canon = "price-drops.html"
     # 页头传播句：|pct| 最大的 official 事件（数据实算，不手写）
     moves = pd_moves(events)
@@ -944,10 +944,10 @@ def build_price_drops(lc, t, events, leaderboards, captured, gen_now):
     calc_href = locale_prefix(lc)
     html += (f'<div class="panel" style="margin-top:12px"><p class="hint">{t["pd_cta_line"]}</p>'
              f'<p style="margin-top:8px"><a class="btn primary" href="{calc_href}">{t["pd_cta_btn"]}</a></p></div>')
-    # 内链网（SEO 排期 D12）：/price-drops → alternatives 互链（slug 与首页 seoLinks 同三档）
+    # 内链网（SEO 排期 D12）：/price-drops → alternatives 互链（锚随榜换代, 2026-12-12: frontier 最便宜 3 档）
     _alt = locale_prefix(lc) + "alternatives/"
     html += (f'<p class="hint" style="margin-top:12px">'
-             f'{t["pd_alt_line"].format(a1=_alt + "kimi-k3-1-pro-max.html", a2=_alt + "deepseek-v4-1-flash-20261017-max.html", a3=_alt + "minimax-m2-5.html")}</p>')
+             f'{t["pd_alt_line"].format(a1=_alt + slugify(cheap3[0]["model"]) + ".html", n1=cheap3[0]["model"], a2=_alt + slugify(cheap3[1]["model"]) + ".html", n2=cheap3[1]["model"], a3=_alt + slugify(cheap3[2]["model"]) + ".html", n3=cheap3[2]["model"])}</p>')
     html += (f'<p class="hint" style="margin-top:18px">{t["pd_dataasof"].format(captured=captured, gen=gen_now)} '
              f'<a href="{locale_prefix(lc)}method.html">{t["method"]}</a> · '
              f'<a href="{locale_prefix(lc)}">{t["back"]}</a></p></div>\n'
@@ -1077,6 +1077,9 @@ def main():
     captured_scraped = data["meta"].get("scraped") or captured
     entry = next(b for b in data["leaderboards"] if b["id"] == "overall_os")
     tiers = entry["frontier"]
+    # D12 互链锚（2026-12-12 起动态化）: /price-drops → alternatives 三链接取 frontier 最便宜 3 档 winner,
+    # 替代写死的 kimi/deepseek/minimax slug —— 榜单换代后写死 slug 会链到不再生成的页（死链）
+    cheap3 = sorted(tiers, key=lambda t: (t.get("cost_per_task_p50_usd") if t.get("cost_per_task_p50_usd") is not None else 9e9))[:3]
     n_pages, n_urls = 0, 0
     entries = []
     gen_now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M")
@@ -1086,14 +1089,21 @@ def main():
         t = L10N[lc]
         od = (OUT / lc / "alternatives") if lc != "en" else (OUT / "alternatives")
         od.mkdir(parents=True, exist_ok=True)
+        written = set()
         for i, tier in enumerate(tiers):
             prev_t = tiers[i - 1] if i > 0 else None
             next_t = tiers[i + 1] if i + 1 < len(tiers) else None
             html, canon = build_alt(lc, t, entry, tier, prev_t, next_t, captured)
             f = od / f"{slugify(tier['model'])}.html"
             f.write_text(html, encoding="utf-8")
+            written.add(f.name)
             entries.append((lc, canon))
             n_pages += 1
+        # 只增不减防线（2026-12-12）: frontier 换代后不再生成的陈旧 alternatives 页必须清掉 ——
+        # 残页 = 过期内容 + 缺新模板段（如 D12 互链）, 且会误导回归测试读到旧产物
+        for old in od.glob("*.html"):
+            if old.name not in written:
+                old.unlink()
         for scene in SCENES:
             html, canon = build_scene(lc, t, scene, entry, captured)
             f = (OUT / lc / f"best-llm-for-{scene}.html") if lc != "en" else (OUT / f"best-llm-for-{scene}.html")
@@ -1101,7 +1111,7 @@ def main():
             entries.append((lc, canon))
             n_pages += 1
         # /price-drops 静态调价页（数据 = 03-pricing.js PRICE_EVENTS + all.json 前沿）
-        html, canon = build_price_drops(lc, t, events, data["leaderboards"], captured_scraped, gen_now)
+        html, canon = build_price_drops(lc, t, events, data["leaderboards"], captured_scraped, gen_now, cheap3)
         f = (OUT / lc / canon) if lc != "en" else (OUT / canon)
         f.write_text(html, encoding="utf-8")
         entries.append((lc, canon))

@@ -20,12 +20,9 @@ const PRICE_EVENTS=[
      'DeepSeek-V4-Pro Preview (High)':    {listed:'peak',peak:[1.32,3.96], off:[0.66,1.98]}}},
   // glm_promo 下线（2026-11-22 刷新发现）: 11-20 榜面价已是 $0.02/$0.07，不再是旧 promo 价 $0.05/$0.18
   //（09-09 到期）→「榜面=promo 价」修正前提失效，继续修正会输出假价格。已核实：z.ai 现价 $0.15/$0.50、$0.02/$0.07 无公告无起止 → 见 glm53flash_nov（suspected）。
-  {id:'gem_dec1', kind:'date', conf:'official', future:true, name:'Gemini 4 Carbon/Argon hike on 12-01 (announced)', date:'2026-12-01',
-   desc:'Intro pricing $2/$10 ends 2026-11-30; from 12-01 it is $4/$20 with cache read price $0.10 → $0.20. The board (11-11 snapshot) uses intro pricing. Drag the pricing date into December to watch Carbon collapse out of the overall_all frontier.',
-   src:'Google Gemini API pricing page (benchlm.ai / munderdiffl.in / datastudios.org all agree; checked 2026-11-12/13)',
-   entries:{
-     'Gemini 4 Carbon (High)':{listed:'before',before:[2,10],after:[4,20]},
-     'Gemini 4 Argon (High)': {listed:'before',before:[2,10],after:[4,20]}}},
+  // gem_dec1 下线（2026-12-12 刷新发现）: 12-10 榜面 Carbon 已是 $4/$20（涨价已生效），「榜面=intro 价 $2/$10」的修正前提失效，
+  // 继续修正会输出假价格（同 glm_promo 先例）。已核实：Google 定价页 $4/$20、缓存读 $0.20（11-13 核对，12-01 生效）。
+  // 历史档案: {id:'gem_dec1', kind:'date', conf:'official', future:true, date:'2026-12-01', entries:{'Gemini 4 Carbon (High)':{listed:'before',before:[2,10],after:[4,20]}, 'Gemini 4 Argon (High)':{listed:'before',before:[2,10],after:[4,20]}}}
   {id:'ds_v4flash', kind:'tod', conf:'suspected', name:'Does DeepSeek V4-Flash also split peak/off-peak? (uncertain)',
    windows:[[1,4],[6,10]], weekdaysOnly:true,
    desc:'V4-Flash is retired; public sources only confirm peak/off-peak pricing for V4.1-Flash and V4-Pro. Off by default — tick only for sensitivity analysis.',

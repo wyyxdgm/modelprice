@@ -13,14 +13,24 @@
   }
   const raw = t.replace(/\\"/g, '"').replace(/\\\\/g, '\\');
 
-  // --- 排名行: {"rank":N,...,"releaseType":...} 固定 key 集 ---
-  const rowRe = /\{"rank":(?:\d+|null),"rankUpper":-?\d+,"rankLower":-?\d+,"modelKey":"[^"]+","modelDisplayName":"[^"]+",?"?rating"?:[\d.]+,"ratingUpper":[\d.]+,"ratingLower":[\d.]+,"votes":\d+,"modelOrganization":"[^"]*","modelUrl":"[^"]*","license":"[^"]*","inputPricePerMillion":(?:[\d.]+|null),"outputPricePerMillion":(?:[\d.]+|null),"contextLength":(?:\d+|null),"pricePerImage":(?:[\d.]+|null),"pricePerSecond":(?:[\d.]+|null),"releaseType":(?:null|"[^"]*")\}/g;
-  let rows = [...raw.matchAll(rowRe)].map(m => m[0]);
-  if (rows.length === 0) {
-    const loose = /\{"rank":(?:\d+|null),"rankUpper".{0,900}?"releaseType":(?:null|"[^"]*")\}/g;
-    rows = [...raw.matchAll(loose)].map(m => m[0]);
+  // --- 排名行: 括号配平提取（对字段顺序/新增字段免疫; 2026-12-12 起 day-1 AutoEval 行带
+  //     isDay1/day1Lambda 且 rank=0, 旧固定正则要求 releaseType 紧跟行尾 → 漏新模型行, 已弃用） ---
+  const parsed = [];
+  for (const m of raw.matchAll(/\{"rank":/g)) {
+    const s = m.index;
+    let depth = 0, inStr = false, esc = false, end = -1;
+    for (let i = s; i < raw.length; i++) {
+      const ch = raw[i];
+      if (esc) { esc = false; continue; }
+      if (ch === '\\') { esc = true; continue; }
+      if (ch === '"') inStr = !inStr;
+      if (inStr) continue;
+      if (ch === '{') depth++;
+      else if (ch === '}') { depth--; if (depth === 0) { end = i + 1; break; } }
+    }
+    if (end < 0) continue;
+    try { const o = JSON.parse(raw.slice(s, end)); if (o.modelKey && o.rating != null) parsed.push(o); } catch { /* 非 rank 行片段, 跳过 */ }
   }
-  const parsed = rows.map(s => { try { return JSON.parse(s); } catch { return null; } }).filter(Boolean);
 
   // --- 全量 Cost/Task: initialBattleCost.entries[{modelKey, medianUsd, p25Usd, p95Usd, meanUsd, counts}] ---
   const costEntries = [...raw.matchAll(/\{"modelKey":"[^"]+","medianUsd":[^{}]+\}/g)].map(m => { try { return JSON.parse(m[0]); } catch { return null; } }).filter(Boolean);

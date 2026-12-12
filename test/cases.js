@@ -269,7 +269,9 @@ TC('交叉校验：JS parsePasted() ≡ Python parse.py（逐字段）', ()=>{
 const PEAK={h:2,dow:3}, OFF={h:12,dow:3}, SAT={h:12,dow:6};
 function at(sc,T){ onTime(sc.h,sc.dow); S.ds='overall_os'; S.hi=T; recompute(); }
 function cOf(name,sc){ at(sc,S.hi); const m=cur.find(x=>x.n===name); return m?m.c:null; }
-const DS0910='DeepSeek-V4.1-Flash-20260910 (Max)', DS1017='DeepSeek-V4.1-Flash-20261017 (Max)', GLM='GLM-5.3-Flash';
+/* 锚模型（随榜换代; 2026-12-12 重锚）: 20260910 版本已下榜 → 峰价锚换 DeepSeek-V4-Pro（榜面 $1.32/$3.96 = peak, listed:'peak' 规则仍命中）;
+   DS1017 榜面 $0.15/$0.60 = off 谷价锚不变; Kimi K3.1 Pro (Max) 在榜, 无峰谷修正锚 */
+const DSPA='DeepSeek-V4-Pro', DS1017='DeepSeek-V4.1-Flash-20261017 (Max)', GLM='GLM-5.3-Flash';
 
 TC('价格情景：全部关闭 = 完全还原榜面价', ()=>{
   offTime(); S.ds='overall_os'; loadDataset(true);
@@ -284,24 +286,23 @@ TC('峰时（周三 02:00 UTC）：榜面价是谷价的 DeepSeek 成本翻倍',
   offTime(); S.ds='overall_os'; loadDataset(true); const d=D().models;
   const g=n=>d.find(m=>m.n===n);
   at(PEAK,1600);
-  const a=g(DS1017), b=g(DS0910);
+  const a=g(DS1017), b=g(DSPA);
   if(Math.abs(a.c-a.cRaw*2)>1e-9) throw new Error('20261017 未翻倍: '+a.cRaw+'→'+a.c);
-  if(Math.abs(b.c-b.cRaw)>1e-9) throw new Error('20260910 榜面本就是峰价，不该变: '+b.c);
-  return `${DS1017}: 榜面 $${a.cRaw} → 峰时 $${a.c.toFixed(4)}（×${a.adj.scale.toFixed(2)}）；${DS0910}: $${b.cRaw} → $${b.c.toFixed(4)}（榜面已是峰价，不变）`;
+  if(Math.abs(b.c-b.cRaw)>1e-9) throw new Error('V4-Pro 榜面本就是峰价，不该变: '+b.c);
+  return `${DS1017}: 榜面 $${a.cRaw} → 峰时 $${a.c.toFixed(4)}（×${a.adj.scale.toFixed(2)}）；${DSPA}: $${b.cRaw} → $${b.c.toFixed(4)}（榜面已是峰价，不变）`;
 });
 TC('谷时（周三 12:00 UTC）：榜面价是峰价的 DeepSeek 成本减半', ()=>{
   offTime(); S.ds='overall_os'; loadDataset(true); const d=D().models; const g=n=>d.find(m=>m.n===n);
   at(OFF,1600);
-  const a=g(DS1017), b=g(DS0910), p=g('DeepSeek-V4-Pro');
+  const a=g(DS1017), b=g(DSPA);
   if(Math.abs(a.c-a.cRaw)>1e-9) throw new Error('20261017 榜面本就是谷价，不该变: '+a.c);
-  if(Math.abs(b.c-b.cRaw/2)>1e-9) throw new Error('20260910 未减半: '+b.cRaw+'→'+b.c);
-  if(Math.abs(p.c-p.cRaw/2)>1e-9) throw new Error('V4-Pro 未减半');
-  return `${DS0910}: $${b.cRaw} → $${b.c.toFixed(4)}；DeepSeek-V4-Pro: $${p.cRaw} → $${p.c.toFixed(4)}；${DS1017} 保持 $${a.c}（榜面已是谷价）`;
+  if(Math.abs(b.c-b.cRaw/2)>1e-9) throw new Error('V4-Pro 未减半: '+b.cRaw+'→'+b.c);
+  return `${DSPA}: $${b.cRaw} → $${b.c.toFixed(4)}；${DS1017} 保持 $${a.c}（榜面已是谷价）`;
 });
 TC('周末豁免：周六 02:00 仍是谷价（峰时窗口只在工作日）', ()=>{
-  const wk=cOf(DS0910,{h:2,dow:3}), we=cOf(DS0910,{h:2,dow:6}), su=cOf(DS0910,{h:2,dow:0});
+  const wk=cOf(DSPA,{h:2,dow:3}), we=cOf(DSPA,{h:2,dow:6}), su=cOf(DSPA,{h:2,dow:0});
   if(!(Math.abs(wk-we*2)<1e-9 && Math.abs(we-su)<1e-9)) throw new Error(`周三 ${wk} / 周六 ${we} / 周日 ${su}`);
-  return `${DS0910}: 周三 02:00 = $${wk.toFixed(4)}，周六 02:00 = 周日 02:00 = $${we.toFixed(4)}`;
+  return `${DSPA}: 周三 02:00 = $${wk.toFixed(4)}，周六 02:00 = 周日 02:00 = $${we.toFixed(4)}`;
 });
 TC('glm_promo 已下线（11-20 榜面价 $0.02/$0.07 不再是旧 promo 价 → GLM 全日期无修正）', ()=>{
   if(PRICE_EVENTS.some(e=>e.id==='glm_promo')) throw new Error('glm_promo 应已从 PRICE_EVENTS 移除');
@@ -506,16 +507,22 @@ TC('敏感性数字锁定：面板/README 里引用的百分比必须可复现',
   const kimi=pct('Kimi K3.1 Pro (Max)',1/12), mimo=pct('MiMo-V2.6-Flash',1/12);
   if(kimi!==59) throw new Error('Kimi w=8% 应省 59%，实际 '+kimi);
   if(mimo!==79) throw new Error('MiMo w=8% 应省 79%，实际 '+mimo);
-  /* 峰谷振幅被缓存压缩：T=1600 从 1.45× → 1.00×（2026-11-21 榜面 + 成本 4 位精度口径） */
-  const amp=hh=>{ cacheOn(hh,hh===0?'off':'pub'); S.outShare=1/12; S.hi=1600; recompute();
-    const cs=weekCurve(1600,cur).filter(p=>p.c!=null).map(p=>p.c);
-    return Math.max(...cs)/Math.min(...cs); };
-  const a0=amp(0), a95=amp(0.95);
-  if(Math.abs(a0-1.4469)>0.02) throw new Error('h=0 振幅应约 1.45×，实际 '+a0.toFixed(3));
-  if(!(a95<a0-0.4)) throw new Error(`缓存应显著压缩振幅: ${a0.toFixed(2)} → ${a95.toFixed(2)}`);
+  /* 峰谷振幅被缓存压缩（锚随榜换代, 2026-12-12 重锚: 扫全门槛取 h=0 振幅最大者——
+     固定 T=1600 的冠军可能换成无修正模型 → 振幅 1.0 是正常换代, 不是引擎回归） */
+  const st=DATASETS.overall_os.stats;
+  const ampAt=(hh,T0)=>{ cacheOn(hh,hh===0?'off':'pub'); S.outShare=1/12; S.hi=T0; recompute();
+    const cs=weekCurve(T0,cur).filter(p=>p.c!=null).map(p=>p.c);
+    return cs.length?Math.max(...cs)/Math.min(...cs):1; };
+  let Tbest=null, a0=0;
+  for(let T0=Math.ceil(st.score_max); T0>=Math.floor(st.score_min); T0-=5){
+    const a=ampAt(0,T0); if(a>a0){a0=a; Tbest=T0;} }
+  if(!(a0>=1.5)) throw new Error('峰谷修正应产生 ≥1.5× 周振幅（带谷/峰价规则的模型至少在某个门槛当冠军）, 实际最大 '+a0.toFixed(2)+' @T='+Tbest);
+  const a95=ampAt(0.95,Tbest);
+  if(!(a95<a0-0.4)) throw new Error(`缓存应显著压缩振幅: ${a0.toFixed(2)} → ${a95.toFixed(2)} @T=${Tbest}`);
+  cacheOn(0.95);
   S.outShare=saveW; S.hi=DATASETS.overall_os.stats.score_max; offTime(); S.ds='overall_os'; loadDataset(true);
   return `DeepSeek-20261017 @h=95%：w=2%→省86% / 8%→68% / 15%→55% / 25%→40% / 40%→25%；Kimi 省 ${kimi}%、MiMo 省 ${mimo}%。`+
-    `T=1600 一周振幅 ${a0.toFixed(2)}× → 缓存 95% 后 ${a95.toFixed(2)}×`;
+    `T=${Tbest} 一周振幅 ${a0.toFixed(2)}× → 缓存 95% 后 ${a95.toFixed(2)}×`;
 });
 TC('缓存读取价随峰谷/促销自动缩放（存比例而非绝对值的好处）', ()=>{
   const d=G('overall_os','DeepSeek-V4.1-Flash-20261017 (Max)');
@@ -585,22 +592,16 @@ TC('缓存把冠军换掉：h=0 → h=95% 的前沿与门槛赢家对比', ()=>{
   return `档数 ${f0.length} → ${f1.length}；冠军易主的门槛：${moved.length?moved.map(T0=>`T=${T0}（${c0[T0]} → ${c1[T0]}）`).join('；'):'无'}`+
     `\n     h=95% 各门槛：${Object.keys(c1).map(T0=>`T=${T0} ${c1[T0]}`).join(' | ')}`;
 });
-TC('未来事件：Gemini 4 Carbon/Argon 2026-12-01 涨价', ()=>{
-  onTime(12,3); cacheOn(0.95); S.ds='overall_all'; loadDataset(true); S.hi=1770;
+TC('Gemini 4 Carbon/Argon 2026-12-01 涨价已生效（榜面 $4/$20，gem_dec1 已下线）', ()=>{
+  /* 2026-12-12 刷新: 12-10 榜面 Carbon 已按新价 $4/$20 计, 「榜面=intro 价」修正前提失效 → 按 glm_promo 先例下线 gem_dec1（03-pricing.js 注释留档） */
+  if(PRICE_EVENTS.some(e=>e.id==='gem_dec1')) throw new Error('gem_dec1 应已下线（榜面已是涨价后价, 继续修正会输出假价格）');
+  onTime(12,3); cacheOn(0.95); S.ds='overall_all'; loadDataset(true);
   const c=G('overall_all','Gemini 4 Carbon (High)');
-  S.dateISO='2026-11-30'; recompute(); const before={c:c.c,pin:priceScale(c,S.hour,S.dow,S.dateISO).cache.pin};
-  S.dateISO='2026-12-01'; recompute(); const after={c:c.c,sc:priceScale(c,S.hour,S.dow,S.dateISO)};
-  if(!(after.c>before.c*1.9)) throw new Error(`12-01 应约翻倍: ${before.c} → ${after.c}`);
-  const hit=after.sc.hits.find(x=>x.id==='gem_dec1');
-  if(!hit) throw new Error('12-01 应命中 gem_dec1 事件');
-  if(Math.abs(after.sc.cache.pin-4)>1e-9) throw new Error('涨价后输入标价应为 $4，实际 '+after.sc.cache.pin);
-  if(Math.abs(after.sc.cache.pc-0.20)>1e-9) throw new Error('涨价后缓存价应为 $0.20，实际 '+after.sc.cache.pc);
-  S.hi=DATASETS.overall_all.stats.score_max; S.dateISO='2026-11-30'; recompute();
-  const fr0=tiers.map(t=>t.model.n);
-  S.dateISO='2026-12-01'; recompute(); const fr1=tiers.map(t=>t.model.n);
-  S.dateISO=DATA.scraped; offTime(); S.ds='overall_os'; loadDataset(true);
-  return `Carbon：11-30 ${fmt$(before.c)} → 12-01 ${fmt$(after.c)}（输入 $2→$4、缓存 $0.10→$0.20）；overall_all 前沿 ${fr0.length} → ${fr1.length} 档`+
-    (fr0.join()!==fr1.join()?`，成员变化：${fr1.filter(n=>!fr0.includes(n)).join(',')||'无'} 进 / ${fr0.filter(n=>!fr1.includes(n)).join(',')||'无'} 出`:'，成员未变');
+  if(!(c&&c.pinRaw===4&&c.poutRaw===20)) throw new Error('榜面 Carbon 应已是 $4/$20, 实际 '+c.pinRaw+'/'+c.poutRaw);
+  const sc=priceScale(c,S.hour,S.dow,DATA.scraped);
+  if(sc.hits.some(x=>x.id==='gem_dec1')) throw new Error('gem_dec1 已下线, 不应再命中');
+  offTime(); S.ds='overall_os'; loadDataset(true);
+  return `Carbon 榜面 $${c.pinRaw}/$${c.poutRaw}（Google 新价 12-01 生效, 11-13 核对）；gem_dec1 已下线, 当前榜面无修正命中`;
 });
 TC('渲染全链路：缓存控件 × 时刻 × 门槛不抛异常', ()=>{
   let n=0;
@@ -621,15 +622,17 @@ TC('渲染全链路：缓存控件 × 时刻 × 门槛不抛异常', ()=>{
 TC('weekSpan：冠军自己的一周成本波动区间', ()=>{
   onTime(PEAK.h,PEAK.dow); S.ds='overall_os'; loadDataset(true); S.hi=1600; recompute();
   const g=n=>DATASETS.overall_os.models.find(m=>m.n===n);
-  const a=weekSpan(g(DS0910)), b=weekSpan(g(DS1017)), c=weekSpan(g('Kimi K3.1 Pro (Max)'));
-  const gA=g(DS0910), gB=g(DS1017);
-  if(Math.abs(a.lo-gA.c/2)>1e-9||Math.abs(a.hi-gA.c)>1e-9) throw new Error('20260910 weekSpan 应为 c/2–c（'+gA.c+'/2–'+gA.c+'），实际 '+a.lo+'–'+a.hi);
+  const a=weekSpan(g(DSPA)), b=weekSpan(g(DS1017)), c=weekSpan(g('Kimi K3.1 Pro (Max)'));
+  const gA=g(DSPA), gB=g(DS1017);
+  /* DSPA=峰价锚（榜面=peak）→ 一周 [c/2, c]; DS1017=谷价锚（榜面=off）→ 一周 [c, 2c] */
+  if(Math.abs(a.lo-gA.c/2)>1e-9||Math.abs(a.hi-gA.c)>1e-9) throw new Error('V4-Pro weekSpan 应为 c/2–c（'+gA.c+'/2–'+gA.c+'），实际 '+a.lo+'–'+a.hi);
   if(Math.abs(a.spread-2)>1e-6) throw new Error('spread 应为 2.0');
-  if(Math.abs(b.lo-gB.c/2)>1e-9||Math.abs(b.hi-gB.c)>1e-9) throw new Error('20261017 weekSpan 应为 c/2–c（'+gB.c+'/2–'+gB.c+'），实际 '+b.lo+'–'+b.hi);
+  if(Math.abs(b.lo-gB.c)>1e-9||Math.abs(b.hi-gB.c*2)>1e-9) throw new Error('20261017 weekSpan 应为 c–2c（'+gB.c+'–'+gB.c+'×2），实际 '+b.lo+'–'+b.hi);
+  if(Math.abs(b.spread-2)>1e-6) throw new Error('20261017 spread 应为 2.0, 实际 '+b.spread);
   if(Math.abs(c.spread-1)>1e-9) throw new Error('Kimi 无峰谷价，spread 应为 1，实际 '+c.spread);
   if(a.hiAt.hour!==1||!(a.hiAt.dow>=1&&a.hiAt.dow<=5)) throw new Error('最贵时刻应落在工作日峰时窗口起点');
   offTime(); S.ds='overall_os'; loadDataset(true);
-  return `${DS0910}: ${fmt$(a.lo)}（${DOWS[a.loAt.dow]} ${a.loAt.hour}:00）— ${fmt$(a.hi)}（${DOWS[a.hiAt.dow]} ${a.hiAt.hour}:00），${a.spread.toFixed(2)}×；`+
+  return `${DSPA}: ${fmt$(a.lo)}（${DOWS[a.loAt.dow]} ${a.loAt.hour}:00）— ${fmt$(a.hi)}（${DOWS[a.hiAt.dow]} ${a.hiAt.hour}:00），${a.spread.toFixed(2)}×；`+
     `${DS1017}: ${fmt$(b.lo)}–${fmt$(b.hi)}；Kimi K3.1 Pro: ${fmt$(c.lo)}–${fmt$(c.hi)}（无波动）`;
 });
 TC('②③ 比值口径也跟着时间变量走（ratio 必须由修正后的 c 重算）', ()=>{
@@ -753,8 +756,8 @@ TC('排行榜：画像成本公式手算对照（写入倍率 1.25 + 缓存 95% 
   const pinEff=(1-0.95)*L1.pin*1.25+0.95*L1.pin*0.05;
   const want1=(20*pinEff+2*L1.pout)/1000;
   if(Math.abs(dailyCost(sn)-want1)>1e-12) throw new Error(`Sonnet dailyCost=${dailyCost(sn)} 手算=${want1}`);
-  /* DeepSeek-20260910（榜面=峰价）：谷时画像 = 峰时的一半（pin/pout 同折半，缓存关闭口径） */
-  const ds=G('overall_os','DeepSeek-V4.1-Flash-20260910 (Max)');
+  /* DeepSeek-V4-Pro（榜面=峰价）：谷时画像 = 峰时的一半（pin/pout 同折半，缓存关闭口径） */
+  const ds=G('overall_os',DSPA);
   onTime(2,3);
   const pk=dailyCost(ds);
   onTime(12,6);
@@ -1485,7 +1488,14 @@ TC('SEO D12：5 locale 首页均内链 price-drops（语义锚）+ 三档 altern
 });
 TC('SEO D12：alternatives ↔ price-drops 双向互链（en+zh 抽查）', ()=>{
   const fs=require('fs'), P=require('path'), ROOT=P.join(__dirname,'..');
-  const rels=[['en','dist/alternatives/kimi-k3-1-pro-max.html'],['zh','dist/zh/alternatives/kimi-k3-1-pro-max.html'],
+  /* 锚随榜换代（2026-12-12）: 取当前 overall_os frontier 最便宜 3 档 winner 的 slug（与 build_seo_pages cheap3 同口径） */
+  const all=JSON.parse(fs.readFileSync(P.join(ROOT,'dist/data/v1/all.json'),'utf8'));
+  const fr=all.leaderboards.find(b=>b.id==='overall_os').frontier;
+  const slugify=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/-+/g,'-');
+  const slugs=fr.filter(t=>t.cost_per_task_p50_usd!=null)
+    .sort((x,y)=>x.cost_per_task_p50_usd-y.cost_per_task_p50_usd).slice(0,3)
+    .map(t=>slugify(t.model));
+  const rels=[['en','dist/alternatives/'+slugs[0]+'.html'],['zh','dist/zh/alternatives/'+slugs[0]+'.html'],
               ['en','dist/price-drops.html'],['zh','dist/zh/price-drops.html']];
   const bad=[];
   for(const [lc,rel] of rels){
@@ -1494,12 +1504,12 @@ TC('SEO D12：alternatives ↔ price-drops 双向互链（en+zh 抽查）', ()=>
     if(rel.includes('alternatives')){
       if(!s.includes('href="'+pre+'price-drops.html"')) bad.push(rel+' 缺 →price-drops 回链');
     }else{
-      for(const slug of ['kimi-k3-1-pro-max','deepseek-v4-1-flash-20261017-max','minimax-m2-5'])
+      for(const slug of slugs)
         if(!s.includes('href="'+pre+'alternatives/'+slug+'.html"')) bad.push(rel+' 缺 →alternatives/'+slug);
     }
   }
   if(bad.length) throw new Error(bad.join(' | '));
-  return 'alternatives→price-drops 与 price-drops→3×alternatives 双向链在位（en+zh）';
+  return 'alternatives→price-drops 与 price-drops→3×alternatives 双向链在位（en+zh, slug=当前 frontier 最便宜 3 档: '+slugs.join('/')+'）';
 });
 
 /* ==================== SEO D13（2026-12-11）：method 页 5 语言 FAQ 长尾变体 + llms.txt 关键词层 ==================== */
