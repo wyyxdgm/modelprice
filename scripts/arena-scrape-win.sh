@@ -35,8 +35,13 @@ cp "$REPO/scripts/arena_extract.js" "$WINTMP_WSL/arena_extract.js" || exit 1
 
 "$WIN_NODE" "$WINTMP_WIN\\modelprice-arena-scrape.mjs" \
   --base http://127.0.0.1:9224 \
-  --out "$OUT_WIN" \
-  --extract "$WINTMP_WIN\\arena_extract.js" || exit 1
+  --out "$WINTMP_WIN\\modelprice-arena-scrape" \
+  --extract "$WINTMP_WIN\\arena_extract.js"
+# Windows node + WebSocket 退出时偶发 libuv assertion(噪音, 非 0 退出)——按产物文件判定成败, 不信 exit code
+N_OK=$(ls "$OUT_WIN"/*.json 2>/dev/null | wc -l)
+if [ "$N_OK" -lt 7 ]; then
+  echo "❌ 产物只有 $N_OK/7 板（node exit=$?）"; exit 1
+fi
 
 cp "$OUT_WIN"/*.json "$SCRATCH"/ || { echo "❌ 产物拷回失败"; exit 1; }
 ls -la "$SCRATCH"/*.json | awk '{print $NF, $5"B"}'

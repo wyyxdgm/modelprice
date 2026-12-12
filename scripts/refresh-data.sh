@@ -109,6 +109,9 @@ if [[ $COMMIT -eq 1 ]]; then
 $SUMMARY
 撤销: git reset HEAD~1 -- raw/ data/ data/history/" --quiet
     echo "   ✓ $(git log -1 --format='%h %s' | head -1)"
+    # push 给另一台兜底机的跳过判定用（WSL cron 看「当日已有 data: 榜单刷新 commit」决定是否接管）; 失败不阻塞 deploy
+    git pull --rebase -q >/dev/null 2>&1 || true
+    git push -q >/dev/null 2>&1 || echo "   ⚠️ push 失败（下次刷新自动补推）"
   else
     echo "   - 数据无变化, 跳过 commit"
   fi

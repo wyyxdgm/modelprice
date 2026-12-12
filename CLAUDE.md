@@ -23,11 +23,13 @@
 - WSL 已配 `ssh wd`（root@193.180.211.32）；本机部署机配置不进仓库（`.env.example` 只含 DEPLOY_TARGET / SMOKE_RESOLVE，无密钥）
 - 🔴 **收尾待办全自理（damo 2026-12-12 拍板）**：部署（deploy.sh）、社区帖发布（按 RPA 身份原则以 damo 本人账号+口吻发真实内容）、GSC 数据读取等收尾动作，agent 直接做、不回问；**只有真的处理不了（缺凭据 / 不可撤回 / 要拍板的大方向）才喊 damo**。
 
-## 数据管线（Mac 侧自动跑，WSL 别抢）
+## 数据管线（Mac 主跑 + WSL 兜底，双机双保险）
 
-- Mac launchd `app.damolabs.modelprice-refresh.plist` 每日跑 `scripts/refresh-data.sh`：OpenRouter 价格日快照（自动 git commit「data: OpenRouter 价格日快照 <日期>」）+ arena 抓取 + tokencanopy 85 平台历史回填
+- **Mac launchd `app.damolabs.modelprice-refresh.plist` 每日 09:19 主跑** `scripts/refresh-data.sh`：OpenRouter 价格日快照（自动 commit「data: OpenRouter 价格日快照 <日期>」）+ arena 抓取（browse 桥）+ tokencanopy 85 平台历史回填
+- **WSL crontab 每日 11:17 兜底** `scripts/arena-cron-fallback.sh`：当日已有「data: 榜单刷新」commit（即 Mac 主跑成功且已 push）→ 跳过；否则接管 = `arena-scrape-win.sh`（win-chrome proxy 9224 桥抓取，🔴 arena 账号红线：走 tbaaa 实例，禁 WSL profile-arena）+ `refresh-data.sh --from-scrape`（处理段机器无关）；两台都失败 → ao notify 双通道。每天实际只跑一方，arena 请求频率不叠加
+- ⑦ commit 后自动 `pull --rebase + push`（兜底机的跳过判定靠 git log，主跑方必须 push）
 - 检出价格跳变（exit 2）→ 自动派「价格核对」task 到 **Mac 本机 13000 实例**的 modelprice 项目（不走 WSL 户口）
-- WSL 侧一般不改数据管线；需手动刷新 → `ssh damo@192.168.3.243 'bash /Users/damo/workspace/modelprice/scripts/refresh-data.sh'`
+- 手动刷新：Mac = `ssh damo@192.168.3.243 'bash /Users/damo/workspace/modelprice/scripts/refresh-data.sh'`；WSL = `bash scripts/arena-scrape-win.sh && bash scripts/refresh-data.sh --from-scrape`（2026-12-12 WSL 全链路已实测跑通：106/106 + 部署冒烟绿）
 
 ## 测量
 

@@ -22,7 +22,7 @@ const BOARDS = [
   ['/leaderboard/code/webdev/react', 'react'],
   ['/leaderboard/code/webdev/reference-based-design', 'reference'],
   ['/leaderboard/code/image-to-webdev', 'img2webdev'],
-  ['/leaderboard/code/image/text-to-image', 't2i'],
+  ['/leaderboard/image/text-to-image', 't2i'],
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
