@@ -10,7 +10,7 @@
 | 8 | 5 | OpenAI<br>[GPT-6.2 Sol (Max)](https://openai.com/index/introducing-gpt-6-2-astra-sol/)<br>OpenAI · Proprietary | 1753+11/-11 | 3,830 | $1.48 | $2 / $10 | 1.1M |
 | 9 | 4 | OpenAI<br>[GPT-6.1 Sol (Max)](https://openai.com/index/introducing-gpt-6-1-sol/)<br>OpenAI · Proprietary | 1748+8/-8 | 7,897 | $1.80 | $2 / $10 | 1.1M |
 | 10 | 4 | Anthropic<br>[Claude Fable 5.1 (Max)](https://www.anthropic.com/claude-fable-and-mythos-5-1)<br>Anthropic · Proprietary | 1742+7/-7 | 11,903 | $11.60 | $10 / $50 | 1M |
-| 11 | 3 | Alibaba<br>[Qwen4-Max (xHigh)](https://qwen.ai/blog?id=qwen4-max)<br>Alibaba · Proprietary | 1741+13/-13 | 2,481 | $1.76 | $1.50 / $4.50 | N/A |
+| 11 | 3 | Alibaba<br>[Qwen4-Max (xHigh)](https://qwen.ai/blog?id=qwen4-max)<br>Alibaba · Proprietary | 1741+13/-13 | 2,481 | $1.77 | $1.50 / $4.50 | N/A |
 | 12 | 2 | MiniMax<br>[MiniMax-M4](https://www.minimax.io/)<br>MiniMax · MiniMax Community License | 1732+13/-13 | 2,459 | $1.05 | N/A / N/A | N/A |
 | 13 | 3 | Microsoft AI<br>[MAI-Code-2.1](https://microsoft.ai/models/)<br>Microsoft AI · Proprietary | 1727+25/-25 | 646 | $0.34 | N/A / N/A | N/A |
 | 14 | 2 | Meta<br>[Muse Wonder Full (Max)](https://dev.meta.ai/models/muse-wonder)<br>Meta · Proprietary | 1723+14/-14 | 2,031 | N/A | N/A / N/A | N/A |
@@ -28,7 +28,7 @@
 | 26 | 5 | DeepSeek<br>[DeepSeek-V4.1-Flash-20261017 (Max)](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)<br>DeepSeek · MIT | 1657+6/-6 | 23,114 | $0.11 | $0.15 / $0.60 | 1M |
 | 27 | 4 | Anthropic<br>[Claude Opus 5 (High)](https://www.anthropic.com/news/claude-opus-5)<br>Anthropic · Proprietary | 1657+5/-5 | 26,637 | $2.93 | $5 / $25 | 1M |
 | 28 | 5 | Tencent<br>[Hy4](https://hy.tencent.ai/research/hy4?langVersion=en)<br>Tencent · tencent-hy-license | 1655+9/-9 | 5,611 | $0.32 | N/A / N/A | N/A |
-| 29 | 4 | Meta<br>[Muse Spark 1.3 (Max)](https://developer.meta.com/ai/models/muse-spark/)<br>Meta · Proprietary | 1652+6/-6 | 15,138 | $0.76 | $1.25 / $4.25 | 1M |
+| 29 | 4 | Meta<br>[Muse Spark 1.3 (Max)](https://developer.meta.com/ai/models/muse-spark/)<br>Meta · Proprietary | 1652+6/-6 | 15,138 | $0.75 | $1.25 / $4.25 | 1M |
 | 30 | 10 | Meta<br>Muse Ember 1.1 (Max)<br>Meta · Proprietary | 1646+16/-16 | 1,650 | $0.0289 | N/A / N/A | N/A |
 | 31 | 4 | Meta<br>[Muse Wonder (Max)](https://research.meta.ai/blog/muse-wonder)<br>Meta · Proprietary | 1643+8/-8 | 8,278 | $1.61 | $4 / $20 | 1M |
 | 32 | 4 | SpaceXAI<br>[Grok 4.7 (xHigh)](https://docs.x.ai/developers/models/grok-4.7)<br>SpaceXAI · Proprietary | 1640+7/-7 | 10,841 | $3.83 | $2 / $6 | 500K |
@@ -40,4 +40,4 @@
 | 38 | 7 | Alibaba<br>[Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next)<br>Alibaba · qwen-community-1.0 | 1625+7/-7 | 13,693 | $0.18 | $0.16 / $0.47 | 1M |
 | 39 | 7 | Z.ai<br>[GLM-5.3 (Max)](https://z.ai/blog/glm-5.3)<br>Z.ai · MIT | 1622+6/-6 | 15,395 | $1.43 | $1.40 / $4.40 | 1M |
 | 40 | 7 | SpaceXAI<br>[Grok 4.6 (High)](https://docs.x.ai/developers/models/grok-4.6)<br>SpaceXAI · Proprietary | 1618+7/-7 | 12,032 | $1.57 | $1.60 / $4.80 | 500K |
-| 0 | 3 | OpenAI<br>[GPT-6.3 Astra (Max)](https://openai.com/index/introducing-gpt-6-3-astra/)<br>OpenAI · Proprietary | 1829+18/-18 | 0 | $8.98 | $8 / $40 | 1M |
+| 0 | 3 | OpenAI<br>[GPT-6.3 Astra (Max)](https://openai.com/index/introducing-gpt-6-3-astra/)<br>OpenAI · Proprietary | 1829+18/-18 | 0 | $9.03 | $8 / $40 | 1M |
