@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# cron-or-daily.sh — OpenRouter 价格快照每日任务（launchd 入口）。
+# cron-or-daily.sh — OpenRouter 价格快照每日任务（Mac launchd 入口 + WSL cron 入口, 双平台共用）。
 # 为什么单独一个 job：OR API 公开免 key 无 CF，每日抓零成本；arena 全量 refresh 要过
-# Cloudflare + 限流间隔，保持每周。历史曲线密度 = OR 日级 + arena 周级（damo 2026-11-24 拍板）。
+# Cloudflare + 限流间隔。历史曲线密度 = OR 日级 + arena 日级（damo 2026-11-24 拍板, 2026-12-12 起 arena 也日刷）。
 # 链路: fetch_openrouter.py → git commit 快照 → build_history.py → rsync 单文件上线
-# 卸载: launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/app.damolabs.modelprice-or-daily.plist
-export PATH="$HOME/.nvm/versions/node/v24.20.0/bin:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin:$PATH"
+# 平台: 2026-12-12 Mac→WSL 迁移 —— WSL crontab 47 8 * * * 跑本脚本; Mac launchd 已卸载(plist 保留文件作回滚参考)
+# Mac 回滚: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/app.damolabs.modelprice-or-daily.plist
+export PATH="$HOME/.nvm/versions/node/v24.20.0/bin:$HOME/.nvm/versions/node/v24.13.1/bin:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin:$PATH"
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
-LOG="$HOME/Library/Logs/modelprice-or-daily.log"
+if [ -d "$HOME/Library/Logs" ]; then LOG="$HOME/Library/Logs/modelprice-or-daily.log"; else LOG="$DIR/scripts/.cache/cron-arena/or-daily.log"; fi
+mkdir -p "$(dirname "$LOG")"
 
 {
   echo "=== $(date '+%F %T') or-daily start"

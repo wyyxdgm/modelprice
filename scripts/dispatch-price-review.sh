@@ -2,14 +2,18 @@
 # dispatch-price-review.sh — refresh-data.sh 检出价格跳变（exit 2）时, 自动派「价格核对」task 给 modelprice 项目。
 # 功能: diff_report.py 生成价格变化表 → 填 price-review-prompt.template.md → ao dispatch 派发。
 # 用法: scripts/dispatch-price-review.sh [--dry]   （--dry 只打印 prompt 不真派）
-# 关注点: 依赖 ao CLI（AO_BASE_URL 默认打 Mac 本机 13000 实例, modelprice 项目户口所在实例）;
+# 关注点: 依赖 ao CLI（AO_BASE_URL 默认打本机 13000 实例 —— 2026-12-12 起定时任务迁 WSL,
+#         价格核对派 WSL 13000 的 modelprice 户口; Mac 13000 实例旧户口已停派）;
 #         平台不可达/token 失效时 exit 1 —— cron-refresh.sh 调它失败只留日志不阻塞主流程。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 DRY=0; ARGS=(); for a in "$@"; do [[ "$a" == "--dry" ]] && DRY=1 || ARGS+=("$a"); done
 AO_BASE_URL="${AO_BASE_URL:-http://127.0.0.1:13000}"
-AO=/Users/damo/workspace/agent-orchestrator/scripts/ao
+# 跨平台（2026-12-12 Mac→WSL 迁移）: 优先环境 ao, 兜底两台机器的仓内路径
+AO="${AO:-$(command -v ao || true)}"
+[ -x "${AO:-/nonexistent}" ] || AO=/home/damo/workspace/agent-orchestrator/scripts/ao   # WSL
+[ -x "$AO" ] || AO=/Users/damo/workspace/agent-orchestrator/scripts/ao                 # Mac
 
 # 模型名含空格（Beam 1.0 501B A23B）, awk 切列必错 — python regex 解析
 TABLE=$(python3 scripts/diff_report.py ${ARGS[@]+"${ARGS[@]}"} 2>/dev/null | python3 -c "
