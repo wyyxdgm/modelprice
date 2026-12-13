@@ -15,7 +15,7 @@
 | 42 | 42 | [Ernie 5.5 Flash Preview](https://ernie.baidu.com/release/ernie-5-5-flash-preview/)<br>Baidu · Apache 2.0 | 1632+21/-21 | 7 | 892 | $1.61 | N/A / N/A | N/A |
 | 43 | 45 | [GLM-5.3-Flash](https://z.ai/blog/glm-5.3)<br>Z.ai · MIT | 1631+7/-7 | 5 | 16,952 | $0.16 | $0.08 / $0.50 | 1M |
 | 45 | 46 | [GLM-5.2 (Max)](https://huggingface.co/zai-org/GLM-5.2)<br>Z.ai · MIT | 1621+7/-7 | 3 | 12,057 | $0.94 | $1.40 / $4.40 | 1M |
-| 49 | 52 | [MiniMax-M3.1-Flash](https://www.minimax.io/blog/minimax-m31f)<br>MiniMax · MiniMax Community License | 1602+10/-10 | 7 | 4,780 | $0.15 | $0.15 / $0.60 | N/A |
+| 49 | 52 | [MiniMax-M3.1-Flash](https://www.minimax.io/blog/minimax-m31f)<br>MiniMax · MiniMax Community License | 1602+10/-10 | 7 | 4,780 | $0.14 | $0.15 / $0.60 | N/A |
 | 50 | 49 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)<br>Alibaba · Apache 2.0 | 1595+7/-7 | 7 | 14,937 | $0.41 | $0.50 / $3 | N/A |
 | 53 | 55 | [DeepSeek-V4-Pro (High, 20260813)](https://api-docs.deepseek.com/updates/#date-2026-08-13)<br>DeepSeek · MIT | 1586+12/-12 | 7 | 3,013 | $0.37 | $1.32 / $3.96 | N/A |
 | 54 | 53 | [DeepSeek-V4-Flash (High)](https://api-docs.deepseek.com/updates/#date-2026-07-31)<br>DeepSeek · MIT | 1585+11/-11 | 6 | 3,258 | $0.12 | $0.30 / $1.20 | 1M |
@@ -23,17 +23,17 @@
 | 57 | 59 | Qwen4-35B-A3B<br>Alibaba · Apache 2.0 | 1581+23/-23 | 7 | 717 | $0.0396 | N/A / N/A | N/A |
 | 60 | 60 | [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/)<br>Thinking Machines · Apache 2.0 | 1568+15/-15 | 4 | 1,929 | $0.11 | N/A / N/A | N/A |
 | 72 | 72 | [Muse Spark Open (Max)](https://research.meta.ai/blog/muse-spark-open)<br>Meta · muse-model-license | 1519+17/-17 | 12 | 1,458 | $0.15 | $1.25 / $4.25 | 1M |
-| 78 | 81 | [Hy3](https://huggingface.co/tencent/Hy3)<br>Tencent · Apache 2.0 | 1506+9/-9 | 6 | 5,084 | $0.0419 | $0.16 / $0.66 | 262.1K |
+| 78 | 81 | [Hy3](https://huggingface.co/tencent/Hy3)<br>Tencent · Apache 2.0 | 1506+9/-9 | 6 | 5,084 | $0.042 | $0.16 / $0.66 | 262.1K |
 | 80 | 80 | [GLM-5.1](https://huggingface.co/zai-org/GLM-5.1)<br>Z.ai · MIT | 1504+8/-8 | 4 | 7,974 | $0.31 | $1.40 / $4.40 | 202.8K |
 | 81 | 79 | [Kimi K2.6](https://www.kimi.com/blog/kimi-k2-6)<br>Moonshot · Modified MIT | 1503+8/-8 | 3 | 7,188 | $0.24 | $0.95 / $4 | 262.1K |
 | 86 | 88 | [MiniMax-M3](https://www.minimax.io/models/text/m3)<br>MiniMax · MiniMax Community License | 1478+6/-6 | 6 | 14,505 | $0.11 | $0.30 / $1.20 | 524.3K |
 | 89 | 91 | [Kimi K2.7 Code](https://platform.kimi.ai/docs/guide/kimi-k2-7-code-quickstart)<br>Moonshot · Modified MIT | 1475+11/-11 | 5 | 3,893 | $0.20 | $0.95 / $4 | 262.1K |
-| 91 | 90 | [MiMo-V2.5-Pro](https://mimo.xiaomi.com/mimo-v2-5-pro/)<br>Xiaomi · MIT | 1468+6/-6 | 5 | 16,011 | $0.0721 | $0.43 / $0.87 | 1M |
+| 91 | 90 | [MiMo-V2.5-Pro](https://mimo.xiaomi.com/mimo-v2-5-pro/)<br>Xiaomi · MIT | 1468+6/-6 | 5 | 16,011 | $0.0722 | $0.43 / $0.87 | 1M |
 | 94 | 93 | [DeepSeek-V4-Pro Preview (High)](https://api-docs.deepseek.com/news/news260424)<br>DeepSeek · MIT | 1452+7/-7 | 7 | 10,175 | $0.0595 | $1.32 / $3.96 | 1M |
 | 97 | 103 | [Beam 1.0 501B A23B](https://reflection.ai/blog/introducing-beam)<br>Reflection · Apache 2.0 | 1444+18/-18 | 11 | 1,539 | N/A | $0.30 / $1 | 1M |
 | 98 | 97 | [DeepSeek-V4-Pro](https://api-docs.deepseek.com/news/news260424)<br>DeepSeek · MIT | 1441+7/-7 | 5 | 9,420 | $0.0519 | $1.32 / $3.96 | 1M |
 | 100 | 104 | [Kimi K2.5 (Thinking)](https://www.kimi.com/blog/kimi-k2-5.html)<br>Moonshot · Modified MIT | 1428+6/-6 | 8 | 15,877 | $0.0829 | $0.60 / $3 | N/A |
-| 104 | 106 | [GLM-5](https://huggingface.co/zai-org/GLM-5)<br>Z.ai · MIT | 1423+9/-9 | 4 | 6,450 | $0.0991 | $1 / $3.20 | 202.8K |
+| 104 | 106 | [GLM-5](https://huggingface.co/zai-org/GLM-5)<br>Z.ai · MIT | 1423+9/-9 | 4 | 6,450 | $0.099 | $1 / $3.20 | 202.8K |
 | 105 | 102 | [MiMo-V2.5](https://mimo.xiaomi.com/mimo-v2-5/)<br>Xiaomi · MIT | 1423+7/-7 | 3 | 11,206 | $0.0208 | $0.19 / $0.37 | 1.1M |
 | 106 | 109 | [DeepSeek-V4-Flash Preview (High)](https://api-docs.deepseek.com/news/news260424)<br>DeepSeek · MIT | 1421+8/-8 | 2 | 7,950 | $0.0413 | $0.30 / $1.20 | 1M |
 | 107 | 105 | [GLM-4.7](https://huggingface.co/zai-org/GLM-4.7)<br>Z.ai · MIT | 1421+68/-68 | 27 | 103 | N/A | $0.40 / $1.75 | 202.8K |
@@ -60,7 +60,7 @@
 | 143 | 151 | [Qwen3-Coder-480B-A35B-Instruct](https://qwenlm.github.io/blog/qwen3-coder/)<br>Alibaba · Apache 2.0 | 1257+11/-11 | 6 | 4,095 | N/A | $0.65 / $3.25 | 1M |
 | 144 | 153 | [Mistral Medium 3.5](https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04)<br>Mistral · Modified MIT | 1251+16/-16 | 6 | 1,919 | $0.14 | $0.75 / $3.75 | 262.1K |
 | 146 | 156 | [Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B)<br>Alibaba · Apache 2.0 | 1235+19/-19 | 4 | 1,415 | N/A | $0.14 / $1 | 262.1K |
-| 147 | 160 | [Trinity Large Thinking](https://www.arcee.ai/blog/trinity-large-thinking)<br>Arcee AI · Apache 2.0 | 1231+22/-22 | 3 | 1,141 | $0.066 | $0.25 / $0.80 | 262.1K |
+| 147 | 160 | [Trinity Large Thinking](https://www.arcee.ai/blog/trinity-large-thinking)<br>Arcee AI · Apache 2.0 | 1231+22/-22 | 3 | 1,141 | $0.0661 | $0.25 / $0.80 | 262.1K |
 | 149 | 150 | [MiMo-V2-Flash (Thinking)](https://mimo.xiaomi.com/blog/mimo-v2-flash)<br>Xiaomi · MIT | 1226+24/-24 | 1 | 809 | N/A | $0.10 / $0.30 | 262.1K |
 | 151 | 165 | [Granite 4.1 8B](https://research.ibm.com/blog/granite-4-1-ai-foundation-models)<br>IBM · Apache 2.0 | 1181+20/-20 | 2 | 1,488 | $0.0027 | $0.05 / $0.10 | 131.1K |
 | 153 | 164 | [Devstral 2](https://mistral.ai/news/devstral-2-vibe-cli)<br>Mistral · Modified MIT | 1143+51/-51 | 0 | 194 | N/A | N/A / N/A | N/A |

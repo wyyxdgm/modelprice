@@ -1,10 +1,10 @@
 | Rank | Overall Rank | Model | Score | Rank Spread | Votes | Cost/Task (P50) | Price $/M | Context |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12 | 21 | [Kimi K3.1 Pro (Max)](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart)<br>Moonshot · Kimi K3.1 Pro License | 1633+14/-14 | 5 | 1,878 | $1.19 | $2 / $10 | 1M |
+| 12 | 21 | [Kimi K3.1 Pro (Max)](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart)<br>Moonshot · Kimi K3.1 Pro License | 1633+14/-14 | 5 | 1,878 | $1.20 | $2 / $10 | 1M |
 | 13 | 28 | [Hy4](https://hy.tencent.ai/research/hy4?langVersion=en)<br>Tencent · tencent-hy-license | 1621+14/-14 | 8 | 1,772 | $0.40 | N/A / N/A | N/A |
-| 16 | 26 | [DeepSeek-V4.1-Flash-20261017 (Max)](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)<br>DeepSeek · MIT | 1610+9/-9 | 9 | 5,463 | $0.0972 | $0.15 / $0.60 | 1M |
+| 16 | 26 | [DeepSeek-V4.1-Flash-20261017 (Max)](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)<br>DeepSeek · MIT | 1610+9/-9 | 9 | 5,463 | $0.0974 | $0.15 / $0.60 | 1M |
 | 21 |  | [MiMo-V2.6-Pro](https://mimo.xiaomi.com/mimo-v2-6)<br>Xiaomi · MIT | 1597+10/-10 | 7 | 4,299 | $0.12 | $0.43 / $0.87 | 1M |
-| 23 |  | [MiMo-V2.6-Flash](https://mimo.xiaomi.com/mimo-v2-6)<br>Xiaomi · MIT | 1592+10/-10 | 5 | 3,960 | $0.0476 | $0.14 / $0.28 | 1M |
+| 23 |  | [MiMo-V2.6-Flash](https://mimo.xiaomi.com/mimo-v2-6)<br>Xiaomi · MIT | 1592+10/-10 | 5 | 3,960 | $0.0478 | $0.14 / $0.28 | 1M |
 | 25 |  | [Kimi K3 (Max)](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart)<br>Moonshot · Kimi K3 license | 1587+9/-9 | 5 | 5,249 | $1.78 | $3 / $15 | 1M |
 | 26 |  | [Inkling 2 Small](https://thinkingmachines.ai/news/inkling-2-small/)<br>Thinking Machines · Apache 2.0 | 1585+17/-17 | 8 | 1,282 | $0.31 | N/A / N/A | N/A |
 | 27 |  | [GLM-5.3-Flash](https://z.ai/blog/glm-5.3)<br>Z.ai · MIT | 1584+8/-8 | 3 | 8,934 | $0.18 | $0.08 / $0.50 | 1M |

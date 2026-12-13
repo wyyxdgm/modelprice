@@ -15,14 +15,14 @@
 | 44 | 35 | [Hy4 preview](https://hy.tencent.ai/research/hy4-preview)<br>Tencent · Apache 2.0 | 1606+20/-20 | 15 | 915 | $0.40 | $1.13 / $3.38 | 1M |
 | 45 | 38 | [Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next)<br>Alibaba · qwen-community-1.0 | 1605+12/-12 | 9 | 2,753 | $0.18 | $0.16 / $0.47 | 1M |
 | 47 | 55 | [DeepSeek-V4-Pro (High, 20260813)](https://api-docs.deepseek.com/updates/#date-2026-08-13)<br>DeepSeek · MIT | 1601+19/-19 | 15 | 989 | $0.37 | $1.32 / $3.96 | N/A |
-| 50 | 52 | [MiniMax-M3.1-Flash](https://www.minimax.io/blog/minimax-m31f)<br>MiniMax · MiniMax Community License | 1593+15/-15 | 15 | 1,565 | $0.15 | $0.15 / $0.60 | N/A |
+| 50 | 52 | [MiniMax-M3.1-Flash](https://www.minimax.io/blog/minimax-m31f)<br>MiniMax · MiniMax Community License | 1593+15/-15 | 15 | 1,565 | $0.14 | $0.15 / $0.60 | N/A |
 | 51 | 58 | [Mistral Large 4](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B)<br>Mistral · Modified MIT | 1592+20/-20 | 17 | 830 | $0.38 | $0.70 / $2.10 | 1M |
 | 52 | 72 | [Muse Spark Open (Max)](https://research.meta.ai/blog/muse-spark-open)<br>Meta · muse-model-license | 1587+27/-27 | 18 | 482 | $0.15 | $1.25 / $4.25 | 1M |
 | 54 | 60 | [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/)<br>Thinking Machines · Apache 2.0 | 1582+25/-25 | 19 | 544 | $0.11 | N/A / N/A | N/A |
 | 67 | 79 | [Kimi K2.6](https://www.kimi.com/blog/kimi-k2-6)<br>Moonshot · Modified MIT | 1562+18/-18 | 9 | 1,537 | $0.24 | $0.95 / $4 | 262.1K |
 | 70 | 80 | [GLM-5.1](https://huggingface.co/zai-org/GLM-5.1)<br>Z.ai · MIT | 1550+17/-17 | 9 | 1,224 | $0.31 | $1.40 / $4.40 | 202.8K |
-| 71 | 90 | [MiMo-V2.5-Pro](https://mimo.xiaomi.com/mimo-v2-5-pro/)<br>Xiaomi · MIT | 1547+11/-11 | 7 | 2,870 | $0.0721 | $0.43 / $0.87 | 1M |
-| 72 | 81 | [Hy3](https://huggingface.co/tencent/Hy3)<br>Tencent · Apache 2.0 | 1543+15/-15 | 7 | 1,604 | $0.0419 | $0.16 / $0.66 | 262.1K |
+| 71 | 90 | [MiMo-V2.5-Pro](https://mimo.xiaomi.com/mimo-v2-5-pro/)<br>Xiaomi · MIT | 1547+11/-11 | 7 | 2,870 | $0.0722 | $0.43 / $0.87 | 1M |
+| 72 | 81 | [Hy3](https://huggingface.co/tencent/Hy3)<br>Tencent · Apache 2.0 | 1543+15/-15 | 7 | 1,604 | $0.042 | $0.16 / $0.66 | 262.1K |
 | 74 | 88 | [MiniMax-M3](https://www.minimax.io/models/text/m3)<br>MiniMax · MiniMax Community License | 1539+11/-11 | 5 | 3,268 | $0.11 | $0.30 / $1.20 | 524.3K |
 | 75 | 102 | [MiMo-V2.5](https://mimo.xiaomi.com/mimo-v2-5/)<br>Xiaomi · MIT | 1536+16/-16 | 6 | 1,476 | $0.0208 | $0.19 / $0.37 | 1.1M |
 | 79 | 93 | [DeepSeek-V4-Pro Preview (High)](https://api-docs.deepseek.com/news/news260424)<br>DeepSeek · MIT | 1517+18/-18 | 6 | 1,110 | $0.0595 | $1.32 / $3.96 | 1M |
