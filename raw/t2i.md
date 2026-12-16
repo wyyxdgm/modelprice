@@ -9,7 +9,7 @@
 | 7 | 0 | [Gemini Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)<br>Google · Proprietary | 1356+13/-13 | 2,341 | $0.0506 | N/A / N/A | N/A |
 | 8 | 1 | [MAI-Image-2.6](https://microsoft.ai/news/mai-image-2-6-launches-at-no-2-on-arena-ahead-of-google-meta-and-xai/)<br>Microsoft AI · Proprietary | 1329+5/-5 | 43,505 | $0.039 | N/A / N/A | N/A |
 | 9 | 0 | [Grok Imagine Image 2.0](https://grok.com/imagine)<br>SpaceXAI · Proprietary | 1317+7/-7 | 9,894 | $0.04 | N/A / N/A | N/A |
-| 10 | 2 | [Gemini Nano Banana 2.1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/nano-banana-2-1)<br>Google · Proprietary | 1305+4/-4 | 66,384 | $0.0507 | N/A / N/A | N/A |
+| 10 | 2 | [Gemini Nano Banana 2.1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/nano-banana-2-1)<br>Google · Proprietary | 1305+4/-4 | 66,384 | $0.0508 | N/A / N/A | N/A |
 | 11 | 1 | [Reve 2.1](http://reve.com/)<br>Reve · Proprietary | 1302+8/-8 | 7,908 | $0.024 | N/A / N/A | N/A |
 | 12 | 1 | [Seedream 5.5](https://seed.bytedance.com/en/seedream5_5)<br>Bytedance · Proprietary | 1296+7/-7 | 14,841 | $0.02 | N/A / N/A | N/A |
 | 13 | 0 | [Grok Imagine Image 2.0 (20260801)](https://x.ai/news/grok-imagine-image-2)<br>SpaceXAI · Proprietary | 1288+4/-4 | 54,083 | $0.06 | N/A / N/A | N/A |
