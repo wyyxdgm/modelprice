@@ -51,3 +51,8 @@
 
 - **WSL localhost:13000** = 本仓派发户口（project `e217652d-edfc-40df-bb38-14027edc4795`，version `67ecfa6b`，飞书 sheet=modelprice `xQObT6`）——本仓开发任务派在这里
 - **WSL localhost:13000 同时是价格核对 cron 的派发目标**（2026-12-12 定时任务迁 WSL 后, exit 2 自动派的核对 task 就在本实例 modelprice 户口）；Mac 127.0.0.1:13000 的同名项目已停派（Mac launchd 已卸载）——历史核对 task 才在那边
+
+## 能力声明
+
+| 能力声明 / 派发边界 | `docs/capabilities.md` —— 当前能力 / 未来方向 / 协助边界 / 平台角色 / 怎么使用 |
+|---|---|
